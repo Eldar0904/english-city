@@ -22,9 +22,7 @@ export default function Home() {
         <BannerArt />
         <span className="eyebrow">{t("home.overline")}</span>
         <h1 className="hero-title">
-          {t("home.titleBefore")}
-          <span lang="en">fluently</span>
-          {t("home.titleAfter")}
+          {t("home.title")}
         </h1>
         <p className="hero-lead">{t("home.lead")}</p>
         <Button variant="dark" arrow to="/courses">
@@ -148,7 +146,7 @@ function SpeakerDemo() {
     <div className="card speaker-demo" aria-hidden="true">
       <div className="row-between">
         <Badge tone="violet" icon={Mic}>
-          Speaking · A2
+          {t("task.kind.pronunciation")} · A2
         </Badge>
         <span className="caption">2 / 3</span>
       </div>
