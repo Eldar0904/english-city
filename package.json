@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
+    "build:landing": "tsc -p tsconfig.landing.json && vite build --config vite.landing.config.ts",
+    "dev:landing": "vite --config vite.landing.config.ts --host 127.0.0.1",
     "lint": "eslint .",
     "test": "vitest run",
     "seed:sql": "node scripts/build-seed.ts",
