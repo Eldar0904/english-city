@@ -39,7 +39,7 @@ type DB = {
 
 const DB_KEY = "ec-demo-db";
 const SESSION_KEY = "ec-demo-session";
-const VERSION = 7;
+const VERSION = 8;
 export const DEMO_ADMIN_ID = "demo-admin";
 export const DEMO_STUDENT_ID = "demo-student";
 
@@ -164,6 +164,18 @@ function load(): DB {
             parsed.materials.push(materials);
             parsed.tasks.push(...tasks);
           }
+        }
+        parsed.version = 7;
+      }
+      if (parsed.version === 7) {
+        const { lessons, ...course } = clone(elementaryA2Course);
+        parsed.courses = parsed.courses.map((existing) => existing.id === course.id ? {
+          ...existing, subtitle: course.subtitle, subtitle_kk: course.subtitle_kk, subtitle_en: course.subtitle_en,
+        } : existing);
+        for (const { materials, tasks, ...lesson } of lessons.filter((item) => item.sort >= 25)) {
+          if (!parsed.lessons.some((existing) => existing.id === lesson.id)) parsed.lessons.push(lesson);
+          if (!parsed.materials.some((existing) => existing.lesson_id === lesson.id)) parsed.materials.push(materials);
+          for (const task of tasks) if (!parsed.tasks.some((existing) => existing.id === task.id)) parsed.tasks.push(task);
         }
         parsed.version = VERSION;
         localStorage.setItem(DB_KEY, JSON.stringify(parsed));

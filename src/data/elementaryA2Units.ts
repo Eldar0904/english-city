@@ -1,4 +1,5 @@
 import type { QuizQuestion } from "../lib/types.ts";
+import { elementaryA2Units7to8 } from "./elementaryA2Units7to8.ts";
 
 export type LocalText = { en: string; kk: string; ru: string };
 type Word = [term: string, kazakh: string, russian: string, example: string];
@@ -12,7 +13,7 @@ type Lesson = {
   speak: string[];
   quiz: QuizQuestion[];
 };
-type Unit = {
+export type Unit = {
   title: LocalText;
   outcome: LocalText;
   writing: LocalText;
@@ -287,4 +288,5 @@ export const elementaryA2Units: Unit[] = [
       q("Can I have a ___ of water?", ["bottle", "bread", "tomato"], 0), q("Which sentence recommends a dish?", ["The menu is on the table.", "Try the pumpkin soup.", "I sat near the door."], 1),
     ],
   },
+  ...elementaryA2Units7to8,
 ];

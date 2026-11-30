@@ -18,7 +18,9 @@ const insert = (table: string, row: Record<string, unknown>) => {
     .join(", ")}) on conflict do nothing;`;
 };
 
-const [mode, slug, migrationPath] = process.argv.slice(2);
+const [mode, slug, migrationPath, firstSort] = process.argv.slice(2);
+const minimumSort = firstSort === undefined ? 1 : Number(firstSort);
+if (!Number.isInteger(minimumSort) || minimumSort < 1) throw new Error("First lesson sort must be a positive integer.");
 const migration = mode === "--course-migration";
 if (mode && (!migration || !slug || !migrationPath)) {
   throw new Error("Usage: npm run seed:sql -- --course-migration <slug> <CLI-created migration path>");
@@ -41,7 +43,8 @@ if (!migration) lines.push(
 
 for (const { lessons, ...course } of courses) {
   lines.push("", `-- ${course.title} · ${course.level}`, insert("courses", course));
-  for (const { materials, tasks, ...lesson } of lessons) {
+  if (migration && firstSort !== undefined) lines.push(`update public.courses set subtitle = ${value(course.subtitle)}, subtitle_kk = ${value(course.subtitle_kk)}, subtitle_en = ${value(course.subtitle_en)} where id = ${value(course.id)};`);
+  for (const { materials, tasks, ...lesson } of lessons.filter((item) => item.sort >= minimumSort)) {
     lines.push(insert("lessons", lesson), insert("lesson_materials", materials));
     for (const task of tasks) lines.push(insert("tasks", task));
   }
