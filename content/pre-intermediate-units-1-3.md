@@ -18,7 +18,7 @@ Unit 1: questions, present simple, frequency, leisure and sports.
 Unit 2: past simple, time expressions, feelings, first and last experiences.
 Unit 3: should/shouldn't, can/can't, have to/don't have to, routines and jobs.
 
-Each unit has six lessons, approximately 25–40 minutes each, plus independent revision. Timings are planning estimates. Learner-facing material is in English with short Russian support notes; a complete Kazakh/Russian localization is a separate production step.
+Each unit has six lessons, approximately 25–40 minutes each, plus independent revision. Timings are planning estimates. Learner-facing material is in English with short Russian and Kazakh support notes (vocabulary meanings and three grammar notes). Instructions are not translated.
 
 Listening scripts are ready for recording. Until audio is produced, the listening lessons can be delivered by a teacher reading the script. Do not present a visible transcript as a listening test. Provide it after the second listen.
 
@@ -34,20 +34,20 @@ Goal: use twelve useful phrases to describe your interests.
 
 Warm-up: Name one activity you enjoy, one you dislike and one you want to try. You can answer with a phrase first.
 
-| Phrase | Russian support | Example |
-|---|---|---|
-| go for a walk | ходить на прогулку | I go for a walk after dinner. |
-| go swimming | заниматься плаванием | We go swimming on Saturdays. |
-| go cycling | кататься на велосипеде | I go cycling with my cousin. |
-| play football | играть в футбол | They play football after work. |
-| play board games | играть в настольные игры | We play board games at home. |
-| do yoga | заниматься йогой | She does yoga in the morning. |
-| do exercise | заниматься физическими упражнениями | I do exercise three times a week. |
-| take photos | фотографировать | He takes photos of the city. |
-| listen to podcasts | слушать подкасты | I listen to podcasts on the bus. |
-| meet friends | встречаться с друзьями | I meet friends at the weekend. |
-| stay in | оставаться дома | We stay in on Friday evenings. |
-| try something new | пробовать новое | I try something new every month. |
+| Phrase | Russian support | Kazakh support | Example |
+|---|---|---|---|
+| go for a walk | ходить на прогулку | серуенге шығу | I go for a walk after dinner. |
+| go swimming | заниматься плаванием | жүзумен айналысу | We go swimming on Saturdays. |
+| go cycling | кататься на велосипеде | велосипед тебу | I go cycling with my cousin. |
+| play football | играть в футбол | футбол ойнау | They play football after work. |
+| play board games | играть в настольные игры | үстел ойындарын ойнау | We play board games at home. |
+| do yoga | заниматься йогой | йогамен айналысу | She does yoga in the morning. |
+| do exercise | заниматься физическими упражнениями | дене жаттығуларын жасау | I do exercise three times a week. |
+| take photos | фотографировать | суретке түсіру | He takes photos of the city. |
+| listen to podcasts | слушать подкасты | подкаст тыңдау | I listen to podcasts on the bus. |
+| meet friends | встречаться с друзьями | достармен кездесу | I meet friends at the weekend. |
+| stay in | оставаться дома | үйде отыру | We stay in on Friday evenings. |
+| try something new | пробовать новое | жаңа нәрсені байқап көру | I try something new every month. |
 
 Notice: **play** + many games/sports; **go** + many -ing activities; **do** + yoga/exercise. Learn complete phrases rather than treating these as rules without exceptions.
 
@@ -75,6 +75,8 @@ Language:
 - once a week; twice a month; three times a week; every day.
 
 Russian support: Present simple описывает привычки и регулярные действия. После does/doesn't основной глагол используется без -s.
+
+Kazakh support: Present simple әдеттерді және үнемі қайталанатын әрекеттерді сипаттайды. does/doesn't сөзінен кейін негізгі етістікке -s жалғанбайды.
 
 Practice: 1 Dana ___ (work) in a bookshop. 2 Her sister ___ (not/have) much free time. 3 ___ Ayan ___ (prefer) the café? 4 They ___ (not/do) expensive activities. 5 Put in order: often / is / tired / he. 6 Correct: “She goes swimming twice week.”
 
@@ -178,20 +180,20 @@ Self-check: I can talk about habits; ask questions; understand an activity adver
 
 Goal: describe a past experience and your feelings.
 
-| Phrase | Russian support | Example |
-|---|---|---|
-| try something for the first time | попробовать впервые | I tried badminton for the first time. |
-| join a club | вступить в клуб | I joined a photography club. |
-| sign up for a class | записаться на занятие | She signed up for a dance class. |
-| meet someone new | познакомиться с новым человеком | We met someone new. |
-| make a mistake | ошибиться | I made a small mistake. |
-| ask for help | попросить помощи | He asked for help. |
-| feel nervous | нервничать | I felt nervous before the lesson. |
-| feel excited | испытывать радостное волнение | She felt excited about the trip. |
-| feel embarrassed | чувствовать неловкость | I felt embarrassed about my mistake. |
-| feel proud | гордиться | We felt proud after the match. |
-| feel disappointed | чувствовать разочарование | He felt disappointed with the result. |
-| give it another try | попробовать ещё раз | I gave it another try on Sunday. |
+| Phrase | Russian support | Kazakh support | Example |
+|---|---|---|---|
+| try something for the first time | попробовать впервые | бір нәрсені алғаш рет байқап көру | I tried badminton for the first time. |
+| join a club | вступить в клуб | клубқа қосылу | I joined a photography club. |
+| sign up for a class | записаться на занятие | сабаққа жазылу | She signed up for a dance class. |
+| meet someone new | познакомиться с новым человеком | жаңа адаммен танысу | We met someone new. |
+| make a mistake | ошибиться | қателесу | I made a small mistake. |
+| ask for help | попросить помощи | көмек сұрау | He asked for help. |
+| feel nervous | нервничать | толқу, абыржу | I felt nervous before the lesson. |
+| feel excited | испытывать радостное волнение | қуанып толқу | She felt excited about the trip. |
+| feel embarrassed | чувствовать неловкость | ыңғайсыздану | I felt embarrassed about my mistake. |
+| feel proud | гордиться | мақтаныш сезіну | We felt proud after the match. |
+| feel disappointed | чувствовать разочарование | көңілі қалу | He felt disappointed with the result. |
+| give it another try | попробовать ещё раз | тағы бір рет байқап көру | I gave it another try on Sunday. |
 
 Meaning check: Choose a feeling: 1 You want to speak, but worry about mistakes. 2 You finish a difficult task successfully. 3 An activity is worse than you expected. 4 You look forward to your first trip abroad.
 
@@ -221,6 +223,8 @@ Goal: ask questions about completed events.
 Models: “When did you join?”; “Who did you meet?”; “Did you enjoy it?”; “Were you nervous?”; “Was the lesson difficult?”
 
 Russian support: После did используйте начальную форму: “Did you go?”, не “Did you went?”. С was/were вспомогательный did не нужен.
+
+Kazakh support: did сөзінен кейін етістіктің бастапқы түрін қолданыңыз: “Did you go?”, “Did you went?” емес. was/were бар сөйлемде көмекші did қажет емес.
 
 Repair: 1 Where did you went? 2 Did she enjoyed it? 3 Did you were tired? 4 When you arrived?
 
@@ -290,20 +294,20 @@ Self-check: I can describe completed events; ask past questions; explain feeling
 
 Goal: describe work, study and rest with useful phrases.
 
-| Phrase | Russian support | Example |
-|---|---|---|
-| wake up | просыпаться | I wake up at seven. |
-| get ready | собираться | I get ready in twenty minutes. |
-| commute to work | ездить на работу | She commutes to work by bus. |
-| start a shift | начинать смену | He starts a shift at eight. |
-| finish work | заканчивать работу | We finish work at six. |
-| take a break | делать перерыв | I take a break at eleven. |
-| work from home | работать из дома | She works from home on Mondays. |
-| deal with customers | работать с клиентами | I deal with customers every day. |
-| work outdoors | работать на открытом воздухе | They work outdoors. |
-| work in a team | работать в команде | We work in a small team. |
-| have a day off | иметь выходной | I have a day off on Tuesday. |
-| get enough sleep | высыпаться | I try to get enough sleep. |
+| Phrase | Russian support | Kazakh support | Example |
+|---|---|---|---|
+| wake up | просыпаться | ояну | I wake up at seven. |
+| get ready | собираться | дайындалу | I get ready in twenty minutes. |
+| commute to work | ездить на работу | жұмысқа қатынау | She commutes to work by bus. |
+| start a shift | начинать смену | ауысымды бастау | He starts a shift at eight. |
+| finish work | заканчивать работу | жұмысты аяқтау | We finish work at six. |
+| take a break | делать перерыв | үзіліс жасау | I take a break at eleven. |
+| work from home | работать из дома | үйден жұмыс істеу | She works from home on Mondays. |
+| deal with customers | работать с клиентами | клиенттермен жұмыс істеу | I deal with customers every day. |
+| work outdoors | работать на открытом воздухе | ашық ауада жұмыс істеу | They work outdoors. |
+| work in a team | работать в команде | командада жұмыс істеу | We work in a small team. |
+| have a day off | иметь выходной | демалыс күні болу | I have a day off on Tuesday. |
+| get enough sleep | высыпаться | жеткілікті ұйықтау | I try to get enough sleep. |
 
 Jobs: receptionist, shop assistant, delivery driver, gardener, office assistant, fitness instructor. Gender does not determine suitability for any job.
 
@@ -339,6 +343,8 @@ Examples:
 - Question: “**Does** she **have to** work on Sundays?”
 
 Russian support: **don't have to** = «не обязательно», а не «нельзя». Сравните: “You don't have to wear a uniform” и “You can't wear outdoor shoes here.”
+
+Kazakh support: **don't have to** = «міндетті емес», «болмайды» дегенді білдірмейді. Салыстырыңыз: “You don't have to wear a uniform” және “You can't wear outdoor shoes here.”
 
 Choose:
 1 The employer provides lunch. You ___ bring food, but you can. (don't have to / can't)
