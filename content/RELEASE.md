@@ -12,9 +12,9 @@ Apply the new `pre_intermediate_and_monthly_price` migration to an existing Supa
 
 ## Email registration
 
-Signup now asks only for email and password. Name and phone can be filled in later in Account. New passwords are restricted to 4–8 characters, without a character-class rule. Login has no new length restriction, so existing passwords still work.
+Signup now asks only for email and password. Name and phone can be filled in later in Account. New passwords must be at least 8 characters, with no character-class rule and no upper limit apart from Supabase's own 72-byte maximum. Login has no length check, so accounts created under the earlier 4–8 character rule can still sign in.
 
-Production prerequisites: enable Email/password signup in Supabase Auth; set the minimum password length to 4 and required character classes to none if the hosted project permits that configuration. The application's validation cannot override a stricter hosted Auth policy. If the provider refuses a minimum of 4, obtain an agreed supported minimum before publication; do not silently transform or pad passwords. Email confirmation, SMTP and redirect URLs must be configured for the deployed domain. No hosted Auth setting has been changed or live signup verified as part of this repository update.
+Production prerequisites: enable Email/password signup in Supabase Auth; set the minimum password length to 8 and required character classes to none, so the server enforces the same rule as the signup form. The application's check runs only in the browser; without the hosted setting, a direct API call could still create a shorter password. Do not silently transform or pad passwords. Email confirmation, SMTP and redirect URLs must be configured for the deployed domain. No hosted Auth setting has been changed or live signup verified as part of this repository update.
 
 ## Checks
 

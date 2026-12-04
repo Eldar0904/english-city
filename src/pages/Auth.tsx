@@ -6,7 +6,7 @@ import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import { navigate, useLocation } from "../lib/router";
 import { errorText } from "../lib/util";
-import { signupPasswordIsValid } from "../lib/password";
+import { PASSWORD_MIN_LENGTH, signupPasswordIsValid } from "../lib/password";
 import { DemoBar, LocaleSwitch } from "../layout";
 import { Button, Field, Logo, Notice, SPARK } from "../ui";
 
@@ -134,8 +134,7 @@ export default function AuthPage({ mode }: { mode: "login" | "signup" }) {
                     className="input"
                     type="password"
                     required
-                    minLength={mode === "signup" ? 4 : undefined}
-                    maxLength={mode === "signup" ? 8 : undefined}
+                    minLength={mode === "signup" ? PASSWORD_MIN_LENGTH : undefined}
                     autoComplete={mode === "login" ? "current-password" : "new-password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
