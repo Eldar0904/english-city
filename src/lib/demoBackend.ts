@@ -12,12 +12,14 @@ import type {
   PaymentSettings,
   Plan,
   Profile,
+  QuizKey,
   Role,
   Submission,
   Subscription,
   Task,
   TaskResult,
 } from "./types";
+import { lessonLock, lessonTasksDone } from "./unlock";
 import { accessUntilFrom, bySort, isActive, newId, summarize } from "./util";
 
 type DemoUser = Profile & { password: string };
@@ -242,12 +244,39 @@ export function createDemoBackend(): DemoBackend {
     return user ? { full_name: user.full_name, email: user.email, phone: user.phone } : null;
   };
   const accessUntil = (userId: string) => accessUntilFrom(db.subscriptions.filter((s) => s.student_id === userId));
+  const publishedLessons = (courseId: string) => db.lessons.filter((l) => l.course_id === courseId && l.is_published).sort(bySort);
+  const lessonTasks = (lessonId: string) => db.tasks.filter((t) => t.lesson_id === lessonId);
+  const completedBy = (userId: string | null) =>
+    new Set(db.progress.filter((p) => p.student_id === userId).map((p) => p.lesson_id));
   const canOpen = (lesson: Lesson) => {
     if (isAdmin()) return true;
     const course = db.courses.find((c) => c.id === lesson.course_id);
     if (!course?.is_published || !lesson.is_published) return false;
-    return lesson.is_free || (session !== null && isActive(accessUntil(session)));
+    const hasAccess = session !== null && isActive(accessUntil(session));
+    return lessonLock(lesson, publishedLessons(lesson.course_id), completedBy(session), { hasAccess, isAdmin: false }) === "open";
   };
+  // Same as refresh_lesson_completion in the database.
+  const refreshCompletion = (userId: string, lessonId: string) => {
+    const attempts = {
+      results: db.results.filter((r) => r.student_id === userId),
+      submissions: db.submissions.filter((s) => s.student_id === userId),
+    };
+    if (lessonTasksDone(lessonTasks(lessonId), attempts) && !completedBy(userId).has(lessonId)) {
+      db.progress.push({ student_id: userId, lesson_id: lessonId });
+    }
+  };
+  const keyOf = (task: Task): QuizKey[] =>
+    (task.data.questions ?? []).map(({ correct = -1, explanation, explanation_kk, explanation_en }) => ({
+      correct,
+      explanation,
+      explanation_kk,
+      explanation_en,
+    }));
+  // Students never receive quiz answers, as with quiz_keys in the database.
+  const withoutKey = (task: Task): Task =>
+    task.kind === "quiz" && !isAdmin()
+      ? { ...task, data: { ...task.data, questions: (task.data.questions ?? []).map(({ question, options }) => ({ question, options })) } }
+      : task;
   const grant = (studentId: string, days: number, note: string) => {
     const latest = db.subscriptions
       .filter((s) => s.student_id === studentId)
@@ -360,9 +389,9 @@ export function createDemoBackend(): DemoBackend {
       return tick({
         lesson,
         course,
-        lessons: db.lessons.filter((l) => l.course_id === course.id && l.is_published).sort(bySort),
+        lessons: publishedLessons(course.id),
         materials: open ? db.materials.find((m) => m.lesson_id === lessonId) ?? null : null,
-        tasks: open ? db.tasks.filter((t) => t.lesson_id === lessonId).sort(bySort) : [],
+        tasks: open ? lessonTasks(lessonId).sort(bySort).map(withoutKey) : [],
       });
     },
     async listPlans(includeInactive) {
@@ -406,17 +435,41 @@ export function createDemoBackend(): DemoBackend {
       });
     },
     async completeLesson(userId, lessonId) {
-      if (!db.progress.some((p) => p.student_id === userId && p.lesson_id === lessonId)) {
+      const lesson = db.lessons.find((l) => l.id === lessonId);
+      if (!lesson || !canOpen(lesson)) throw new Error("Lesson is locked");
+      if (lessonTasks(lessonId).length) throw new Error("Try every task to complete this lesson");
+      if (!completedBy(userId).has(lessonId)) {
         db.progress.push({ student_id: userId, lesson_id: lessonId });
         save();
       }
     },
     async saveTaskResult(userId, taskId, score, total) {
+      const task = db.tasks.find((t) => t.id === taskId);
+      if (task?.kind !== "vocabulary") throw new Error("Only flashcard results can be saved directly");
       const existing = db.results.find((r) => r.student_id === userId && r.task_id === taskId);
       if (existing && existing.score >= score) return;
       if (existing) Object.assign(existing, { score, total });
       else db.results.push({ student_id: userId, task_id: taskId, score, total });
+      refreshCompletion(userId, task.lesson_id);
       save();
+    },
+    async checkQuiz(taskId, choices) {
+      const task = db.tasks.find((t) => t.id === taskId && t.kind === "quiz");
+      const lesson = task && db.lessons.find((l) => l.id === task.lesson_id);
+      if (!task || !lesson || !canOpen(lesson)) throw new Error("Quiz not available");
+      const key = keyOf(task);
+      if (!key.length) throw new Error("Quiz has no answers yet");
+      if (choices.length !== key.length) throw new Error("Answer every question");
+      const score = key.filter((answer, index) => answer.correct === choices[index]).length;
+      const user = me();
+      if (user) {
+        const existing = db.results.find((r) => r.student_id === user.id && r.task_id === taskId);
+        if (existing) Object.assign(existing, { score: Math.max(existing.score, score), total: key.length });
+        else db.results.push({ student_id: user.id, task_id: taskId, score, total: key.length });
+        refreshCompletion(user.id, lesson.id);
+        save();
+      }
+      return tick({ score, total: key.length, key });
     },
     async uploadAudio(folder, blob) {
       const path = `${folder}/${newId()}.webm`;
@@ -467,6 +520,7 @@ export function createDemoBackend(): DemoBackend {
           created_at: now(),
           ...base,
         });
+      refreshCompletion(userId, task.lesson_id);
       save();
     },
 

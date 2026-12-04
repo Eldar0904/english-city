@@ -3,6 +3,7 @@ import { seedCourses, seedPlans } from "../data/seed";
 import { signupPasswordIsValid } from "../lib/password";
 import { createDemoBackend } from "../lib/demoBackend";
 import { elementaryA2Course, elementaryA2Sections } from "../data/elementaryA2";
+import { tryEveryTask } from "./tryTasks";
 
 describe("pre-intermediate content", () => {
   it("publishes 18 ordered lessons with valid task relationships", () => {
@@ -62,7 +63,7 @@ describe("Elementary A2", () => {
     const api = createDemoBackend();
     await api.signUp({ email: "units7@example.com", password: "abcd12", full_name: "Learner", phone: "" });
     const user = (await api.currentUserId())!;
-    await api.completeLesson(user, elementaryA2Course.lessons[0].id);
+    await tryEveryTask(api, user, elementaryA2Course.lessons[0].id);
     const stored = JSON.parse(localStorage.getItem("ec-demo-db")!);
     const newIds = new Set(elementaryA2Course.lessons.filter((lesson) => lesson.sort >= 25).map((lesson) => lesson.id));
     stored.version = 7;
@@ -110,7 +111,7 @@ describe("Elementary A2", () => {
     await existing.signUp({ email: "existing@example.com", password: "p6xr", full_name: "", phone: "" });
     const user = (await existing.currentUserId())!;
     const course = (await existing.getCourse("first-steps-a1"))!;
-    await existing.completeLesson(user, course.lessons[0].id);
+    await tryEveryTask(existing, user, course.lessons[0].id);
 
     const stored = JSON.parse(localStorage.getItem("ec-demo-db")!);
     const newIds = new Set(elementaryA2Course.lessons.map((lesson) => lesson.id));

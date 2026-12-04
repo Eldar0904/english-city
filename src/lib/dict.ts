@@ -91,6 +91,7 @@ const ru = {
   "course.accessNone": "Уроки открываются после оплаты подписки. Бесплатные уроки доступны сразу.",
   "course.progress": "Пройдено",
   "course.locked": "Закрыт",
+  "course.lockedOrder": "Откроется после предыдущего урока",
   "course.noLessons": "Уроков пока нет.",
   "course.notFound": "Курс не найден",
 
@@ -106,6 +107,10 @@ const ru = {
   "lesson.prev": "Предыдущий",
   "lesson.lockedTitle": "Этот урок доступен по подписке",
   "lesson.lockedText": "Оформите подписку — откроются все уроки всех курсов. Если вы уже оплатили, дождитесь проверки платежа: статус виден в кабинете.",
+  "lesson.orderTitle": "Сначала пройдите предыдущий урок",
+  "lesson.orderText": "Урок откроется, когда вы попробуете выполнить все задания предыдущего урока. Высокий балл не нужен.",
+  "lesson.goPrevious": "К предыдущему уроку",
+  "lesson.tasksProgress": "Попробовано заданий: {done} из {total}. Попробуйте все, чтобы открыть следующий урок.",
   "lesson.checkStatus": "Проверить статус оплаты",
   "lesson.loginToSave": "Войдите, чтобы сохранять прогресс и отправлять задания на проверку.",
 
@@ -531,6 +536,7 @@ const kk: Record<Key, string> = {
   "course.accessNone": "Сабақтар жазылым төленгеннен кейін ашылады. Тегін сабақтар бірден қолжетімді.",
   "course.progress": "Өтілді",
   "course.locked": "Жабық",
+  "course.lockedOrder": "Алдыңғы сабақтан кейін ашылады",
   "course.noLessons": "Сабақтар әзірге жоқ.",
   "course.notFound": "Курс табылмады",
 
@@ -546,6 +552,10 @@ const kk: Record<Key, string> = {
   "lesson.prev": "Алдыңғы",
   "lesson.lockedTitle": "Бұл сабақ жазылым арқылы қолжетімді",
   "lesson.lockedText": "Жазылымды рәсімдеңіз — барлық курстың барлық сабағы ашылады. Егер төлеп қойсаңыз, төлемнің тексерілуін күтіңіз: мәртебесі кабинетте көрінеді.",
+  "lesson.orderTitle": "Алдымен алдыңғы сабақты өтіңіз",
+  "lesson.orderText": "Алдыңғы сабақтың барлық тапсырмасын орындап көрсеңіз, бұл сабақ ашылады. Жоғары балл міндетті емес.",
+  "lesson.goPrevious": "Алдыңғы сабаққа",
+  "lesson.tasksProgress": "Орындап көрген тапсырмалар: {total} ішінен {done}. Келесі сабақты ашу үшін барлығын орындап көріңіз.",
   "lesson.checkStatus": "Төлем мәртебесін тексеру",
   "lesson.loginToSave": "Үлгерімді сақтау және тапсырманы тексеруге жіберу үшін кіріңіз.",
 
@@ -969,6 +979,7 @@ const en: Record<Key, string> = {
   "course.accessNone": "Lessons unlock after you pay for a subscription. Free lessons are available right away.",
   "course.progress": "Completed",
   "course.locked": "Locked",
+  "course.lockedOrder": "Opens after the previous lesson",
   "course.noLessons": "No lessons yet.",
   "course.notFound": "Course not found",
 
@@ -984,6 +995,10 @@ const en: Record<Key, string> = {
   "lesson.prev": "Previous",
   "lesson.lockedTitle": "This lesson is available with a subscription",
   "lesson.lockedText": "Subscribe to unlock every lesson in every course. If you've already paid, wait for the payment to be checked — you can see its status in your account.",
+  "lesson.orderTitle": "Finish the previous lesson first",
+  "lesson.orderText": "This lesson opens once you've tried every task in the previous lesson. You don't need a high score.",
+  "lesson.goPrevious": "Go to the previous lesson",
+  "lesson.tasksProgress": "Tasks tried: {done} of {total}. Try them all to unlock the next lesson.",
   "lesson.checkStatus": "Check payment status",
   "lesson.loginToSave": "Log in to save your progress and send assignments for review.",
 

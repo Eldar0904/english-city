@@ -117,14 +117,22 @@ export type LessonMaterials = {
 };
 
 export type Phrase = { text: string; hint?: string; hint_kk?: string; hint_en?: string };
-export type QuizQuestion = {
-  question: string;
-  options: string[];
+/** The answer and its explanations. Kept in quiz_keys, which only admins can read. */
+export type QuizKey = {
   correct: number;
   explanation?: string;
   explanation_kk?: string;
   explanation_en?: string;
 };
+/**
+ * Admins see the full question. Students get only `question` and `options`:
+ * the key comes back from checkQuiz after they answer.
+ */
+export type QuizQuestion = {
+  question: string;
+  options: string[];
+} & Partial<QuizKey>;
+export type QuizCheck = { score: number; total: number; key: QuizKey[] };
 export type VocabWord = { term: string; ru: string; kk: string; example?: string };
 
 export type TaskData = {

@@ -13,6 +13,7 @@ import type {
   PaymentStatus,
   Plan,
   Profile,
+  QuizCheck,
   ReviewStatus,
   StudentRow,
   Submission,
@@ -65,8 +66,12 @@ export interface Backend {
   createPaymentRequest(input: PaymentInput): Promise<void>;
   listMyPayments(userId: string): Promise<PaymentRequest[]>;
   getProgress(userId: string): Promise<Progress>;
+  /** Only for lessons without tasks; lessons with tasks complete themselves once every task is tried. */
   completeLesson(userId: string, lessonId: string): Promise<void>;
+  /** Flashcard results. Quiz scores are saved by checkQuiz. */
   saveTaskResult(userId: string, taskId: string, score: number, total: number): Promise<void>;
+  /** Grades a quiz on the server, saves the best score for signed-in students and returns the answer key. */
+  checkQuiz(taskId: string, choices: number[]): Promise<QuizCheck>;
   uploadAudio(folder: string, blob: Blob): Promise<string>;
   audioUrl(path: string): Promise<string>;
   submitTask(userId: string, input: SubmitInput): Promise<void>;
