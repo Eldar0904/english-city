@@ -102,18 +102,18 @@ Speaking: Record 30–45 seconds about three free-time activities. Include who y
 
 Warm-up: Name one activity you enjoy, one you dislike and one you want to try. You can answer with a phrase first.
 
-- **go for a walk** — ходить на прогулку. I go for a walk after dinner.
-- **go swimming** — заниматься плаванием. We go swimming on Saturdays.
-- **go cycling** — кататься на велосипеде. I go cycling with my cousin.
-- **play football** — играть в футбол. They play football after work.
-- **play board games** — играть в настольные игры. We play board games at home.
-- **do yoga** — заниматься йогой. She does yoga in the morning.
-- **do exercise** — заниматься физическими упражнениями. I do exercise three times a week.
-- **take photos** — фотографировать. He takes photos of the city.
-- **listen to podcasts** — слушать подкасты. I listen to podcasts on the bus.
-- **meet friends** — встречаться с друзьями. I meet friends at the weekend.
-- **stay in** — оставаться дома. We stay in on Friday evenings.
-- **try something new** — пробовать новое. I try something new every month.
+- **go for a walk** — серуенге шығу. I go for a walk after dinner.
+- **go swimming** — жүзумен айналысу. We go swimming on Saturdays.
+- **go cycling** — велосипед тебу. I go cycling with my cousin.
+- **play football** — футбол ойнау. They play football after work.
+- **play board games** — үстел ойындарын ойнау. We play board games at home.
+- **do yoga** — йогамен айналысу. She does yoga in the morning.
+- **do exercise** — дене жаттығуларын жасау. I do exercise three times a week.
+- **take photos** — суретке түсіру. He takes photos of the city.
+- **listen to podcasts** — подкаст тыңдау. I listen to podcasts on the bus.
+- **meet friends** — достармен кездесу. I meet friends at the weekend.
+- **stay in** — үйде отыру. We stay in on Friday evenings.
+- **try something new** — жаңа нәрсені байқап көру. I try something new every month.
 
 Notice: **play** + many games/sports; **go** + many -ing activities; **do** + yoga/exercise. Learn complete phrases rather than treating these as rules without exceptions.
 
@@ -125,18 +125,18 @@ Speaking: Record 30–45 seconds about three free-time activities. Include who y
 
 Warm-up: Name one activity you enjoy, one you dislike and one you want to try. You can answer with a phrase first.
 
-- **go for a walk** — ходить на прогулку. I go for a walk after dinner.
-- **go swimming** — заниматься плаванием. We go swimming on Saturdays.
-- **go cycling** — кататься на велосипеде. I go cycling with my cousin.
-- **play football** — играть в футбол. They play football after work.
-- **play board games** — играть в настольные игры. We play board games at home.
-- **do yoga** — заниматься йогой. She does yoga in the morning.
-- **do exercise** — заниматься физическими упражнениями. I do exercise three times a week.
-- **take photos** — фотографировать. He takes photos of the city.
-- **listen to podcasts** — слушать подкасты. I listen to podcasts on the bus.
-- **meet friends** — встречаться с друзьями. I meet friends at the weekend.
-- **stay in** — оставаться дома. We stay in on Friday evenings.
-- **try something new** — пробовать новое. I try something new every month.
+- **go for a walk** — I go for a walk after dinner.
+- **go swimming** — We go swimming on Saturdays.
+- **go cycling** — I go cycling with my cousin.
+- **play football** — They play football after work.
+- **play board games** — We play board games at home.
+- **do yoga** — She does yoga in the morning.
+- **do exercise** — I do exercise three times a week.
+- **take photos** — He takes photos of the city.
+- **listen to podcasts** — I listen to podcasts on the bus.
+- **meet friends** — I meet friends at the weekend.
+- **stay in** — We stay in on Friday evenings.
+- **try something new** — I try something new every month.
 
 Notice: **play** + many games/sports; **go** + many -ing activities; **do** + yoga/exercise. Learn complete phrases rather than treating these as rules without exceptions.
 
@@ -145,7 +145,7 @@ Practice A: Complete with play, go or do: 1 ___ football; 2 ___ cycling; 3 ___ y
 Practice B: Complete personally: “After work/classes, I usually …”; “At the weekend, I like to …”; “I want to try … because …”.
 
 Speaking: Record 30–45 seconds about three free-time activities. Include who you do them with and where.') on conflict do nothing;
-insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200000', '00000000-0000-4000-8000-000000001001', 1, 'vocabulary', 'Useful phrases', 'Useful phrases', 'Useful phrases', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', '{"words":[{"term":"go for a walk","ru":"ходить на прогулку","kk":"","example":"I go for a walk after dinner."},{"term":"go swimming","ru":"заниматься плаванием","kk":"","example":"We go swimming on Saturdays."},{"term":"go cycling","ru":"кататься на велосипеде","kk":"","example":"I go cycling with my cousin."},{"term":"play football","ru":"играть в футбол","kk":"","example":"They play football after work."},{"term":"play board games","ru":"играть в настольные игры","kk":"","example":"We play board games at home."},{"term":"do yoga","ru":"заниматься йогой","kk":"","example":"She does yoga in the morning."},{"term":"do exercise","ru":"заниматься физическими упражнениями","kk":"","example":"I do exercise three times a week."},{"term":"take photos","ru":"фотографировать","kk":"","example":"He takes photos of the city."},{"term":"listen to podcasts","ru":"слушать подкасты","kk":"","example":"I listen to podcasts on the bus."},{"term":"meet friends","ru":"встречаться с друзьями","kk":"","example":"I meet friends at the weekend."},{"term":"stay in","ru":"оставаться дома","kk":"","example":"We stay in on Friday evenings."},{"term":"try something new","ru":"пробовать новое","kk":"","example":"I try something new every month."}]}'::jsonb) on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200000', '00000000-0000-4000-8000-000000001001', 1, 'vocabulary', 'Useful phrases', 'Useful phrases', 'Useful phrases', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', '{"words":[{"term":"go for a walk","ru":"ходить на прогулку","kk":"серуенге шығу","example":"I go for a walk after dinner."},{"term":"go swimming","ru":"заниматься плаванием","kk":"жүзумен айналысу","example":"We go swimming on Saturdays."},{"term":"go cycling","ru":"кататься на велосипеде","kk":"велосипед тебу","example":"I go cycling with my cousin."},{"term":"play football","ru":"играть в футбол","kk":"футбол ойнау","example":"They play football after work."},{"term":"play board games","ru":"играть в настольные игры","kk":"үстел ойындарын ойнау","example":"We play board games at home."},{"term":"do yoga","ru":"заниматься йогой","kk":"йогамен айналысу","example":"She does yoga in the morning."},{"term":"do exercise","ru":"заниматься физическими упражнениями","kk":"дене жаттығуларын жасау","example":"I do exercise three times a week."},{"term":"take photos","ru":"фотографировать","kk":"суретке түсіру","example":"He takes photos of the city."},{"term":"listen to podcasts","ru":"слушать подкасты","kk":"подкаст тыңдау","example":"I listen to podcasts on the bus."},{"term":"meet friends","ru":"встречаться с друзьями","kk":"достармен кездесу","example":"I meet friends at the weekend."},{"term":"stay in","ru":"оставаться дома","kk":"үйде отыру","example":"We stay in on Friday evenings."},{"term":"try something new","ru":"пробовать новое","kk":"жаңа нәрсені байқап көру","example":"I try something new every month."}]}'::jsonb) on conflict do nothing;
 insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200001', '00000000-0000-4000-8000-000000001001', 2, 'pronunciation', 'Say it clearly', 'Say it clearly', 'Say it clearly', 'Listen to each example, repeat it, then record yourself.', 'Listen to each example, repeat it, then record yourself.', 'Listen to each example, repeat it, then record yourself.', '{"phrases":[{"text":"I go for a walk after dinner."},{"text":"We go swimming on Saturdays."},{"text":"I go cycling with my cousin."},{"text":"They play football after work."},{"text":"We play board games at home."},{"text":"She does yoga in the morning."}]}'::jsonb) on conflict do nothing;
 insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200002', '00000000-0000-4000-8000-000000001001', 3, 'writing', 'Your response', 'Your response', 'Your response', 'Record 30–45 seconds about three free-time activities. Include who you do them with and where.
 Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Record 30–45 seconds about three free-time activities. Include who you do them with and where.
@@ -186,7 +186,7 @@ Language:
 - I **usually walk**. She **is often busy**. Frequency adverbs normally go before the main verb, but after be.
 - once a week; twice a month; three times a week; every day.
 
-Russian support: Present simple описывает привычки и регулярные действия. После does/doesn''t основной глагол используется без -s.
+Kazakh support: Present simple әдеттерді және үнемі қайталанатын әрекеттерді сипаттайды. does/doesn''t сөзінен кейін негізгі етістікке -s жалғанбайды.
 
 Practice: 1 Dana ___ (work) in a bookshop. 2 Her sister ___ (not/have) much free time. 3 ___ Ayan ___ (prefer) the café? 4 They ___ (not/do) expensive activities. 5 Put in order: often / is / tired / he. 6 Correct: “She goes swimming twice week.”
 
@@ -204,8 +204,6 @@ Language:
 - **Do** you play? **Does** she play?
 - I **usually walk**. She **is often busy**. Frequency adverbs normally go before the main verb, but after be.
 - once a week; twice a month; three times a week; every day.
-
-Russian support: Present simple описывает привычки и регулярные действия. После does/doesn''t основной глагол используется без -s.
 
 Practice: 1 Dana ___ (work) in a bookshop. 2 Her sister ___ (not/have) much free time. 3 ___ Ayan ___ (prefer) the café? 4 They ___ (not/do) expensive activities. 5 Put in order: often / is / tired / he. 6 Correct: “She goes swimming twice week.”
 
@@ -481,40 +479,40 @@ Meaning check: Choose a feeling: 1 You want to speak, but worry about mistakes. 
 
 Personal response: “The first time I …, I felt … because …”. You can use a fictional experience if you prefer.', 'Goal: describe a past experience and your feelings.
 
-- **try something for the first time** — попробовать впервые. I tried badminton for the first time.
-- **join a club** — вступить в клуб. I joined a photography club.
-- **sign up for a class** — записаться на занятие. She signed up for a dance class.
-- **meet someone new** — познакомиться с новым человеком. We met someone new.
-- **make a mistake** — ошибиться. I made a small mistake.
-- **ask for help** — попросить помощи. He asked for help.
-- **feel nervous** — нервничать. I felt nervous before the lesson.
-- **feel excited** — испытывать радостное волнение. She felt excited about the trip.
-- **feel embarrassed** — чувствовать неловкость. I felt embarrassed about my mistake.
-- **feel proud** — гордиться. We felt proud after the match.
-- **feel disappointed** — чувствовать разочарование. He felt disappointed with the result.
-- **give it another try** — попробовать ещё раз. I gave it another try on Sunday.
+- **try something for the first time** — бір нәрсені алғаш рет байқап көру. I tried badminton for the first time.
+- **join a club** — клубқа қосылу. I joined a photography club.
+- **sign up for a class** — сабаққа жазылу. She signed up for a dance class.
+- **meet someone new** — жаңа адаммен танысу. We met someone new.
+- **make a mistake** — қателесу. I made a small mistake.
+- **ask for help** — көмек сұрау. He asked for help.
+- **feel nervous** — толқу, абыржу. I felt nervous before the lesson.
+- **feel excited** — қуанып толқу. She felt excited about the trip.
+- **feel embarrassed** — ыңғайсыздану. I felt embarrassed about my mistake.
+- **feel proud** — мақтаныш сезіну. We felt proud after the match.
+- **feel disappointed** — көңілі қалу. He felt disappointed with the result.
+- **give it another try** — тағы бір рет байқап көру. I gave it another try on Sunday.
 
 Meaning check: Choose a feeling: 1 You want to speak, but worry about mistakes. 2 You finish a difficult task successfully. 3 An activity is worse than you expected. 4 You look forward to your first trip abroad.
 
 Personal response: “The first time I …, I felt … because …”. You can use a fictional experience if you prefer.', 'Goal: describe a past experience and your feelings.
 
-- **try something for the first time** — попробовать впервые. I tried badminton for the first time.
-- **join a club** — вступить в клуб. I joined a photography club.
-- **sign up for a class** — записаться на занятие. She signed up for a dance class.
-- **meet someone new** — познакомиться с новым человеком. We met someone new.
-- **make a mistake** — ошибиться. I made a small mistake.
-- **ask for help** — попросить помощи. He asked for help.
-- **feel nervous** — нервничать. I felt nervous before the lesson.
-- **feel excited** — испытывать радостное волнение. She felt excited about the trip.
-- **feel embarrassed** — чувствовать неловкость. I felt embarrassed about my mistake.
-- **feel proud** — гордиться. We felt proud after the match.
-- **feel disappointed** — чувствовать разочарование. He felt disappointed with the result.
-- **give it another try** — попробовать ещё раз. I gave it another try on Sunday.
+- **try something for the first time** — I tried badminton for the first time.
+- **join a club** — I joined a photography club.
+- **sign up for a class** — She signed up for a dance class.
+- **meet someone new** — We met someone new.
+- **make a mistake** — I made a small mistake.
+- **ask for help** — He asked for help.
+- **feel nervous** — I felt nervous before the lesson.
+- **feel excited** — She felt excited about the trip.
+- **feel embarrassed** — I felt embarrassed about my mistake.
+- **feel proud** — We felt proud after the match.
+- **feel disappointed** — He felt disappointed with the result.
+- **give it another try** — I gave it another try on Sunday.
 
 Meaning check: Choose a feeling: 1 You want to speak, but worry about mistakes. 2 You finish a difficult task successfully. 3 An activity is worse than you expected. 4 You look forward to your first trip abroad.
 
 Personal response: “The first time I …, I felt … because …”. You can use a fictional experience if you prefer.') on conflict do nothing;
-insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200060', '00000000-0000-4000-8000-000000001007', 1, 'vocabulary', 'Useful phrases', 'Useful phrases', 'Useful phrases', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', '{"words":[{"term":"try something for the first time","ru":"попробовать впервые","kk":"","example":"I tried badminton for the first time."},{"term":"join a club","ru":"вступить в клуб","kk":"","example":"I joined a photography club."},{"term":"sign up for a class","ru":"записаться на занятие","kk":"","example":"She signed up for a dance class."},{"term":"meet someone new","ru":"познакомиться с новым человеком","kk":"","example":"We met someone new."},{"term":"make a mistake","ru":"ошибиться","kk":"","example":"I made a small mistake."},{"term":"ask for help","ru":"попросить помощи","kk":"","example":"He asked for help."},{"term":"feel nervous","ru":"нервничать","kk":"","example":"I felt nervous before the lesson."},{"term":"feel excited","ru":"испытывать радостное волнение","kk":"","example":"She felt excited about the trip."},{"term":"feel embarrassed","ru":"чувствовать неловкость","kk":"","example":"I felt embarrassed about my mistake."},{"term":"feel proud","ru":"гордиться","kk":"","example":"We felt proud after the match."},{"term":"feel disappointed","ru":"чувствовать разочарование","kk":"","example":"He felt disappointed with the result."},{"term":"give it another try","ru":"попробовать ещё раз","kk":"","example":"I gave it another try on Sunday."}]}'::jsonb) on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200060', '00000000-0000-4000-8000-000000001007', 1, 'vocabulary', 'Useful phrases', 'Useful phrases', 'Useful phrases', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', '{"words":[{"term":"try something for the first time","ru":"попробовать впервые","kk":"бір нәрсені алғаш рет байқап көру","example":"I tried badminton for the first time."},{"term":"join a club","ru":"вступить в клуб","kk":"клубқа қосылу","example":"I joined a photography club."},{"term":"sign up for a class","ru":"записаться на занятие","kk":"сабаққа жазылу","example":"She signed up for a dance class."},{"term":"meet someone new","ru":"познакомиться с новым человеком","kk":"жаңа адаммен танысу","example":"We met someone new."},{"term":"make a mistake","ru":"ошибиться","kk":"қателесу","example":"I made a small mistake."},{"term":"ask for help","ru":"попросить помощи","kk":"көмек сұрау","example":"He asked for help."},{"term":"feel nervous","ru":"нервничать","kk":"толқу, абыржу","example":"I felt nervous before the lesson."},{"term":"feel excited","ru":"испытывать радостное волнение","kk":"қуанып толқу","example":"She felt excited about the trip."},{"term":"feel embarrassed","ru":"чувствовать неловкость","kk":"ыңғайсыздану","example":"I felt embarrassed about my mistake."},{"term":"feel proud","ru":"гордиться","kk":"мақтаныш сезіну","example":"We felt proud after the match."},{"term":"feel disappointed","ru":"чувствовать разочарование","kk":"көңілі қалу","example":"He felt disappointed with the result."},{"term":"give it another try","ru":"попробовать ещё раз","kk":"тағы бір рет байқап көру","example":"I gave it another try on Sunday."}]}'::jsonb) on conflict do nothing;
 insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200061', '00000000-0000-4000-8000-000000001007', 2, 'pronunciation', 'Say it clearly', 'Say it clearly', 'Say it clearly', 'Listen to each example, repeat it, then record yourself.', 'Listen to each example, repeat it, then record yourself.', 'Listen to each example, repeat it, then record yourself.', '{"phrases":[{"text":"I tried badminton for the first time."},{"text":"I joined a photography club."},{"text":"She signed up for a dance class."},{"text":"We met someone new."},{"text":"I made a small mistake."},{"text":"He asked for help."}]}'::jsonb) on conflict do nothing;
 insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200062', '00000000-0000-4000-8000-000000001007', 3, 'writing', 'Your response', 'Your response', 'Your response', 'describe a past experience and your feelings.
 Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'describe a past experience and your feelings.
@@ -579,7 +577,7 @@ Task: Interview a partner about the last time they tried something new. Ask at l
 
 Models: “When did you join?”; “Who did you meet?”; “Did you enjoy it?”; “Were you nervous?”; “Was the lesson difficult?”
 
-Russian support: После did используйте начальную форму: “Did you go?”, не “Did you went?”. С was/were вспомогательный did не нужен.
+Kazakh support: did сөзінен кейін етістіктің бастапқы түрін қолданыңыз: “Did you go?”, “Did you went?” емес. was/were бар сөйлемде көмекші did қажет емес.
 
 Repair: 1 Where did you went? 2 Did she enjoyed it? 3 Did you were tired? 4 When you arrived?
 
@@ -590,8 +588,6 @@ Pronunciation mini-lab: Regular -ed endings have three common pronunciations: /t
 Task: Interview a partner about the last time they tried something new. Ask at least five questions; include one question with was/were and one follow-up question. Solo option: make an interview with two voices.', 'Goal: ask questions about completed events.
 
 Models: “When did you join?”; “Who did you meet?”; “Did you enjoy it?”; “Were you nervous?”; “Was the lesson difficult?”
-
-Russian support: После did используйте начальную форму: “Did you go?”, не “Did you went?”. С was/were вспомогательный did не нужен.
 
 Repair: 1 Where did you went? 2 Did she enjoyed it? 3 Did you were tired? 4 When you arrived?
 
@@ -765,18 +761,18 @@ Match: 1 welcomes hotel guests; 2 helps shoppers; 3 delivers parcels; 4 looks af
 
 Task: Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest.', 'Goal: describe work, study and rest with useful phrases.
 
-- **wake up** — просыпаться. I wake up at seven.
-- **get ready** — собираться. I get ready in twenty minutes.
-- **commute to work** — ездить на работу. She commutes to work by bus.
-- **start a shift** — начинать смену. He starts a shift at eight.
-- **finish work** — заканчивать работу. We finish work at six.
-- **take a break** — делать перерыв. I take a break at eleven.
-- **work from home** — работать из дома. She works from home on Mondays.
-- **deal with customers** — работать с клиентами. I deal with customers every day.
-- **work outdoors** — работать на открытом воздухе. They work outdoors.
-- **work in a team** — работать в команде. We work in a small team.
-- **have a day off** — иметь выходной. I have a day off on Tuesday.
-- **get enough sleep** — высыпаться. I try to get enough sleep.
+- **wake up** — ояну. I wake up at seven.
+- **get ready** — дайындалу. I get ready in twenty minutes.
+- **commute to work** — жұмысқа қатынау. She commutes to work by bus.
+- **start a shift** — ауысымды бастау. He starts a shift at eight.
+- **finish work** — жұмысты аяқтау. We finish work at six.
+- **take a break** — үзіліс жасау. I take a break at eleven.
+- **work from home** — үйден жұмыс істеу. She works from home on Mondays.
+- **deal with customers** — клиенттермен жұмыс істеу. I deal with customers every day.
+- **work outdoors** — ашық ауада жұмыс істеу. They work outdoors.
+- **work in a team** — командада жұмыс істеу. We work in a small team.
+- **have a day off** — демалыс күні болу. I have a day off on Tuesday.
+- **get enough sleep** — жеткілікті ұйықтау. I try to get enough sleep.
 
 Jobs: receptionist, shop assistant, delivery driver, gardener, office assistant, fitness instructor. Gender does not determine suitability for any job.
 
@@ -784,25 +780,25 @@ Match: 1 welcomes hotel guests; 2 helps shoppers; 3 delivers parcels; 4 looks af
 
 Task: Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest.', 'Goal: describe work, study and rest with useful phrases.
 
-- **wake up** — просыпаться. I wake up at seven.
-- **get ready** — собираться. I get ready in twenty minutes.
-- **commute to work** — ездить на работу. She commutes to work by bus.
-- **start a shift** — начинать смену. He starts a shift at eight.
-- **finish work** — заканчивать работу. We finish work at six.
-- **take a break** — делать перерыв. I take a break at eleven.
-- **work from home** — работать из дома. She works from home on Mondays.
-- **deal with customers** — работать с клиентами. I deal with customers every day.
-- **work outdoors** — работать на открытом воздухе. They work outdoors.
-- **work in a team** — работать в команде. We work in a small team.
-- **have a day off** — иметь выходной. I have a day off on Tuesday.
-- **get enough sleep** — высыпаться. I try to get enough sleep.
+- **wake up** — I wake up at seven.
+- **get ready** — I get ready in twenty minutes.
+- **commute to work** — She commutes to work by bus.
+- **start a shift** — He starts a shift at eight.
+- **finish work** — We finish work at six.
+- **take a break** — I take a break at eleven.
+- **work from home** — She works from home on Mondays.
+- **deal with customers** — I deal with customers every day.
+- **work outdoors** — They work outdoors.
+- **work in a team** — We work in a small team.
+- **have a day off** — I have a day off on Tuesday.
+- **get enough sleep** — I try to get enough sleep.
 
 Jobs: receptionist, shop assistant, delivery driver, gardener, office assistant, fitness instructor. Gender does not determine suitability for any job.
 
 Match: 1 welcomes hotel guests; 2 helps shoppers; 3 delivers parcels; 4 looks after plants; 5 leads exercise classes; 6 organizes office documents.
 
 Task: Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest.') on conflict do nothing;
-insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200120', '00000000-0000-4000-8000-000000001013', 1, 'vocabulary', 'Useful phrases', 'Useful phrases', 'Useful phrases', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', '{"words":[{"term":"wake up","ru":"просыпаться","kk":"","example":"I wake up at seven."},{"term":"get ready","ru":"собираться","kk":"","example":"I get ready in twenty minutes."},{"term":"commute to work","ru":"ездить на работу","kk":"","example":"She commutes to work by bus."},{"term":"start a shift","ru":"начинать смену","kk":"","example":"He starts a shift at eight."},{"term":"finish work","ru":"заканчивать работу","kk":"","example":"We finish work at six."},{"term":"take a break","ru":"делать перерыв","kk":"","example":"I take a break at eleven."},{"term":"work from home","ru":"работать из дома","kk":"","example":"She works from home on Mondays."},{"term":"deal with customers","ru":"работать с клиентами","kk":"","example":"I deal with customers every day."},{"term":"work outdoors","ru":"работать на открытом воздухе","kk":"","example":"They work outdoors."},{"term":"work in a team","ru":"работать в команде","kk":"","example":"We work in a small team."},{"term":"have a day off","ru":"иметь выходной","kk":"","example":"I have a day off on Tuesday."},{"term":"get enough sleep","ru":"высыпаться","kk":"","example":"I try to get enough sleep."}]}'::jsonb) on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200120', '00000000-0000-4000-8000-000000001013', 1, 'vocabulary', 'Useful phrases', 'Useful phrases', 'Useful phrases', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', '{"words":[{"term":"wake up","ru":"просыпаться","kk":"ояну","example":"I wake up at seven."},{"term":"get ready","ru":"собираться","kk":"дайындалу","example":"I get ready in twenty minutes."},{"term":"commute to work","ru":"ездить на работу","kk":"жұмысқа қатынау","example":"She commutes to work by bus."},{"term":"start a shift","ru":"начинать смену","kk":"ауысымды бастау","example":"He starts a shift at eight."},{"term":"finish work","ru":"заканчивать работу","kk":"жұмысты аяқтау","example":"We finish work at six."},{"term":"take a break","ru":"делать перерыв","kk":"үзіліс жасау","example":"I take a break at eleven."},{"term":"work from home","ru":"работать из дома","kk":"үйден жұмыс істеу","example":"She works from home on Mondays."},{"term":"deal with customers","ru":"работать с клиентами","kk":"клиенттермен жұмыс істеу","example":"I deal with customers every day."},{"term":"work outdoors","ru":"работать на открытом воздухе","kk":"ашық ауада жұмыс істеу","example":"They work outdoors."},{"term":"work in a team","ru":"работать в команде","kk":"командада жұмыс істеу","example":"We work in a small team."},{"term":"have a day off","ru":"иметь выходной","kk":"демалыс күні болу","example":"I have a day off on Tuesday."},{"term":"get enough sleep","ru":"высыпаться","kk":"жеткілікті ұйықтау","example":"I try to get enough sleep."}]}'::jsonb) on conflict do nothing;
 insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200121', '00000000-0000-4000-8000-000000001013', 2, 'pronunciation', 'Say it clearly', 'Say it clearly', 'Say it clearly', 'Listen to each example, repeat it, then record yourself.', 'Listen to each example, repeat it, then record yourself.', 'Listen to each example, repeat it, then record yourself.', '{"phrases":[{"text":"I wake up at seven."},{"text":"I get ready in twenty minutes."},{"text":"She commutes to work by bus."},{"text":"He starts a shift at eight."},{"text":"We finish work at six."},{"text":"I take a break at eleven."}]}'::jsonb) on conflict do nothing;
 insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200122', '00000000-0000-4000-8000-000000001013', 3, 'writing', 'Your response', 'Your response', 'Your response', 'Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest.
 Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest.
@@ -878,7 +874,7 @@ Examples:
 - No requirement: “You **don''t have to** work on Sundays.” It is optional, not forbidden.
 - Question: “**Does** she **have to** work on Sundays?”
 
-Russian support: **don''t have to** = «не обязательно», а не «нельзя». Сравните: “You don''t have to wear a uniform” и “You can''t wear outdoor shoes here.”
+Kazakh support: **don''t have to** = «міндетті емес», «болмайды» дегенді білдірмейді. Салыстырыңыз: “You don''t have to wear a uniform” және “You can''t wear outdoor shoes here.”
 
 Choose:
 1 The employer provides lunch. You ___ bring food, but you can. (don''t have to / can''t)
@@ -897,8 +893,6 @@ Examples:
 - Requirement: “We **have to** arrive before nine.” / “She **has to** wear a uniform.”
 - No requirement: “You **don''t have to** work on Sundays.” It is optional, not forbidden.
 - Question: “**Does** she **have to** work on Sundays?”
-
-Russian support: **don''t have to** = «не обязательно», а не «нельзя». Сравните: “You don''t have to wear a uniform” и “You can''t wear outdoor shoes here.”
 
 Choose:
 1 The employer provides lunch. You ___ bring food, but you can. (don''t have to / can''t)

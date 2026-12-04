@@ -18,8 +18,8 @@ export const preIntermediateLessons: SeedLesson[] = [
       "lesson_id": "00000000-0000-4000-8000-000000001001",
       "video_url": "",
       "body": "Goal: use twelve useful phrases to describe your interests.\n\nWarm-up: Name one activity you enjoy, one you dislike and one you want to try. You can answer with a phrase first.\n\n- **go for a walk** — ходить на прогулку. I go for a walk after dinner.\n- **go swimming** — заниматься плаванием. We go swimming on Saturdays.\n- **go cycling** — кататься на велосипеде. I go cycling with my cousin.\n- **play football** — играть в футбол. They play football after work.\n- **play board games** — играть в настольные игры. We play board games at home.\n- **do yoga** — заниматься йогой. She does yoga in the morning.\n- **do exercise** — заниматься физическими упражнениями. I do exercise three times a week.\n- **take photos** — фотографировать. He takes photos of the city.\n- **listen to podcasts** — слушать подкасты. I listen to podcasts on the bus.\n- **meet friends** — встречаться с друзьями. I meet friends at the weekend.\n- **stay in** — оставаться дома. We stay in on Friday evenings.\n- **try something new** — пробовать новое. I try something new every month.\n\nNotice: **play** + many games/sports; **go** + many -ing activities; **do** + yoga/exercise. Learn complete phrases rather than treating these as rules without exceptions.\n\nPractice A: Complete with play, go or do: 1 ___ football; 2 ___ cycling; 3 ___ yoga; 4 ___ swimming; 5 ___ board games; 6 ___ exercise.\n\nPractice B: Complete personally: “After work/classes, I usually …”; “At the weekend, I like to …”; “I want to try … because …”.\n\nSpeaking: Record 30–45 seconds about three free-time activities. Include who you do them with and where.",
-      "body_kk": "Goal: use twelve useful phrases to describe your interests.\n\nWarm-up: Name one activity you enjoy, one you dislike and one you want to try. You can answer with a phrase first.\n\n- **go for a walk** — ходить на прогулку. I go for a walk after dinner.\n- **go swimming** — заниматься плаванием. We go swimming on Saturdays.\n- **go cycling** — кататься на велосипеде. I go cycling with my cousin.\n- **play football** — играть в футбол. They play football after work.\n- **play board games** — играть в настольные игры. We play board games at home.\n- **do yoga** — заниматься йогой. She does yoga in the morning.\n- **do exercise** — заниматься физическими упражнениями. I do exercise three times a week.\n- **take photos** — фотографировать. He takes photos of the city.\n- **listen to podcasts** — слушать подкасты. I listen to podcasts on the bus.\n- **meet friends** — встречаться с друзьями. I meet friends at the weekend.\n- **stay in** — оставаться дома. We stay in on Friday evenings.\n- **try something new** — пробовать новое. I try something new every month.\n\nNotice: **play** + many games/sports; **go** + many -ing activities; **do** + yoga/exercise. Learn complete phrases rather than treating these as rules without exceptions.\n\nPractice A: Complete with play, go or do: 1 ___ football; 2 ___ cycling; 3 ___ yoga; 4 ___ swimming; 5 ___ board games; 6 ___ exercise.\n\nPractice B: Complete personally: “After work/classes, I usually …”; “At the weekend, I like to …”; “I want to try … because …”.\n\nSpeaking: Record 30–45 seconds about three free-time activities. Include who you do them with and where.",
-      "body_en": "Goal: use twelve useful phrases to describe your interests.\n\nWarm-up: Name one activity you enjoy, one you dislike and one you want to try. You can answer with a phrase first.\n\n- **go for a walk** — ходить на прогулку. I go for a walk after dinner.\n- **go swimming** — заниматься плаванием. We go swimming on Saturdays.\n- **go cycling** — кататься на велосипеде. I go cycling with my cousin.\n- **play football** — играть в футбол. They play football after work.\n- **play board games** — играть в настольные игры. We play board games at home.\n- **do yoga** — заниматься йогой. She does yoga in the morning.\n- **do exercise** — заниматься физическими упражнениями. I do exercise three times a week.\n- **take photos** — фотографировать. He takes photos of the city.\n- **listen to podcasts** — слушать подкасты. I listen to podcasts on the bus.\n- **meet friends** — встречаться с друзьями. I meet friends at the weekend.\n- **stay in** — оставаться дома. We stay in on Friday evenings.\n- **try something new** — пробовать новое. I try something new every month.\n\nNotice: **play** + many games/sports; **go** + many -ing activities; **do** + yoga/exercise. Learn complete phrases rather than treating these as rules without exceptions.\n\nPractice A: Complete with play, go or do: 1 ___ football; 2 ___ cycling; 3 ___ yoga; 4 ___ swimming; 5 ___ board games; 6 ___ exercise.\n\nPractice B: Complete personally: “After work/classes, I usually …”; “At the weekend, I like to …”; “I want to try … because …”.\n\nSpeaking: Record 30–45 seconds about three free-time activities. Include who you do them with and where."
+      "body_kk": "Goal: use twelve useful phrases to describe your interests.\n\nWarm-up: Name one activity you enjoy, one you dislike and one you want to try. You can answer with a phrase first.\n\n- **go for a walk** — серуенге шығу. I go for a walk after dinner.\n- **go swimming** — жүзумен айналысу. We go swimming on Saturdays.\n- **go cycling** — велосипед тебу. I go cycling with my cousin.\n- **play football** — футбол ойнау. They play football after work.\n- **play board games** — үстел ойындарын ойнау. We play board games at home.\n- **do yoga** — йогамен айналысу. She does yoga in the morning.\n- **do exercise** — дене жаттығуларын жасау. I do exercise three times a week.\n- **take photos** — суретке түсіру. He takes photos of the city.\n- **listen to podcasts** — подкаст тыңдау. I listen to podcasts on the bus.\n- **meet friends** — достармен кездесу. I meet friends at the weekend.\n- **stay in** — үйде отыру. We stay in on Friday evenings.\n- **try something new** — жаңа нәрсені байқап көру. I try something new every month.\n\nNotice: **play** + many games/sports; **go** + many -ing activities; **do** + yoga/exercise. Learn complete phrases rather than treating these as rules without exceptions.\n\nPractice A: Complete with play, go or do: 1 ___ football; 2 ___ cycling; 3 ___ yoga; 4 ___ swimming; 5 ___ board games; 6 ___ exercise.\n\nPractice B: Complete personally: “After work/classes, I usually …”; “At the weekend, I like to …”; “I want to try … because …”.\n\nSpeaking: Record 30–45 seconds about three free-time activities. Include who you do them with and where.",
+      "body_en": "Goal: use twelve useful phrases to describe your interests.\n\nWarm-up: Name one activity you enjoy, one you dislike and one you want to try. You can answer with a phrase first.\n\n- **go for a walk** — I go for a walk after dinner.\n- **go swimming** — We go swimming on Saturdays.\n- **go cycling** — I go cycling with my cousin.\n- **play football** — They play football after work.\n- **play board games** — We play board games at home.\n- **do yoga** — She does yoga in the morning.\n- **do exercise** — I do exercise three times a week.\n- **take photos** — He takes photos of the city.\n- **listen to podcasts** — I listen to podcasts on the bus.\n- **meet friends** — I meet friends at the weekend.\n- **stay in** — We stay in on Friday evenings.\n- **try something new** — I try something new every month.\n\nNotice: **play** + many games/sports; **go** + many -ing activities; **do** + yoga/exercise. Learn complete phrases rather than treating these as rules without exceptions.\n\nPractice A: Complete with play, go or do: 1 ___ football; 2 ___ cycling; 3 ___ yoga; 4 ___ swimming; 5 ___ board games; 6 ___ exercise.\n\nPractice B: Complete personally: “After work/classes, I usually …”; “At the weekend, I like to …”; “I want to try … because …”.\n\nSpeaking: Record 30–45 seconds about three free-time activities. Include who you do them with and where."
     },
     "tasks": [
       {
@@ -38,73 +38,73 @@ export const preIntermediateLessons: SeedLesson[] = [
             {
               "term": "go for a walk",
               "ru": "ходить на прогулку",
-              "kk": "",
+              "kk": "серуенге шығу",
               "example": "I go for a walk after dinner."
             },
             {
               "term": "go swimming",
               "ru": "заниматься плаванием",
-              "kk": "",
+              "kk": "жүзумен айналысу",
               "example": "We go swimming on Saturdays."
             },
             {
               "term": "go cycling",
               "ru": "кататься на велосипеде",
-              "kk": "",
+              "kk": "велосипед тебу",
               "example": "I go cycling with my cousin."
             },
             {
               "term": "play football",
               "ru": "играть в футбол",
-              "kk": "",
+              "kk": "футбол ойнау",
               "example": "They play football after work."
             },
             {
               "term": "play board games",
               "ru": "играть в настольные игры",
-              "kk": "",
+              "kk": "үстел ойындарын ойнау",
               "example": "We play board games at home."
             },
             {
               "term": "do yoga",
               "ru": "заниматься йогой",
-              "kk": "",
+              "kk": "йогамен айналысу",
               "example": "She does yoga in the morning."
             },
             {
               "term": "do exercise",
               "ru": "заниматься физическими упражнениями",
-              "kk": "",
+              "kk": "дене жаттығуларын жасау",
               "example": "I do exercise three times a week."
             },
             {
               "term": "take photos",
               "ru": "фотографировать",
-              "kk": "",
+              "kk": "суретке түсіру",
               "example": "He takes photos of the city."
             },
             {
               "term": "listen to podcasts",
               "ru": "слушать подкасты",
-              "kk": "",
+              "kk": "подкаст тыңдау",
               "example": "I listen to podcasts on the bus."
             },
             {
               "term": "meet friends",
               "ru": "встречаться с друзьями",
-              "kk": "",
+              "kk": "достармен кездесу",
               "example": "I meet friends at the weekend."
             },
             {
               "term": "stay in",
               "ru": "оставаться дома",
-              "kk": "",
+              "kk": "үйде отыру",
               "example": "We stay in on Friday evenings."
             },
             {
               "term": "try something new",
               "ru": "пробовать новое",
-              "kk": "",
+              "kk": "жаңа нәрсені байқап көру",
               "example": "I try something new every month."
             }
           ]
@@ -184,8 +184,8 @@ export const preIntermediateLessons: SeedLesson[] = [
       "lesson_id": "00000000-0000-4000-8000-000000001002",
       "video_url": "",
       "body": "Goal: describe routines with the present simple and frequency expressions.\n\nRead:\n\n> My name is Dana. I work in a bookshop, so I spend a lot of time indoors. On Tuesdays, I go swimming before work. My friend Ayan comes with me, but he doesn't swim for long. He prefers the café! We usually meet friends on Friday evenings. I sometimes stay in and play board games with my sister. She studies at university and doesn't have much free time. On Sundays, we both put our phones away and go for a walk. We don't do anything expensive, but we always have something to talk about.\n\nCheck: 1 Where does Dana work? 2 When does she swim? 3 Does Ayan swim for a long time? 4 Who plays board games with Dana? 5 What do the sisters do on Sundays?\n\nLanguage:\n- I/you/we/they **play**. He/she **plays**.\n- I **don't play**. She **doesn't play**. Not “doesn't plays”.\n- **Do** you play? **Does** she play?\n- I **usually walk**. She **is often busy**. Frequency adverbs normally go before the main verb, but after be.\n- once a week; twice a month; three times a week; every day.\n\nRussian support: Present simple описывает привычки и регулярные действия. После does/doesn't основной глагол используется без -s.\n\nPractice: 1 Dana ___ (work) in a bookshop. 2 Her sister ___ (not/have) much free time. 3 ___ Ayan ___ (prefer) the café? 4 They ___ (not/do) expensive activities. 5 Put in order: often / is / tired / he. 6 Correct: “She goes swimming twice week.”\n\nWrite: Describe your real week in 60–80 words. Use four activity phrases and three different frequency expressions.",
-      "body_kk": "Goal: describe routines with the present simple and frequency expressions.\n\nRead:\n\n> My name is Dana. I work in a bookshop, so I spend a lot of time indoors. On Tuesdays, I go swimming before work. My friend Ayan comes with me, but he doesn't swim for long. He prefers the café! We usually meet friends on Friday evenings. I sometimes stay in and play board games with my sister. She studies at university and doesn't have much free time. On Sundays, we both put our phones away and go for a walk. We don't do anything expensive, but we always have something to talk about.\n\nCheck: 1 Where does Dana work? 2 When does she swim? 3 Does Ayan swim for a long time? 4 Who plays board games with Dana? 5 What do the sisters do on Sundays?\n\nLanguage:\n- I/you/we/they **play**. He/she **plays**.\n- I **don't play**. She **doesn't play**. Not “doesn't plays”.\n- **Do** you play? **Does** she play?\n- I **usually walk**. She **is often busy**. Frequency adverbs normally go before the main verb, but after be.\n- once a week; twice a month; three times a week; every day.\n\nRussian support: Present simple описывает привычки и регулярные действия. После does/doesn't основной глагол используется без -s.\n\nPractice: 1 Dana ___ (work) in a bookshop. 2 Her sister ___ (not/have) much free time. 3 ___ Ayan ___ (prefer) the café? 4 They ___ (not/do) expensive activities. 5 Put in order: often / is / tired / he. 6 Correct: “She goes swimming twice week.”\n\nWrite: Describe your real week in 60–80 words. Use four activity phrases and three different frequency expressions.",
-      "body_en": "Goal: describe routines with the present simple and frequency expressions.\n\nRead:\n\n> My name is Dana. I work in a bookshop, so I spend a lot of time indoors. On Tuesdays, I go swimming before work. My friend Ayan comes with me, but he doesn't swim for long. He prefers the café! We usually meet friends on Friday evenings. I sometimes stay in and play board games with my sister. She studies at university and doesn't have much free time. On Sundays, we both put our phones away and go for a walk. We don't do anything expensive, but we always have something to talk about.\n\nCheck: 1 Where does Dana work? 2 When does she swim? 3 Does Ayan swim for a long time? 4 Who plays board games with Dana? 5 What do the sisters do on Sundays?\n\nLanguage:\n- I/you/we/they **play**. He/she **plays**.\n- I **don't play**. She **doesn't play**. Not “doesn't plays”.\n- **Do** you play? **Does** she play?\n- I **usually walk**. She **is often busy**. Frequency adverbs normally go before the main verb, but after be.\n- once a week; twice a month; three times a week; every day.\n\nRussian support: Present simple описывает привычки и регулярные действия. После does/doesn't основной глагол используется без -s.\n\nPractice: 1 Dana ___ (work) in a bookshop. 2 Her sister ___ (not/have) much free time. 3 ___ Ayan ___ (prefer) the café? 4 They ___ (not/do) expensive activities. 5 Put in order: often / is / tired / he. 6 Correct: “She goes swimming twice week.”\n\nWrite: Describe your real week in 60–80 words. Use four activity phrases and three different frequency expressions."
+      "body_kk": "Goal: describe routines with the present simple and frequency expressions.\n\nRead:\n\n> My name is Dana. I work in a bookshop, so I spend a lot of time indoors. On Tuesdays, I go swimming before work. My friend Ayan comes with me, but he doesn't swim for long. He prefers the café! We usually meet friends on Friday evenings. I sometimes stay in and play board games with my sister. She studies at university and doesn't have much free time. On Sundays, we both put our phones away and go for a walk. We don't do anything expensive, but we always have something to talk about.\n\nCheck: 1 Where does Dana work? 2 When does she swim? 3 Does Ayan swim for a long time? 4 Who plays board games with Dana? 5 What do the sisters do on Sundays?\n\nLanguage:\n- I/you/we/they **play**. He/she **plays**.\n- I **don't play**. She **doesn't play**. Not “doesn't plays”.\n- **Do** you play? **Does** she play?\n- I **usually walk**. She **is often busy**. Frequency adverbs normally go before the main verb, but after be.\n- once a week; twice a month; three times a week; every day.\n\nKazakh support: Present simple әдеттерді және үнемі қайталанатын әрекеттерді сипаттайды. does/doesn't сөзінен кейін негізгі етістікке -s жалғанбайды.\n\nPractice: 1 Dana ___ (work) in a bookshop. 2 Her sister ___ (not/have) much free time. 3 ___ Ayan ___ (prefer) the café? 4 They ___ (not/do) expensive activities. 5 Put in order: often / is / tired / he. 6 Correct: “She goes swimming twice week.”\n\nWrite: Describe your real week in 60–80 words. Use four activity phrases and three different frequency expressions.",
+      "body_en": "Goal: describe routines with the present simple and frequency expressions.\n\nRead:\n\n> My name is Dana. I work in a bookshop, so I spend a lot of time indoors. On Tuesdays, I go swimming before work. My friend Ayan comes with me, but he doesn't swim for long. He prefers the café! We usually meet friends on Friday evenings. I sometimes stay in and play board games with my sister. She studies at university and doesn't have much free time. On Sundays, we both put our phones away and go for a walk. We don't do anything expensive, but we always have something to talk about.\n\nCheck: 1 Where does Dana work? 2 When does she swim? 3 Does Ayan swim for a long time? 4 Who plays board games with Dana? 5 What do the sisters do on Sundays?\n\nLanguage:\n- I/you/we/they **play**. He/she **plays**.\n- I **don't play**. She **doesn't play**. Not “doesn't plays”.\n- **Do** you play? **Does** she play?\n- I **usually walk**. She **is often busy**. Frequency adverbs normally go before the main verb, but after be.\n- once a week; twice a month; three times a week; every day.\n\nPractice: 1 Dana ___ (work) in a bookshop. 2 Her sister ___ (not/have) much free time. 3 ___ Ayan ___ (prefer) the café? 4 They ___ (not/do) expensive activities. 5 Put in order: often / is / tired / he. 6 Correct: “She goes swimming twice week.”\n\nWrite: Describe your real week in 60–80 words. Use four activity phrases and three different frequency expressions."
     },
     "tasks": [
       {
@@ -530,8 +530,8 @@ export const preIntermediateLessons: SeedLesson[] = [
       "lesson_id": "00000000-0000-4000-8000-000000001007",
       "video_url": "",
       "body": "Goal: describe a past experience and your feelings.\n\n- **try something for the first time** — попробовать впервые. I tried badminton for the first time.\n- **join a club** — вступить в клуб. I joined a photography club.\n- **sign up for a class** — записаться на занятие. She signed up for a dance class.\n- **meet someone new** — познакомиться с новым человеком. We met someone new.\n- **make a mistake** — ошибиться. I made a small mistake.\n- **ask for help** — попросить помощи. He asked for help.\n- **feel nervous** — нервничать. I felt nervous before the lesson.\n- **feel excited** — испытывать радостное волнение. She felt excited about the trip.\n- **feel embarrassed** — чувствовать неловкость. I felt embarrassed about my mistake.\n- **feel proud** — гордиться. We felt proud after the match.\n- **feel disappointed** — чувствовать разочарование. He felt disappointed with the result.\n- **give it another try** — попробовать ещё раз. I gave it another try on Sunday.\n\nMeaning check: Choose a feeling: 1 You want to speak, but worry about mistakes. 2 You finish a difficult task successfully. 3 An activity is worse than you expected. 4 You look forward to your first trip abroad.\n\nPersonal response: “The first time I …, I felt … because …”. You can use a fictional experience if you prefer.",
-      "body_kk": "Goal: describe a past experience and your feelings.\n\n- **try something for the first time** — попробовать впервые. I tried badminton for the first time.\n- **join a club** — вступить в клуб. I joined a photography club.\n- **sign up for a class** — записаться на занятие. She signed up for a dance class.\n- **meet someone new** — познакомиться с новым человеком. We met someone new.\n- **make a mistake** — ошибиться. I made a small mistake.\n- **ask for help** — попросить помощи. He asked for help.\n- **feel nervous** — нервничать. I felt nervous before the lesson.\n- **feel excited** — испытывать радостное волнение. She felt excited about the trip.\n- **feel embarrassed** — чувствовать неловкость. I felt embarrassed about my mistake.\n- **feel proud** — гордиться. We felt proud after the match.\n- **feel disappointed** — чувствовать разочарование. He felt disappointed with the result.\n- **give it another try** — попробовать ещё раз. I gave it another try on Sunday.\n\nMeaning check: Choose a feeling: 1 You want to speak, but worry about mistakes. 2 You finish a difficult task successfully. 3 An activity is worse than you expected. 4 You look forward to your first trip abroad.\n\nPersonal response: “The first time I …, I felt … because …”. You can use a fictional experience if you prefer.",
-      "body_en": "Goal: describe a past experience and your feelings.\n\n- **try something for the first time** — попробовать впервые. I tried badminton for the first time.\n- **join a club** — вступить в клуб. I joined a photography club.\n- **sign up for a class** — записаться на занятие. She signed up for a dance class.\n- **meet someone new** — познакомиться с новым человеком. We met someone new.\n- **make a mistake** — ошибиться. I made a small mistake.\n- **ask for help** — попросить помощи. He asked for help.\n- **feel nervous** — нервничать. I felt nervous before the lesson.\n- **feel excited** — испытывать радостное волнение. She felt excited about the trip.\n- **feel embarrassed** — чувствовать неловкость. I felt embarrassed about my mistake.\n- **feel proud** — гордиться. We felt proud after the match.\n- **feel disappointed** — чувствовать разочарование. He felt disappointed with the result.\n- **give it another try** — попробовать ещё раз. I gave it another try on Sunday.\n\nMeaning check: Choose a feeling: 1 You want to speak, but worry about mistakes. 2 You finish a difficult task successfully. 3 An activity is worse than you expected. 4 You look forward to your first trip abroad.\n\nPersonal response: “The first time I …, I felt … because …”. You can use a fictional experience if you prefer."
+      "body_kk": "Goal: describe a past experience and your feelings.\n\n- **try something for the first time** — бір нәрсені алғаш рет байқап көру. I tried badminton for the first time.\n- **join a club** — клубқа қосылу. I joined a photography club.\n- **sign up for a class** — сабаққа жазылу. She signed up for a dance class.\n- **meet someone new** — жаңа адаммен танысу. We met someone new.\n- **make a mistake** — қателесу. I made a small mistake.\n- **ask for help** — көмек сұрау. He asked for help.\n- **feel nervous** — толқу, абыржу. I felt nervous before the lesson.\n- **feel excited** — қуанып толқу. She felt excited about the trip.\n- **feel embarrassed** — ыңғайсыздану. I felt embarrassed about my mistake.\n- **feel proud** — мақтаныш сезіну. We felt proud after the match.\n- **feel disappointed** — көңілі қалу. He felt disappointed with the result.\n- **give it another try** — тағы бір рет байқап көру. I gave it another try on Sunday.\n\nMeaning check: Choose a feeling: 1 You want to speak, but worry about mistakes. 2 You finish a difficult task successfully. 3 An activity is worse than you expected. 4 You look forward to your first trip abroad.\n\nPersonal response: “The first time I …, I felt … because …”. You can use a fictional experience if you prefer.",
+      "body_en": "Goal: describe a past experience and your feelings.\n\n- **try something for the first time** — I tried badminton for the first time.\n- **join a club** — I joined a photography club.\n- **sign up for a class** — She signed up for a dance class.\n- **meet someone new** — We met someone new.\n- **make a mistake** — I made a small mistake.\n- **ask for help** — He asked for help.\n- **feel nervous** — I felt nervous before the lesson.\n- **feel excited** — She felt excited about the trip.\n- **feel embarrassed** — I felt embarrassed about my mistake.\n- **feel proud** — We felt proud after the match.\n- **feel disappointed** — He felt disappointed with the result.\n- **give it another try** — I gave it another try on Sunday.\n\nMeaning check: Choose a feeling: 1 You want to speak, but worry about mistakes. 2 You finish a difficult task successfully. 3 An activity is worse than you expected. 4 You look forward to your first trip abroad.\n\nPersonal response: “The first time I …, I felt … because …”. You can use a fictional experience if you prefer."
     },
     "tasks": [
       {
@@ -550,73 +550,73 @@ export const preIntermediateLessons: SeedLesson[] = [
             {
               "term": "try something for the first time",
               "ru": "попробовать впервые",
-              "kk": "",
+              "kk": "бір нәрсені алғаш рет байқап көру",
               "example": "I tried badminton for the first time."
             },
             {
               "term": "join a club",
               "ru": "вступить в клуб",
-              "kk": "",
+              "kk": "клубқа қосылу",
               "example": "I joined a photography club."
             },
             {
               "term": "sign up for a class",
               "ru": "записаться на занятие",
-              "kk": "",
+              "kk": "сабаққа жазылу",
               "example": "She signed up for a dance class."
             },
             {
               "term": "meet someone new",
               "ru": "познакомиться с новым человеком",
-              "kk": "",
+              "kk": "жаңа адаммен танысу",
               "example": "We met someone new."
             },
             {
               "term": "make a mistake",
               "ru": "ошибиться",
-              "kk": "",
+              "kk": "қателесу",
               "example": "I made a small mistake."
             },
             {
               "term": "ask for help",
               "ru": "попросить помощи",
-              "kk": "",
+              "kk": "көмек сұрау",
               "example": "He asked for help."
             },
             {
               "term": "feel nervous",
               "ru": "нервничать",
-              "kk": "",
+              "kk": "толқу, абыржу",
               "example": "I felt nervous before the lesson."
             },
             {
               "term": "feel excited",
               "ru": "испытывать радостное волнение",
-              "kk": "",
+              "kk": "қуанып толқу",
               "example": "She felt excited about the trip."
             },
             {
               "term": "feel embarrassed",
               "ru": "чувствовать неловкость",
-              "kk": "",
+              "kk": "ыңғайсыздану",
               "example": "I felt embarrassed about my mistake."
             },
             {
               "term": "feel proud",
               "ru": "гордиться",
-              "kk": "",
+              "kk": "мақтаныш сезіну",
               "example": "We felt proud after the match."
             },
             {
               "term": "feel disappointed",
               "ru": "чувствовать разочарование",
-              "kk": "",
+              "kk": "көңілі қалу",
               "example": "He felt disappointed with the result."
             },
             {
               "term": "give it another try",
               "ru": "попробовать ещё раз",
-              "kk": "",
+              "kk": "тағы бір рет байқап көру",
               "example": "I gave it another try on Sunday."
             }
           ]
@@ -740,8 +740,8 @@ export const preIntermediateLessons: SeedLesson[] = [
       "lesson_id": "00000000-0000-4000-8000-000000001009",
       "video_url": "",
       "body": "Goal: ask questions about completed events.\n\nModels: “When did you join?”; “Who did you meet?”; “Did you enjoy it?”; “Were you nervous?”; “Was the lesson difficult?”\n\nRussian support: После did используйте начальную форму: “Did you go?”, не “Did you went?”. С was/were вспомогательный did не нужен.\n\nRepair: 1 Where did you went? 2 Did she enjoyed it? 3 Did you were tired? 4 When you arrived?\n\nBuild: 5 who / you / meet? 6 the people / friendly / be? 7 what / you / do / after the class?\n\nPronunciation mini-lab: Regular -ed endings have three common pronunciations: /t/ in **walked**, /d/ in **played**, /ɪd/ in **wanted**. The extra syllable is used after /t/ or /d/. Sort: watched, visited, enjoyed, needed, helped, arrived.\n\nTask: Interview a partner about the last time they tried something new. Ask at least five questions; include one question with was/were and one follow-up question. Solo option: make an interview with two voices.",
-      "body_kk": "Goal: ask questions about completed events.\n\nModels: “When did you join?”; “Who did you meet?”; “Did you enjoy it?”; “Were you nervous?”; “Was the lesson difficult?”\n\nRussian support: После did используйте начальную форму: “Did you go?”, не “Did you went?”. С was/were вспомогательный did не нужен.\n\nRepair: 1 Where did you went? 2 Did she enjoyed it? 3 Did you were tired? 4 When you arrived?\n\nBuild: 5 who / you / meet? 6 the people / friendly / be? 7 what / you / do / after the class?\n\nPronunciation mini-lab: Regular -ed endings have three common pronunciations: /t/ in **walked**, /d/ in **played**, /ɪd/ in **wanted**. The extra syllable is used after /t/ or /d/. Sort: watched, visited, enjoyed, needed, helped, arrived.\n\nTask: Interview a partner about the last time they tried something new. Ask at least five questions; include one question with was/were and one follow-up question. Solo option: make an interview with two voices.",
-      "body_en": "Goal: ask questions about completed events.\n\nModels: “When did you join?”; “Who did you meet?”; “Did you enjoy it?”; “Were you nervous?”; “Was the lesson difficult?”\n\nRussian support: После did используйте начальную форму: “Did you go?”, не “Did you went?”. С was/were вспомогательный did не нужен.\n\nRepair: 1 Where did you went? 2 Did she enjoyed it? 3 Did you were tired? 4 When you arrived?\n\nBuild: 5 who / you / meet? 6 the people / friendly / be? 7 what / you / do / after the class?\n\nPronunciation mini-lab: Regular -ed endings have three common pronunciations: /t/ in **walked**, /d/ in **played**, /ɪd/ in **wanted**. The extra syllable is used after /t/ or /d/. Sort: watched, visited, enjoyed, needed, helped, arrived.\n\nTask: Interview a partner about the last time they tried something new. Ask at least five questions; include one question with was/were and one follow-up question. Solo option: make an interview with two voices."
+      "body_kk": "Goal: ask questions about completed events.\n\nModels: “When did you join?”; “Who did you meet?”; “Did you enjoy it?”; “Were you nervous?”; “Was the lesson difficult?”\n\nKazakh support: did сөзінен кейін етістіктің бастапқы түрін қолданыңыз: “Did you go?”, “Did you went?” емес. was/were бар сөйлемде көмекші did қажет емес.\n\nRepair: 1 Where did you went? 2 Did she enjoyed it? 3 Did you were tired? 4 When you arrived?\n\nBuild: 5 who / you / meet? 6 the people / friendly / be? 7 what / you / do / after the class?\n\nPronunciation mini-lab: Regular -ed endings have three common pronunciations: /t/ in **walked**, /d/ in **played**, /ɪd/ in **wanted**. The extra syllable is used after /t/ or /d/. Sort: watched, visited, enjoyed, needed, helped, arrived.\n\nTask: Interview a partner about the last time they tried something new. Ask at least five questions; include one question with was/were and one follow-up question. Solo option: make an interview with two voices.",
+      "body_en": "Goal: ask questions about completed events.\n\nModels: “When did you join?”; “Who did you meet?”; “Did you enjoy it?”; “Were you nervous?”; “Was the lesson difficult?”\n\nRepair: 1 Where did you went? 2 Did she enjoyed it? 3 Did you were tired? 4 When you arrived?\n\nBuild: 5 who / you / meet? 6 the people / friendly / be? 7 what / you / do / after the class?\n\nPronunciation mini-lab: Regular -ed endings have three common pronunciations: /t/ in **walked**, /d/ in **played**, /ɪd/ in **wanted**. The extra syllable is used after /t/ or /d/. Sort: watched, visited, enjoyed, needed, helped, arrived.\n\nTask: Interview a partner about the last time they tried something new. Ask at least five questions; include one question with was/were and one follow-up question. Solo option: make an interview with two voices."
     },
     "tasks": [
       {
@@ -1042,8 +1042,8 @@ export const preIntermediateLessons: SeedLesson[] = [
       "lesson_id": "00000000-0000-4000-8000-000000001013",
       "video_url": "",
       "body": "Goal: describe work, study and rest with useful phrases.\n\n- **wake up** — просыпаться. I wake up at seven.\n- **get ready** — собираться. I get ready in twenty minutes.\n- **commute to work** — ездить на работу. She commutes to work by bus.\n- **start a shift** — начинать смену. He starts a shift at eight.\n- **finish work** — заканчивать работу. We finish work at six.\n- **take a break** — делать перерыв. I take a break at eleven.\n- **work from home** — работать из дома. She works from home on Mondays.\n- **deal with customers** — работать с клиентами. I deal with customers every day.\n- **work outdoors** — работать на открытом воздухе. They work outdoors.\n- **work in a team** — работать в команде. We work in a small team.\n- **have a day off** — иметь выходной. I have a day off on Tuesday.\n- **get enough sleep** — высыпаться. I try to get enough sleep.\n\nJobs: receptionist, shop assistant, delivery driver, gardener, office assistant, fitness instructor. Gender does not determine suitability for any job.\n\nMatch: 1 welcomes hotel guests; 2 helps shoppers; 3 delivers parcels; 4 looks after plants; 5 leads exercise classes; 6 organizes office documents.\n\nTask: Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest.",
-      "body_kk": "Goal: describe work, study and rest with useful phrases.\n\n- **wake up** — просыпаться. I wake up at seven.\n- **get ready** — собираться. I get ready in twenty minutes.\n- **commute to work** — ездить на работу. She commutes to work by bus.\n- **start a shift** — начинать смену. He starts a shift at eight.\n- **finish work** — заканчивать работу. We finish work at six.\n- **take a break** — делать перерыв. I take a break at eleven.\n- **work from home** — работать из дома. She works from home on Mondays.\n- **deal with customers** — работать с клиентами. I deal with customers every day.\n- **work outdoors** — работать на открытом воздухе. They work outdoors.\n- **work in a team** — работать в команде. We work in a small team.\n- **have a day off** — иметь выходной. I have a day off on Tuesday.\n- **get enough sleep** — высыпаться. I try to get enough sleep.\n\nJobs: receptionist, shop assistant, delivery driver, gardener, office assistant, fitness instructor. Gender does not determine suitability for any job.\n\nMatch: 1 welcomes hotel guests; 2 helps shoppers; 3 delivers parcels; 4 looks after plants; 5 leads exercise classes; 6 organizes office documents.\n\nTask: Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest.",
-      "body_en": "Goal: describe work, study and rest with useful phrases.\n\n- **wake up** — просыпаться. I wake up at seven.\n- **get ready** — собираться. I get ready in twenty minutes.\n- **commute to work** — ездить на работу. She commutes to work by bus.\n- **start a shift** — начинать смену. He starts a shift at eight.\n- **finish work** — заканчивать работу. We finish work at six.\n- **take a break** — делать перерыв. I take a break at eleven.\n- **work from home** — работать из дома. She works from home on Mondays.\n- **deal with customers** — работать с клиентами. I deal with customers every day.\n- **work outdoors** — работать на открытом воздухе. They work outdoors.\n- **work in a team** — работать в команде. We work in a small team.\n- **have a day off** — иметь выходной. I have a day off on Tuesday.\n- **get enough sleep** — высыпаться. I try to get enough sleep.\n\nJobs: receptionist, shop assistant, delivery driver, gardener, office assistant, fitness instructor. Gender does not determine suitability for any job.\n\nMatch: 1 welcomes hotel guests; 2 helps shoppers; 3 delivers parcels; 4 looks after plants; 5 leads exercise classes; 6 organizes office documents.\n\nTask: Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest."
+      "body_kk": "Goal: describe work, study and rest with useful phrases.\n\n- **wake up** — ояну. I wake up at seven.\n- **get ready** — дайындалу. I get ready in twenty minutes.\n- **commute to work** — жұмысқа қатынау. She commutes to work by bus.\n- **start a shift** — ауысымды бастау. He starts a shift at eight.\n- **finish work** — жұмысты аяқтау. We finish work at six.\n- **take a break** — үзіліс жасау. I take a break at eleven.\n- **work from home** — үйден жұмыс істеу. She works from home on Mondays.\n- **deal with customers** — клиенттермен жұмыс істеу. I deal with customers every day.\n- **work outdoors** — ашық ауада жұмыс істеу. They work outdoors.\n- **work in a team** — командада жұмыс істеу. We work in a small team.\n- **have a day off** — демалыс күні болу. I have a day off on Tuesday.\n- **get enough sleep** — жеткілікті ұйықтау. I try to get enough sleep.\n\nJobs: receptionist, shop assistant, delivery driver, gardener, office assistant, fitness instructor. Gender does not determine suitability for any job.\n\nMatch: 1 welcomes hotel guests; 2 helps shoppers; 3 delivers parcels; 4 looks after plants; 5 leads exercise classes; 6 organizes office documents.\n\nTask: Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest.",
+      "body_en": "Goal: describe work, study and rest with useful phrases.\n\n- **wake up** — I wake up at seven.\n- **get ready** — I get ready in twenty minutes.\n- **commute to work** — She commutes to work by bus.\n- **start a shift** — He starts a shift at eight.\n- **finish work** — We finish work at six.\n- **take a break** — I take a break at eleven.\n- **work from home** — She works from home on Mondays.\n- **deal with customers** — I deal with customers every day.\n- **work outdoors** — They work outdoors.\n- **work in a team** — We work in a small team.\n- **have a day off** — I have a day off on Tuesday.\n- **get enough sleep** — I try to get enough sleep.\n\nJobs: receptionist, shop assistant, delivery driver, gardener, office assistant, fitness instructor. Gender does not determine suitability for any job.\n\nMatch: 1 welcomes hotel guests; 2 helps shoppers; 3 delivers parcels; 4 looks after plants; 5 leads exercise classes; 6 organizes office documents.\n\nTask: Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest."
     },
     "tasks": [
       {
@@ -1062,73 +1062,73 @@ export const preIntermediateLessons: SeedLesson[] = [
             {
               "term": "wake up",
               "ru": "просыпаться",
-              "kk": "",
+              "kk": "ояну",
               "example": "I wake up at seven."
             },
             {
               "term": "get ready",
               "ru": "собираться",
-              "kk": "",
+              "kk": "дайындалу",
               "example": "I get ready in twenty minutes."
             },
             {
               "term": "commute to work",
               "ru": "ездить на работу",
-              "kk": "",
+              "kk": "жұмысқа қатынау",
               "example": "She commutes to work by bus."
             },
             {
               "term": "start a shift",
               "ru": "начинать смену",
-              "kk": "",
+              "kk": "ауысымды бастау",
               "example": "He starts a shift at eight."
             },
             {
               "term": "finish work",
               "ru": "заканчивать работу",
-              "kk": "",
+              "kk": "жұмысты аяқтау",
               "example": "We finish work at six."
             },
             {
               "term": "take a break",
               "ru": "делать перерыв",
-              "kk": "",
+              "kk": "үзіліс жасау",
               "example": "I take a break at eleven."
             },
             {
               "term": "work from home",
               "ru": "работать из дома",
-              "kk": "",
+              "kk": "үйден жұмыс істеу",
               "example": "She works from home on Mondays."
             },
             {
               "term": "deal with customers",
               "ru": "работать с клиентами",
-              "kk": "",
+              "kk": "клиенттермен жұмыс істеу",
               "example": "I deal with customers every day."
             },
             {
               "term": "work outdoors",
               "ru": "работать на открытом воздухе",
-              "kk": "",
+              "kk": "ашық ауада жұмыс істеу",
               "example": "They work outdoors."
             },
             {
               "term": "work in a team",
               "ru": "работать в команде",
-              "kk": "",
+              "kk": "командада жұмыс істеу",
               "example": "We work in a small team."
             },
             {
               "term": "have a day off",
               "ru": "иметь выходной",
-              "kk": "",
+              "kk": "демалыс күні болу",
               "example": "I have a day off on Tuesday."
             },
             {
               "term": "get enough sleep",
               "ru": "высыпаться",
-              "kk": "",
+              "kk": "жеткілікті ұйықтау",
               "example": "I try to get enough sleep."
             }
           ]
@@ -1252,8 +1252,8 @@ export const preIntermediateLessons: SeedLesson[] = [
       "lesson_id": "00000000-0000-4000-8000-000000001015",
       "video_url": "",
       "body": "Goal: distinguish can/can't from have to/don't have to.\n\nExamples:\n- Ability: “I **can** use spreadsheets.” / “I **can't** drive.”\n- Permission: “You **can** use this room for your break.”\n- A rule refusing permission: “You **can't** park here.”\n- Requirement: “We **have to** arrive before nine.” / “She **has to** wear a uniform.”\n- No requirement: “You **don't have to** work on Sundays.” It is optional, not forbidden.\n- Question: “**Does** she **have to** work on Sundays?”\n\nRussian support: **don't have to** = «не обязательно», а не «нельзя». Сравните: “You don't have to wear a uniform” и “You can't wear outdoor shoes here.”\n\nChoose:\n1 The employer provides lunch. You ___ bring food, but you can. (don't have to / can't)\n2 A driving licence is required. Drivers ___ have one. (have to / don't have to)\n3 Photography is forbidden in this room. You ___ take photos. (can't / don't have to)\n4 Sara knows how to repair bikes. She ___ repair them. (can / has to)\n5 He ___ wear a uniform. (have to / has to)\n6 ___ you have to start early? (Do / Can)\n\nTask: Make a fictional workplace guide with two requirements, two permissions, one prohibition and one optional action. Label the intended meaning of each sentence.",
-      "body_kk": "Goal: distinguish can/can't from have to/don't have to.\n\nExamples:\n- Ability: “I **can** use spreadsheets.” / “I **can't** drive.”\n- Permission: “You **can** use this room for your break.”\n- A rule refusing permission: “You **can't** park here.”\n- Requirement: “We **have to** arrive before nine.” / “She **has to** wear a uniform.”\n- No requirement: “You **don't have to** work on Sundays.” It is optional, not forbidden.\n- Question: “**Does** she **have to** work on Sundays?”\n\nRussian support: **don't have to** = «не обязательно», а не «нельзя». Сравните: “You don't have to wear a uniform” и “You can't wear outdoor shoes here.”\n\nChoose:\n1 The employer provides lunch. You ___ bring food, but you can. (don't have to / can't)\n2 A driving licence is required. Drivers ___ have one. (have to / don't have to)\n3 Photography is forbidden in this room. You ___ take photos. (can't / don't have to)\n4 Sara knows how to repair bikes. She ___ repair them. (can / has to)\n5 He ___ wear a uniform. (have to / has to)\n6 ___ you have to start early? (Do / Can)\n\nTask: Make a fictional workplace guide with two requirements, two permissions, one prohibition and one optional action. Label the intended meaning of each sentence.",
-      "body_en": "Goal: distinguish can/can't from have to/don't have to.\n\nExamples:\n- Ability: “I **can** use spreadsheets.” / “I **can't** drive.”\n- Permission: “You **can** use this room for your break.”\n- A rule refusing permission: “You **can't** park here.”\n- Requirement: “We **have to** arrive before nine.” / “She **has to** wear a uniform.”\n- No requirement: “You **don't have to** work on Sundays.” It is optional, not forbidden.\n- Question: “**Does** she **have to** work on Sundays?”\n\nRussian support: **don't have to** = «не обязательно», а не «нельзя». Сравните: “You don't have to wear a uniform” и “You can't wear outdoor shoes here.”\n\nChoose:\n1 The employer provides lunch. You ___ bring food, but you can. (don't have to / can't)\n2 A driving licence is required. Drivers ___ have one. (have to / don't have to)\n3 Photography is forbidden in this room. You ___ take photos. (can't / don't have to)\n4 Sara knows how to repair bikes. She ___ repair them. (can / has to)\n5 He ___ wear a uniform. (have to / has to)\n6 ___ you have to start early? (Do / Can)\n\nTask: Make a fictional workplace guide with two requirements, two permissions, one prohibition and one optional action. Label the intended meaning of each sentence."
+      "body_kk": "Goal: distinguish can/can't from have to/don't have to.\n\nExamples:\n- Ability: “I **can** use spreadsheets.” / “I **can't** drive.”\n- Permission: “You **can** use this room for your break.”\n- A rule refusing permission: “You **can't** park here.”\n- Requirement: “We **have to** arrive before nine.” / “She **has to** wear a uniform.”\n- No requirement: “You **don't have to** work on Sundays.” It is optional, not forbidden.\n- Question: “**Does** she **have to** work on Sundays?”\n\nKazakh support: **don't have to** = «міндетті емес», «болмайды» дегенді білдірмейді. Салыстырыңыз: “You don't have to wear a uniform” және “You can't wear outdoor shoes here.”\n\nChoose:\n1 The employer provides lunch. You ___ bring food, but you can. (don't have to / can't)\n2 A driving licence is required. Drivers ___ have one. (have to / don't have to)\n3 Photography is forbidden in this room. You ___ take photos. (can't / don't have to)\n4 Sara knows how to repair bikes. She ___ repair them. (can / has to)\n5 He ___ wear a uniform. (have to / has to)\n6 ___ you have to start early? (Do / Can)\n\nTask: Make a fictional workplace guide with two requirements, two permissions, one prohibition and one optional action. Label the intended meaning of each sentence.",
+      "body_en": "Goal: distinguish can/can't from have to/don't have to.\n\nExamples:\n- Ability: “I **can** use spreadsheets.” / “I **can't** drive.”\n- Permission: “You **can** use this room for your break.”\n- A rule refusing permission: “You **can't** park here.”\n- Requirement: “We **have to** arrive before nine.” / “She **has to** wear a uniform.”\n- No requirement: “You **don't have to** work on Sundays.” It is optional, not forbidden.\n- Question: “**Does** she **have to** work on Sundays?”\n\nChoose:\n1 The employer provides lunch. You ___ bring food, but you can. (don't have to / can't)\n2 A driving licence is required. Drivers ___ have one. (have to / don't have to)\n3 Photography is forbidden in this room. You ___ take photos. (can't / don't have to)\n4 Sara knows how to repair bikes. She ___ repair them. (can / has to)\n5 He ___ wear a uniform. (have to / has to)\n6 ___ you have to start early? (Do / Can)\n\nTask: Make a fictional workplace guide with two requirements, two permissions, one prohibition and one optional action. Label the intended meaning of each sentence."
     },
     "tasks": [
       {
