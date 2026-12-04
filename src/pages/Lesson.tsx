@@ -6,6 +6,8 @@ import { lessonCoverUrl } from "../lib/courseCovers";
 import { useI18n } from "../lib/i18n";
 import { RichText } from "../lib/richtext";
 import { Link } from "../lib/router";
+import type { Lesson } from "../lib/types";
+import { lessonLock, previousLesson, taskAttempted } from "../lib/unlock";
 import { useAsync } from "../lib/useAsync";
 import { embedUrl } from "../lib/youtube";
 import { TaskView } from "../tasks/TaskView";
@@ -14,7 +16,7 @@ import { errorText } from "../lib/util";
 
 export default function LessonPage({ id }: { id: string }) {
   const { t, pick } = useI18n();
-  const { profile, hasAccess } = useAuth();
+  const { profile, hasAccess, isAdmin } = useAuth();
   const toast = useToast();
   const view = useAsync(() => backend.getLesson(id), [id, profile?.id, hasAccess]);
   const progress = useAsync(() => (profile ? backend.getProgress(profile.id) : Promise.resolve(null)), [profile?.id]);
@@ -37,6 +39,10 @@ export default function LessonPage({ id }: { id: string }) {
   const prev = lessons[index - 1];
   const next = lessons[index + 1];
   const done = completed.has(lesson.id);
+  const lockOf = (item: Lesson) => lessonLock(item, lessons, completed, { hasAccess, isAdmin });
+  const before = previousLesson(lesson, lessons);
+  const attempts = progress.data;
+  const tried = attempts ? tasks.filter((task) => taskAttempted(task, attempts)).length : 0;
   const video = materials?.video_url ? embedUrl(materials.video_url) : null;
   const body = materials ? pick(materials, "body") : "";
   const cover = materials ? lessonCoverUrl(course, lesson) : undefined;
@@ -86,7 +92,11 @@ export default function LessonPage({ id }: { id: string }) {
             </header>
 
             {!materials ? (
-              <Paywall loggedIn={Boolean(profile)} />
+              lockOf(lesson) === "previous" && before ? (
+                <OrderLock previousId={before.id} />
+              ) : (
+                <Paywall loggedIn={Boolean(profile)} />
+              )
             ) : (
               <>
                 {cover && <img className="lesson-cover-photo" src={cover} alt="" width={1440} height={720} decoding="async" />}
@@ -119,6 +129,9 @@ export default function LessonPage({ id }: { id: string }) {
                     {tasks.map((task) => (
                       <TaskView key={task.id} task={task} progress={progress.data ?? null} onChange={progress.reload} />
                     ))}
+                    {profile && !done && next && (
+                      <Notice>{t("lesson.tasksProgress", { done: tried, total: tasks.length })}</Notice>
+                    )}
                   </section>
                 )}
                 <div className="lesson-footer">
@@ -130,7 +143,7 @@ export default function LessonPage({ id }: { id: string }) {
                     <span />
                   )}
                   <div className="row">
-                    {profile && !done && (
+                    {profile && !done && tasks.length === 0 && (
                       <Button variant="secondary" icon={CheckCircle2} loading={saving} onClick={() => void markDone()}>
                         {t("lesson.markDone")}
                       </Button>
@@ -154,7 +167,7 @@ export default function LessonPage({ id }: { id: string }) {
               <b lang="en">{pick(course, "title")}</b>
             </div>
             {lessons.map((item) => {
-              const open = hasAccess || item.is_free;
+              const open = lockOf(item) === "open";
               const isDone = completed.has(item.id);
               const Icon = isDone ? CheckCircle2 : !open ? Lock : item.id === lesson.id ? PlayCircle : Circle;
               return (
@@ -172,6 +185,26 @@ export default function LessonPage({ id }: { id: string }) {
             })}
           </nav>
         </div>
+      </div>
+    </div>
+  );
+}
+
+function OrderLock({ previousId }: { previousId: string }) {
+  const { t } = useI18n();
+  return (
+    <div className="paywall">
+      <span className="paywall-icon">
+        <Lock strokeWidth={1.75} />
+      </span>
+      <div className="stack-sm">
+        <h2 className="h3">{t("lesson.orderTitle")}</h2>
+        <p className="muted">{t("lesson.orderText")}</p>
+      </div>
+      <div className="row">
+        <Button variant="primary" size="lg" icon={ArrowLeft} to={`/lessons/${previousId}`}>
+          {t("lesson.goPrevious")}
+        </Button>
       </div>
     </div>
   );

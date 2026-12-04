@@ -9,6 +9,8 @@ import type {
   PaymentSettings,
   Plan,
   Profile,
+  QuizCheck,
+  QuizKey,
   StudentRow,
   Submission,
   Task,
@@ -28,6 +30,21 @@ const SUBMISSION_SELECT =
 
 export function createSupabaseBackend(): Backend {
   const db = supabase!;
+
+  // Quiz answers live in quiz_keys, which only admins can read. A database trigger
+  // moves them out of tasks.data whenever a quiz is saved; the editor puts them back.
+  const withKeys = async (tasks: Task[]) => {
+    const ids = tasks.filter((task) => task.kind === "quiz").map((task) => task.id);
+    if (!ids.length) return tasks;
+    const rows = check(await db.from("quiz_keys").select("task_id, keys").in("task_id", ids)) as { task_id: string; keys: QuizKey[] }[];
+    const keys = new Map(rows.map((row) => [row.task_id, row.keys]));
+    return tasks.map((task) => {
+      const key = keys.get(task.id);
+      if (!key) return task;
+      const questions = (task.data.questions ?? []).map((question, index) => ({ ...question, ...key[index] }));
+      return { ...task, data: { ...task.data, questions } };
+    });
+  };
 
   return {
     mode: "supabase",
@@ -163,6 +180,9 @@ export function createSupabaseBackend(): Backend {
           .upsert({ student_id: userId, task_id: taskId, score, total, updated_at: new Date().toISOString() }),
       );
     },
+    async checkQuiz(taskId, choices) {
+      return check(await db.rpc("check_quiz", { quiz: taskId, choices })) as QuizCheck;
+    },
     async uploadAudio(folder, blob) {
       const ext = blob.type.includes("ogg") ? "ogg" : blob.type.includes("mp4") ? "m4a" : "webm";
       const path = `${folder}/${newId()}.${ext}`;
@@ -271,7 +291,7 @@ export function createSupabaseBackend(): Backend {
         lesson,
         course: check(course) as Course,
         materials: (check(materials) as LessonMaterials | null) ?? { lesson_id: id, video_url: "", body: "", body_kk: "", body_en: "" },
-        tasks: (check(tasks) as Task[]).sort(bySort),
+        tasks: (await withKeys(check(tasks) as Task[])).sort(bySort),
       };
     },
     async saveLesson(lesson, materials) {
@@ -283,7 +303,8 @@ export function createSupabaseBackend(): Backend {
       check(await db.from("lessons").delete().eq("id", id));
     },
     async saveTask(task) {
-      return check(await db.from("tasks").upsert(task).select().single()) as Task;
+      const saved = check(await db.from("tasks").upsert(task).select().single()) as Task;
+      return (await withKeys([saved]))[0];
     },
     async deleteTask(id) {
       check(await db.from("tasks").delete().eq("id", id));

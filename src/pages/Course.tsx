@@ -4,6 +4,7 @@ import { backend } from "../lib/backend";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import { Link } from "../lib/router";
+import { lessonLock } from "../lib/unlock";
 import type { Lesson, Locale } from "../lib/types";
 import { useAsync } from "../lib/useAsync";
 import { Badge, Button, CATEGORY_META, CourseCover, Empty, ErrorState, Loading, ProgressBar } from "../ui";
@@ -46,8 +47,9 @@ export default function CoursePage({ slug }: { slug: string }) {
   const meta = CATEGORY_META[course.category];
   const completed = new Set(progress.data?.completed ?? []);
   const doneCount = lessons.filter((lesson) => completed.has(lesson.id)).length;
-  const firstOpen = lessons.find((lesson) => hasAccess || lesson.is_free);
-  const nextLesson = lessons.find((lesson) => !completed.has(lesson.id) && (hasAccess || lesson.is_free)) ?? firstOpen;
+  const lockOf = (lesson: Lesson) => lessonLock(lesson, lessons, completed, { hasAccess, isAdmin });
+  const firstOpen = lessons.find((lesson) => lockOf(lesson) === "open");
+  const nextLesson = lessons.find((lesson) => !completed.has(lesson.id) && lockOf(lesson) === "open") ?? firstOpen;
   const totalMinutes = lessons.reduce((sum, lesson) => sum + lesson.minutes, 0);
   const lessonNumbers = new Map(lessons.map((lesson, index) => [lesson.id, index + 1]));
   const sections = courseSections(slug, lessons, locale);
@@ -94,7 +96,8 @@ export default function CoursePage({ slug }: { slug: string }) {
                   {section.title && <h3 className="tile-title">{section.title}</h3>}
                   <ol className="lesson-list">
                     {section.lessons.map((lesson) => {
-                      const open = hasAccess || lesson.is_free;
+                      const lock = lockOf(lesson);
+                      const open = lock === "open";
                       const done = completed.has(lesson.id);
                       return (
                         <li key={lesson.id} className={`lesson-row ${done ? "done" : ""} ${open ? "" : "locked"}`}>
@@ -107,7 +110,11 @@ export default function CoursePage({ slug }: { slug: string }) {
                             <span className="lesson-side">
                               {lesson.is_free && !hasAccess && <Badge tone="success">{t("common.free")}</Badge>}
                               <span className="num">{t("common.minutes", { n: lesson.minutes })}</span>
-                              {open ? <ChevronRight strokeWidth={1.75} /> : <Lock strokeWidth={1.75} aria-label={t("course.locked")} />}
+                              {open ? (
+                                <ChevronRight strokeWidth={1.75} />
+                              ) : (
+                                <Lock strokeWidth={1.75} aria-label={t(lock === "previous" ? "course.lockedOrder" : "course.locked")} />
+                              )}
                             </span>
                           </Link>
                         </li>

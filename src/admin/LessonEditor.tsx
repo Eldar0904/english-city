@@ -439,14 +439,15 @@ function TaskEditor({
                       ghost
                       label={t("common.delete")}
                       disabled={question.options.length <= 2}
-                      onClick={() =>
+                      onClick={() => {
+                        const correct = question.correct ?? 0;
                         setData({
                           questions: update(data.questions ?? [], qi, {
                             options: question.options.filter((_, i) => i !== oi),
-                            correct: question.correct === oi ? 0 : question.correct > oi ? question.correct - 1 : question.correct,
+                            correct: correct === oi ? 0 : correct > oi ? correct - 1 : correct,
                           }),
-                        })
-                      }
+                        });
+                      }}
                     />
                   </div>
                 ))}
