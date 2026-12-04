@@ -25,22 +25,6 @@ describe("pre-intermediate content", () => {
     expect(lessons.filter(l=>l.tasks.some(t=>t.kind==='quiz'))).toHaveLength(3);
     expect(seedPlans[0].price).toBe(7700);
   });
-  it("gives each language its own support notes", () => {
-    const lessons = seedCourses.find(c => c.slug === "everyday-english-b1")!.lessons.filter(l => l.is_published);
-    for (const { materials: m, tasks } of lessons) {
-      expect(m.body_en).not.toMatch(/\p{Script=Cyrillic}/u);
-      expect(m.body_kk).not.toContain("Russian support:");
-      expect(m.body).not.toContain("Kazakh support:");
-      for (const word of tasks.flatMap(t => t.data.words ?? [])) {
-        expect(word.ru).not.toBe("");
-        expect(word.kk).not.toBe("");
-      }
-    }
-    const first = lessons[0].materials;
-    expect(first.body).toContain("ходить на прогулку");
-    expect(first.body_kk).toContain("серуенге шығу");
-    expect(first.body_kk).not.toContain("ходить на прогулку");
-  });
   it.each([['123',false],['1234',true],['abcdefgh',true],['abcdefghi',false],['!!!!',true]])("validates length without complexity: %s",(password,valid)=>{
     expect(signupPasswordIsValid(password)).toBe(valid);
   });
@@ -141,5 +125,24 @@ describe("Elementary A2", () => {
     expect(await upgraded.currentUserId()).toBe(user);
     expect((await upgraded.getProgress(user)).completed).toContain(course.lessons[0].id);
     expect((await upgraded.getCourse(elementaryA2Course.slug))?.lessons).toHaveLength(32);
+  });
+});
+
+describe("pre-intermediate support notes", () => {
+  it("gives each language its own support notes", () => {
+    const lessons = seedCourses.find(c => c.slug === "everyday-english-b1")!.lessons.filter(l => l.is_published);
+    for (const { materials: m, tasks } of lessons) {
+      expect(m.body_en).not.toMatch(/\p{Script=Cyrillic}/u);
+      expect(m.body_kk).not.toContain("Russian support:");
+      expect(m.body).not.toContain("Kazakh support:");
+      for (const word of tasks.flatMap(t => t.data.words ?? [])) {
+        expect(word.ru).not.toBe("");
+        expect(word.kk).not.toBe("");
+      }
+    }
+    const first = lessons[0].materials;
+    expect(first.body).toContain("ходить на прогулку");
+    expect(first.body_kk).toContain("серуенге шығу");
+    expect(first.body_kk).not.toContain("ходить на прогулку");
   });
 });
