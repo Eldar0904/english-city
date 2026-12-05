@@ -146,7 +146,7 @@ function SpeakerDemo() {
     <div className="card speaker-demo" aria-hidden="true">
       <div className="row-between">
         <Badge tone="violet" icon={Mic}>
-          Speaking · A2
+          {t("task.kind.pronunciation")} · A2
         </Badge>
         <span className="caption">2 / 3</span>
       </div>
