@@ -22,9 +22,7 @@ export default function Home() {
         <BannerArt />
         <span className="eyebrow">{t("home.overline")}</span>
         <h1 className="hero-title">
-          {t("home.titleBefore")}
-          <span lang="en">fluently</span>
-          {t("home.titleAfter")}
+          {t("home.title")}
         </h1>
         <p className="hero-lead">{t("home.lead")}</p>
         <Button variant="dark" arrow to="/courses">

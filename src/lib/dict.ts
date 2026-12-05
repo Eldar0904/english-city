@@ -42,8 +42,7 @@ const ru = {
   "audio.unavailable": "Запись недоступна",
 
   "home.overline": "Онлайн-школа английского",
-  "home.titleBefore": "Говорите ",
-  "home.titleAfter": " — шаг за шагом",
+  "home.title": "Говорите по-английски свободно — шаг за шагом",
   "home.lead": "Видеоуроки, задания с проверкой и тренажёр произношения: слушаете эталон, записываете себя и получаете отзыв преподавателя. Одна подписка — все курсы.",
   "home.ctaCourses": "Выбрать курс",
   "home.point1": "Первый урок каждого курса бесплатно",
@@ -483,8 +482,7 @@ const kk: Record<Key, string> = {
   "audio.unavailable": "Жазба қолжетімсіз",
 
   "home.overline": "Ағылшын тілінің онлайн мектебі",
-  "home.titleBefore": "Ағылшынша ",
-  "home.titleAfter": " сөйлеңіз — қадам сайын",
+  "home.title": "Ағылшынша еркін сөйлеңіз — қадам сайын",
   "home.lead": "Бейнесабақтар, тексерілетін тапсырмалар және айтылым тренажері: эталонды тыңдап, өзіңізді жазып, оқытушының пікірін аласыз. Бір жазылым — барлық курс.",
   "home.ctaCourses": "Курс таңдау",
   "home.point1": "Әр курстың алғашқы сабағы тегін",
@@ -922,8 +920,7 @@ const en: Record<Key, string> = {
   "audio.unavailable": "Recording unavailable",
 
   "home.overline": "Online English school",
-  "home.titleBefore": "Speak ",
-  "home.titleAfter": " — step by step",
+  "home.title": "Speak fluently — step by step",
   "home.lead": "Video lessons, checked assignments and a pronunciation trainer: listen to the model, record yourself and get feedback from a teacher. One subscription — every course.",
   "home.ctaCourses": "Choose a course",
   "home.point1": "The first lesson of every course is free",

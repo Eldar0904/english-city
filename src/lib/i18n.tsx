@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { dictionaries, type Key } from "./dict";
-import { useLocation } from "./router";
 import type { Locale } from "./types";
 
 const STORAGE_KEY = "ec-locale";
@@ -33,10 +32,8 @@ function pluralIndex(n: number, locale: Locale) {
 
 function useI18nValue() {
   const [preference, setLocaleState] = useState(initialLocalePreference);
-  const { path } = useLocation();
-  // English is only ever an explicit choice: many local browsers are set to English.
-  const prefersKazakh = typeof navigator !== "undefined" && navigator.language?.startsWith("kk");
-  const locale = preference ?? (path === "/start" || prefersKazakh ? "kk" : "ru");
+  // Kazakh-first school: every visitor starts in Kazakh until they pick another language.
+  const locale: Locale = preference ?? "kk";
 
   useEffect(() => {
     document.documentElement.lang = locale;
