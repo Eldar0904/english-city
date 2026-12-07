@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { backend } from "./backend";
+import { CLASS_MODE } from "./classMode";
 import type { Profile } from "./types";
 import { isActive } from "./util";
 
@@ -57,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const isAdmin = profile?.role === "admin";
   return (
     <AuthContext.Provider
-      value={{ ready, profile, accessUntil, isAdmin, hasAccess: isAdmin || isActive(accessUntil), refresh }}
+      value={{ ready, profile, accessUntil, isAdmin, hasAccess: CLASS_MODE || isAdmin || isActive(accessUntil), refresh }}
     >
       {children}
     </AuthContext.Provider>

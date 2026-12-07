@@ -7,6 +7,7 @@ import { Link } from "../lib/router";
 import type { Lesson, Locale } from "../lib/types";
 import { useAsync } from "../lib/useAsync";
 import { Badge, Button, CATEGORY_META, CourseCover, Empty, ErrorState, Loading, ProgressBar } from "../ui";
+import { CLASS_MODE } from "../lib/classMode";
 
 function courseSections(slug: string, lessons: Lesson[], locale: Locale) {
   if (slug !== ELEMENTARY_A2_SLUG) return [{ title: null, lessons }];
@@ -134,10 +135,12 @@ export default function CoursePage({ slug }: { slug: string }) {
               )}
               {hasAccess ? (
                 <>
-                  <p className="meta row">
-                    <Unlock size={16} strokeWidth={1.75} />
-                    {isAdmin ? t("course.adminAccess") : t("course.accessActive", { date: date(accessUntil) })}
-                  </p>
+                  {!CLASS_MODE && (
+                    <p className="meta row">
+                      <Unlock size={16} strokeWidth={1.75} />
+                      {isAdmin ? t("course.adminAccess") : t("course.accessActive", { date: date(accessUntil) })}
+                    </p>
+                  )}
                   {nextLesson && (
                     <Button variant="primary" size="lg" block arrow to={`/lessons/${nextLesson.id}`}>
                       {doneCount ? t("course.continue") : t("course.start")}

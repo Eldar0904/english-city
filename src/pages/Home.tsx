@@ -5,12 +5,13 @@ import { launchCopy } from "../lib/launchCopy";
 import { Link, navigate } from "../lib/router";
 import { LEVELS } from "../lib/types";
 import { useAsync } from "../lib/useAsync";
+import { CLASS_MODE } from "../lib/classMode";
 import { Badge, BannerArt, Button, CourseCard, PlanCard, StatTile } from "../ui";
 
 export default function Home() {
   const { t, locale } = useI18n();
   const courses = useAsync(() => backend.listCourses(), []);
-  const plans = useAsync(() => backend.listPlans(), []);
+  const plans = useAsync(() => (CLASS_MODE ? Promise.resolve([]) : backend.listPlans()), []);
 
   const list = courses.data ?? [];
   const levels = LEVELS.filter((level) => list.some((course) => course.level === level));
@@ -28,17 +29,21 @@ export default function Home() {
         <Button variant="dark" arrow to="/courses">
           {t("home.ctaCourses")}
         </Button>
-        <Link className="pill-chip" to="/start"><Gift size={17} />{launchCopy[locale].offer}</Link>
-        <div className="hero-points">
-          <span>
-            <CheckCircle2 strokeWidth={1.75} />
-            {t("home.point1")}
-          </span>
-          <span>
-            <CheckCircle2 strokeWidth={1.75} />
-            {t("home.point2")}
-          </span>
-        </div>
+        {!CLASS_MODE && (
+          <>
+            <Link className="pill-chip" to="/start"><Gift size={17} />{launchCopy[locale].offer}</Link>
+            <div className="hero-points">
+              <span>
+                <CheckCircle2 strokeWidth={1.75} />
+                {t("home.point1")}
+              </span>
+              <span>
+                <CheckCircle2 strokeWidth={1.75} />
+                {t("home.point2")}
+              </span>
+            </div>
+          </>
+        )}
       </section>
 
       {courses.data && (
@@ -70,6 +75,7 @@ export default function Home() {
         )}
       </section>
 
+      {!CLASS_MODE && (
       <section className="stack">
         <div className="section-head">
           <h2 className="section-title">{t("home.how")}</h2>
@@ -93,6 +99,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      )}
 
       <section className="feature-split">
         <div className="card stack-lg">
