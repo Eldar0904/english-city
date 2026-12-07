@@ -12,6 +12,7 @@ import Settings from "./admin/Settings";
 import Students from "./admin/Students";
 import { SiteLayout } from "./layout";
 import { AuthProvider } from "./lib/auth";
+import { hiddenInClassMode } from "./lib/classMode";
 import { I18nProvider, useI18n } from "./lib/i18n";
 import { matchPath, useLocation } from "./lib/router";
 import Account from "./pages/Account";
@@ -73,6 +74,12 @@ function NotFound() {
 
 function Routes() {
   const { path } = useLocation();
+  if (hiddenInClassMode(path))
+    return (
+      <SiteLayout>
+        <NotFound />
+      </SiteLayout>
+    );
   if (path === "/start") return <Launch />;
   // Sign-in is a standalone split screen, as in the design system, without the app frame.
   if (path === "/login" || path === "/signup") return <AuthPage mode={path === "/login" ? "login" : "signup"} />;

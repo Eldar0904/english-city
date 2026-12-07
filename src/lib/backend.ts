@@ -1,6 +1,8 @@
 import { isSupabaseConfigured } from "./supabase";
+import { CLASS_MODE } from "./classMode";
 import { createDemoBackend } from "./demoBackend";
 import { createSupabaseBackend } from "./supabaseBackend";
+import { sendToTeacher } from "./telegram";
 import type {
   AdminStats,
   Course,
@@ -97,4 +99,4 @@ export interface Backend {
 
 export const backend: Backend = isSupabaseConfigured
   ? createSupabaseBackend()
-  : createDemoBackend();
+  : createDemoBackend(CLASS_MODE ? { classMode: true, onSubmit: sendToTeacher } : {});
