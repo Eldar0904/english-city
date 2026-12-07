@@ -1,18 +1,23 @@
 import { Fragment, type ReactNode } from "react";
 
 // A tiny, safe subset of Markdown for lesson texts written in the admin:
-// "## heading", "- list item", "> quote", **bold**, *italic* and blank-line paragraphs.
+// "## heading", "- list item", "> quote", **bold**, *italic*, [links](https://…) and blank-line paragraphs.
 
 function inline(text: string): ReactNode[] {
   const out: ReactNode[] = [];
-  const pattern = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g;
+  const pattern = /(\[[^\]]+\]\(https:\/\/[^)\s]+\)|\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g;
   let last = 0;
   for (const match of text.matchAll(pattern)) {
     const index = match.index ?? 0;
     if (index > last) out.push(text.slice(last, index));
     const token = match[0];
+    const link = /^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/.exec(token);
     out.push(
-      token.startsWith("**") ? (
+      link ? (
+        <a key={index} href={link[2]} target="_blank" rel="noopener noreferrer">
+          {link[1]}
+        </a>
+      ) : token.startsWith("**") ? (
         <strong key={index}>{token.slice(2, -2)}</strong>
       ) : (
         <em key={index}>{token.slice(1, -1)}</em>

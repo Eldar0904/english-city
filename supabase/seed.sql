@@ -2170,169 +2170,237 @@ I went to a small café near the station. I ordered a bowl of soup and some brea
 Write a short review of a real or imaginary restaurant. Say what you ordered, describe the food, and recommend one dish to a friend.') on conflict do nothing;
 insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Тест по разделу', 'Бөлім бойынша тест', 'Unit check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Do you have ___ milk?","options":["any","an","a"],"correct":0},{"question":"How ___ bowls do we need?","options":["much","many","any"],"correct":1},{"question":"I bought a cake. ___ cake was delicious.","options":["An","Some","The"],"correct":2},{"question":"Can I have a ___ of water?","options":["bottle","bread","tomato"],"correct":0},{"question":"Which sentence recommends a dish?","options":["The menu is on the table.","Try the pumpkin soup.","I sat near the door."],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300241', '00000000-0000-4000-8000-000000003024', 1) on conflict do nothing;
 insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Напишите короткий отзыв о настоящем или вымышленном ресторане. Расскажите, что заказали, опишите еду и порекомендуйте другу одно блюдо.', 'Нақты не ойдан шығарылған мейрамхана туралы қысқа пікір жазыңыз. Не алғаныңызды айтып, тағамды сипаттаңыз және досыңызға бір тағам ұсыныңыз.', 'Write a short review of a real or imaginary restaurant. Say what you ordered, describe the food, and recommend one dish to a friend.', '{"min_words":20,"max_words":60,"checklist":["Name two items you ordered.","Use one adjective to describe a dish.","Give one recommendation."]}'::jsonb, '00000000-0000-4000-8000-000000300242', '00000000-0000-4000-8000-000000003024', 2) on conflict do nothing;
-insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003025', '00000000-0000-4000-8000-000000000500', 25, 25, '7.1 Во что они одеты?', '7.1 Олар не киіп жүр?', '7.1 What are they wearing?', 'Опишите одежду и действия, происходящие сейчас.', 'Киім мен қазір болып жатқан әрекеттерді сипаттаңыз.', 'Describe clothes and actions happening now.', false, true) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003025', '00000000-0000-4000-8000-000000000500', 25, 25, '7.1 Как мы добрались', '7.1 Қалай жеттік?', '7.1 Getting there', 'Говорите о транспорте и о том, что вы смогли или не смогли сделать в поездке.', 'Көлік туралы айтып, сапарда не істей алғаныңызды немесе не істей алмағаныңызды айтыңыз.', 'Talk about transport and say what you could or couldn''t do on a journey.', false, true) on conflict do nothing;
 insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003025', '', '## Прочитайте пример
 
-- Aida is wearing a green sweater. She is looking at a coat.
-- Two friends are waiting near the shoe store. They are not buying anything.
-- Is Daniyar trying on a jacket? — Yes, he is.
+- We went to Burabay by train. From the window we could see the lakes.
+- The last bus left at nine, and we missed it. We couldn''t find a taxi, so we walked back on foot.
+- It was a real adventure! — Could you sleep on the night train? — No, I couldn''t. It was too noisy.
 
 ## Языковая подсказка
 
-Для действия сейчас используйте am/is/are + глагол-ing: She is wearing a coat. В отрицании поставьте not после be, в вопросе — be перед подлежащим: Are they waiting? Take → taking, run → running.
+Для того, что было возможно в прошлом, используйте could + глагол, а если это было невозможно — couldn''t + глагол: We could see the mountains. I couldn''t find a taxi. Could и couldn''t одинаковы для всех лиц, а следующий глагол без -ed: she couldn''t sleep, а не she couldn''t slept. С транспортом используйте by: by bus, by train, by plane. А пешком — on foot.
 
 ## Попробуйте сами
 
-Посмотрите на людей вокруг или представьте улицу. Опишите три действия и два предмета одежды. Задайте вопрос об одном человеке.', '## Үлгіні оқыңыз
+Вспомните одну поездку. Расскажите, как вы добирались, что смогли сделать и чего не смогли.', '## Үлгіні оқыңыз
 
-- Aida is wearing a green sweater. She is looking at a coat.
-- Two friends are waiting near the shoe store. They are not buying anything.
-- Is Daniyar trying on a jacket? — Yes, he is.
-
-## Қолданатын тілдік үлгі
-
-Қазір болып жатқан әрекет үшін am/is/are + етістік-ing қолданыңыз: She is wearing a coat. Болымсыз сөйлемде be-ден кейін not қойыңыз. Сұрақта be бастауыштың алдына шығады: Are they waiting? Take → taking, run → running.
-
-## Өзіңіз қолданып көріңіз
-
-Айналадағы адамдарға қараңыз немесе көшені елестетіңіз. Үш әрекет пен екі киімді сипаттаңыз. Бір адам туралы сұрақ қойыңыз.', '## Read the example
-
-- Aida is wearing a green sweater. She is looking at a coat.
-- Two friends are waiting near the shoe store. They are not buying anything.
-- Is Daniyar trying on a jacket? — Yes, he is.
-
-## Language to use
-
-For an action happening now, use am/is/are + verb-ing: I am looking. She is wearing a coat. For a negative, add not after be. In a question, put be before the subject: Are they waiting? Write taking, not takeing; write running with double n.
-
-## Try it yourself
-
-Look at people around you or imagine a street. Describe three actions and two items of clothing. Ask one question about a person.') on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"sweater","kk":"жемпір","ru":"свитер","example":"She is wearing a green sweater."},{"term":"coat","kk":"пальто","ru":"пальто","example":"This coat is warm."},{"term":"boots","kk":"етік","ru":"сапоги","example":"He is cleaning his boots."},{"term":"try on","kk":"киіп көру","ru":"примерять","example":"I am trying on a jacket."}]}'::jsonb, '00000000-0000-4000-8000-000000300251', '00000000-0000-4000-8000-000000003025', 1) on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"She is wearing a green sweater."},{"text":"They are not buying anything."},{"text":"Are you trying on these boots?"}]}'::jsonb, '00000000-0000-4000-8000-000000300252', '00000000-0000-4000-8000-000000003025', 2) on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Look! Aida ___ a jacket.","options":["tries on","is trying on","try on"],"correct":1},{"question":"They ___ waiting outside now.","options":["is","am","are"],"correct":2},{"question":"Which question asks about an action now?","options":["Is he wearing boots?","Does he wear boots every winter?","Did he buy boots yesterday?"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300253', '00000000-0000-4000-8000-000000003025', 3) on conflict do nothing;
-insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003026', '00000000-0000-4000-8000-000000000500', 26, 25, '7.2 Обычно и сегодня', '7.2 Әдетте және бүгін', '7.2 Usually and today', 'Сравните повседневные привычки с действиями сейчас.', 'Күнделікті әдеттерді қазір болып жатқан әрекетпен салыстырыңыз.', 'Contrast everyday habits with actions happening now.', false, true) on conflict do nothing;
-insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003026', '', '## Прочитайте пример
-
-- I usually study at home on Saturday, but today I am shopping with my sister.
-- My sister works in a bank. This week she is helping a friend in a store.
-- Do you like this sweater? — Yes, but I want a smaller size.
-
-## Языковая подсказка
-
-Для привычек используйте Present Simple: She works in a bank every day. Для действия сейчас или временной ситуации — Present Progressive: This week she is helping in a store. Usually и every Saturday обозначают привычку; now, at the moment, this week помогают описать текущую ситуацию. Like и want обычно употребляются в Present Simple: I like this coat.
-
-## Попробуйте сами
-
-Расскажите, что вы обычно делаете по субботам и что делаете сегодня. Составьте два противопоставления с but.', '## Үлгіні оқыңыз
-
-- I usually study at home on Saturday, but today I am shopping with my sister.
-- My sister works in a bank. This week she is helping a friend in a store.
-- Do you like this sweater? — Yes, but I want a smaller size.
+- We went to Burabay by train. From the window we could see the lakes.
+- The last bus left at nine, and we missed it. We couldn''t find a taxi, so we walked back on foot.
+- It was a real adventure! — Could you sleep on the night train? — No, I couldn''t. It was too noisy.
 
 ## Қолданатын тілдік үлгі
 
-Әдеттегі іске Present Simple қолданыңыз: She works in a bank every day. Қазіргі не уақытша іске Present Progressive қолданыңыз: This week she is helping in a store. Usually, every Saturday — әдет; now, at the moment, this week — осы уақыттағы іс. Like және want әдетте Present Simple-де қолданылады: I like this coat.
+Өткен шақта мүмкін болған әрекет үшін could + етістік, мүмкін болмаған әрекет үшін couldn''t + етістік қолданыңыз: We could see the mountains. I couldn''t find a taxi. Could пен couldn''t барлық жақта өзгермейді, ал келесі етістікке -ed жалғанбайды: she couldn''t sleep (she couldn''t slept емес). Көлікпен by қолданылады: by bus, by train, by plane. Ал жаяу жүру — on foot.
 
 ## Өзіңіз қолданып көріңіз
 
-Сенбіде әдетте не істейтініңізді және бүгін не істеп жатқаныңызды айтыңыз. But арқылы екі салыстыру жасаңыз.', '## Read the example
+Есіңізде қалған бір сапарды ойлаңыз. Қалай барғаныңызды, не істей алғаныңызды және не істей алмағаныңызды айтыңыз.', '## Read the example
 
-- I usually study at home on Saturday, but today I am shopping with my sister.
-- My sister works in a bank. This week she is helping a friend in a store.
-- Do you like this sweater? — Yes, but I want a smaller size.
-
-## Language to use
-
-Use the simple present for habits: She works in a bank every day. Use the present progressive for an action now or a temporary situation: This week she is helping in a store. Time phrases help: usually/every Saturday versus now/at the moment/this week. With like and want, normally use the simple present: I like this coat, not I am liking this coat.
-
-## Try it yourself
-
-Say what you usually do on Saturday and what you are doing today. Make two contrasts with but.') on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"usually","kk":"әдетте","ru":"обычно","example":"I usually shop online."},{"term":"at the moment","kk":"дәл қазір","ru":"в данный момент","example":"She is working at the moment."},{"term":"this week","kk":"осы аптада","ru":"на этой неделе","example":"We are staying in town this week."},{"term":"shop online","kk":"интернеттен сауда жасау","ru":"делать покупки онлайн","example":"He shops online every month."}]}'::jsonb, '00000000-0000-4000-8000-000000300261', '00000000-0000-4000-8000-000000003026', 1) on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"I usually study at home, but today I am shopping."},{"text":"She is helping a friend this week."},{"text":"I like this sweater, but I want a smaller size."}]}'::jsonb, '00000000-0000-4000-8000-000000300262', '00000000-0000-4000-8000-000000003026', 2) on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Every Saturday, he ___ online.","options":["shops","is shopping","shop"],"correct":0},{"question":"At the moment, we ___ for a bus.","options":["wait","waits","are waiting"],"correct":2},{"question":"Choose the natural sentence.","options":["I am wanting that coat.","I want that coat.","I wanting that coat."],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300263', '00000000-0000-4000-8000-000000003026', 3) on conflict do nothing;
-insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003027', '00000000-0000-4000-8000-000000000500', 27, 25, '7.3 Выбираем размер', '7.3 Өлшемін таңдау', '7.3 Finding the right size', 'Используйте объектные местоимения и попросите помощь при покупке одежды.', 'Толықтауыш есімдіктерін қолданып, киім алғанда көмек сұраңыз.', 'Use object pronouns and ask for help when buying clothes.', false, true) on conflict do nothing;
-insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003027', '', '## Прочитайте пример
-
-- Customer: Do you have this jacket in a medium? — Assistant: Yes. Would you like to try it on?
-- Customer: Where are the fitting rooms? — Assistant: They are next to the checkout.
-- Customer: These shoes are comfortable. I will take them. Can you help me?
-
-## Языковая подсказка
-
-После глагола используйте me, you, him, her, it, us, them: I like it. Одну вещь заменяет it, несколько — them. В try it on / try them on местоимение стоит между try и on. Спросите вежливо: Do you have this in a medium? Where are the fitting rooms?
-
-## Попробуйте сами
-
-Разыграйте разговор в магазине: попросите другой размер, разрешение примерить вещь и скажите, хотите ли её купить. Дважды используйте it или them.', '## Үлгіні оқыңыз
-
-- Customer: Do you have this jacket in a medium? — Assistant: Yes. Would you like to try it on?
-- Customer: Where are the fitting rooms? — Assistant: They are next to the checkout.
-- Customer: These shoes are comfortable. I will take them. Can you help me?
-
-## Қолданатын тілдік үлгі
-
-Етістіктен кейін me, you, him, her, it, us, them есімдіктерін қолданыңыз: I like it. Бір затты it, көп затты them алмастырады. Try it on / try them on тіркестерінде есімдік try мен on арасына қойылады. Сыпайы сұраңыз: Do you have this in a medium? Where are the fitting rooms?
-
-## Өзіңіз қолданып көріңіз
-
-Дүкендегі әңгімені құрастырыңыз. Басқа өлшем сұрап, киіп көруге рұқсат алыңыз және сатып алғыңыз келетінін айтыңыз. It не them есімдігін екі рет қолданыңыз.', '## Read the example
-
-- Customer: Do you have this jacket in a medium? — Assistant: Yes. Would you like to try it on?
-- Customer: Where are the fitting rooms? — Assistant: They are next to the checkout.
-- Customer: These shoes are comfortable. I will take them. Can you help me?
+- We went to Burabay by train. From the window we could see the lakes.
+- The last bus left at nine, and we missed it. We couldn''t find a taxi, so we walked back on foot.
+- It was a real adventure! — Could you sleep on the night train? — No, I couldn''t. It was too noisy.
 
 ## Language to use
 
-After a verb, use me, you, him, her, it, us or them: I like this coat. I like it. These boots are nice. Can I try them on? Replace a singular thing with it and plural things with them. In try it on / try them on, the pronoun goes between try and on. Ask politely: Do you have this in a medium? Where are the fitting rooms?
+Use could + verb for something that was possible in the past, and couldn''t + verb when it was not possible: We could see the mountains. I couldn''t find a taxi. Could and couldn''t are the same for all people, and the next verb has no -ed: she couldn''t sleep, not she couldn''t slept. With transport, use by: by bus, by train, by plane. But walking is on foot.
 
 ## Try it yourself
 
-Act out a store conversation. Ask for a different size, ask to try it on, and say whether you want to buy it. Use it or them twice.') on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"size","kk":"өлшем","ru":"размер","example":"Do you have this in my size?"},{"term":"fitting room","kk":"киім өлшейтін бөлме","ru":"примерочная","example":"The fitting room is over there."},{"term":"checkout","kk":"касса","ru":"касса","example":"Please pay at the checkout."},{"term":"comfortable","kk":"ыңғайлы","ru":"удобный","example":"These shoes are comfortable."}]}'::jsonb, '00000000-0000-4000-8000-000000300271', '00000000-0000-4000-8000-000000003027', 1) on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"Do you have this jacket in a medium?"},{"text":"Can I try them on?"},{"text":"These shoes are comfortable. I will take them."}]}'::jsonb, '00000000-0000-4000-8000-000000300272', '00000000-0000-4000-8000-000000003027', 2) on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"These shoes look good. Can I try ___ on?","options":["it","they","them"],"correct":2},{"question":"I like this coat. I want to buy ___.","options":["it","him","them"],"correct":0},{"question":"You need a different size. What do you ask?","options":["What time is breakfast?","Do you have this in a medium?","How often do you study?"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300273', '00000000-0000-4000-8000-000000003027', 3) on conflict do nothing;
-insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003028', '00000000-0000-4000-8000-000000000500', 28, 30, '7.4 Повторение и практика', '7.4 Қайталау және қолдану', '7.4 Review and use it', 'Опишите действия людей сейчас, сравните привычки с сегодняшними действиями и попросите одежду в магазине.', 'Адамдардың қазір не істеп жатқанын сипаттап, әдеттегі ісін бүгінгі әрекетімен салыстырыңыз және дүкенде киім сұраңыз.', 'Describe what people are doing, compare routines with today, and ask for clothes in a store.', false, true) on conflict do nothing;
-insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003028', '', '## Языковая подсказка
+Think of a journey you remember. Say how you travelled, one thing you could do and one thing you couldn''t do.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"ferry","kk":"паром","ru":"паром","example":"We took a ferry to the island."},{"term":"miss (a bus)","kk":"(көлікке) үлгермеу","ru":"опоздать (на автобус)","example":"We missed the last bus."},{"term":"get lost","kk":"адасып кету","ru":"заблудиться","example":"We got lost in the old town."},{"term":"on foot","kk":"жаяу","ru":"пешком","example":"We walked back on foot."},{"term":"adventure","kk":"шытырман оқиға","ru":"приключение","example":"The trip was a real adventure."}]}'::jsonb, '00000000-0000-4000-8000-000000300251', '00000000-0000-4000-8000-000000003025', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"We went to Burabay by train."},{"text":"We couldn''t find a taxi."},{"text":"Could you sleep on the night train?"}]}'::jsonb, '00000000-0000-4000-8000-000000300252', '00000000-0000-4000-8000-000000003025', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"We missed the bus, so we ___ get to the museum.","options":["couldn''t","can''t","didn''t could"],"correct":0},{"question":"She ___ see the sea from her window.","options":["could","coulds","could to"],"correct":0},{"question":"Choose the correct phrase.","options":["by foot","on foot","with foot"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300253', '00000000-0000-4000-8000-000000003025', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003026', '00000000-0000-4000-8000-000000000500', 26, 45, '7.2 Спокойного отдыха не получилось', '7.2 Тыныш демалыс болмады', '7.2 It wasn''t a quiet holiday', 'Расскажите, чего не случилось в поездке и что было не так.', 'Сапарда не болмағанын және не жақсы болмағанын айтыңыз.', 'Say what didn''t happen on a trip and what wasn''t good.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003026', '', '## Разминка
 
-- Для действия сейчас используйте am/is/are + глагол-ing: She is wearing a coat. В отрицании поставьте not после be, в вопросе — be перед подлежащим: Are they waiting? Take → taking, run → running.
-- Для привычек используйте Present Simple: She works in a bank every day. Для действия сейчас или временной ситуации — Present Progressive: This week she is helping in a store. Usually и every Saturday обозначают привычку; now, at the moment, this week помогают описать текущую ситуацию. Like и want обычно употребляются в Present Simple: I like this coat.
-- После глагола используйте me, you, him, her, it, us, them: I like it. Одну вещь заменяет it, несколько — them. В try it on / try them on местоимение стоит между try и on. Спросите вежливо: Do you have this in a medium? Where are the fitting rooms?
+Ответьте на вопросы с партнёром или подумайте над ними сами.
+
+- Did you visit a crowded place last year? Where?
+- What is worse on holiday: bad weather or too many people?
+
+## Прочитайте новость
+
+Прочитайте статью «Too many tourists in Norway» на сайте News in Levels (апрель 2026). Сначала уровень 1, затем уровень 2. Там же статью можно послушать. Найдите три проблемы Норвегии.
+
+- [Level 1](https://www.newsinlevels.com/products/too-many-tourists-in-norway-level-1/)
+- [Level 2](https://www.newsinlevels.com/products/too-many-tourists-in-norway-level-2/)
+
+## Поездка Даны в Норвегию
+
+Прочитайте рассказ. Отрицательные предложения выделены жирным. Что пошло не так? Какой день был лучшим?
+
+> Last summer Dana and her brother went to Norway. The first day **wasn''t** easy. They visited a famous mountain, but it **wasn''t** quiet. There were hundreds of people, and they waited forty minutes for one photo. Dana''s shoes **weren''t** right for the steep path, and she **didn''t enjoy** the walk.
+
+> In Bergen, a giant cruise ship arrived, and the streets were very crowded. They **didn''t find** a free table in a café. So on day three they changed their plan. They **didn''t go** to the famous places. They took a back road to a small village. There **weren''t** any crowds, and they **didn''t hear** any noise, only the water. "That was the best day," said Dana.
 
 ## Прочитайте пример
 
-We are shopping in the city today. Aida is wearing a blue jacket and trying on some shoes. I usually buy clothes online, but today I am visiting small stores. Our friend is waiting outside. He likes the jacket, too.
+- The first day wasn''t easy. It wasn''t quiet at the famous mountain.
+- Dana''s shoes weren''t right for the steep path, and she didn''t enjoy the walk.
+- On day three they didn''t go to the famous places. There weren''t any crowds in the village.
+
+## Языковая подсказка
+
+Отрицание в Past Simple строится так: didn''t + начальная форма глагола, для всех лиц: I didn''t enjoy it. They didn''t find a table. После didn''t не добавляйте -ed: didn''t go, а не didn''t went. С глаголом be используйте wasn''t (I, he, she, it) и weren''t (you, we, they): It wasn''t quiet. The streets weren''t empty. Чтобы сказать, что чего-то не было, используйте there wasn''t / there weren''t any: There weren''t any crowds.
 
 ## Попробуйте сами
 
-Напишите подпись к настоящему или вымышленному фото на торговой улице. Опишите двух людей, их одежду и действия сейчас. Сравните одно действие с привычкой. Проверьте орфографию и формы be.', '## Қолданатын тілдік үлгі
+Назовите одно, чего с вами не случилось на этой неделе, и одно, что было не очень хорошо. Например: I didn''t take the bus. The weather wasn''t warm.', '## Сабаққа кіріспе
 
-- Қазір болып жатқан әрекет үшін am/is/are + етістік-ing қолданыңыз: She is wearing a coat. Болымсыз сөйлемде be-ден кейін not қойыңыз. Сұрақта be бастауыштың алдына шығады: Are they waiting? Take → taking, run → running.
-- Әдеттегі іске Present Simple қолданыңыз: She works in a bank every day. Қазіргі не уақытша іске Present Progressive қолданыңыз: This week she is helping in a store. Usually, every Saturday — әдет; now, at the moment, this week — осы уақыттағы іс. Like және want әдетте Present Simple-де қолданылады: I like this coat.
-- Етістіктен кейін me, you, him, her, it, us, them есімдіктерін қолданыңыз: I like it. Бір затты it, көп затты them алмастырады. Try it on / try them on тіркестерінде есімдік try мен on арасына қойылады. Сыпайы сұраңыз: Do you have this in a medium? Where are the fitting rooms?
+Сұрақтарға серігіңізбен бірге жауап беріңіз немесе өзіңіз ойланыңыз.
+
+- Did you visit a crowded place last year? Where?
+- What is worse on holiday: bad weather or too many people?
+
+## Жаңалықты оқыңыз
+
+News in Levels сайтындағы «Too many tourists in Norway» мақаласын оқыңыз (2026 жылғы сәуір). Алдымен 1-деңгейді, содан кейін 2-деңгейді оқыңыз. Мақаланы сол жерде тыңдауға да болады. Норвегиядағы үш мәселені табыңыз.
+
+- [Level 1](https://www.newsinlevels.com/products/too-many-tourists-in-norway-level-1/)
+- [Level 2](https://www.newsinlevels.com/products/too-many-tourists-in-norway-level-2/)
+
+## Дананың Норвегияға сапары
+
+Әңгімені оқыңыз. Болымсыз сөйлемдер қалың әріппен берілген. Не дұрыс болмады? Ең жақсы күн қандай болды?
+
+> Last summer Dana and her brother went to Norway. The first day **wasn''t** easy. They visited a famous mountain, but it **wasn''t** quiet. There were hundreds of people, and they waited forty minutes for one photo. Dana''s shoes **weren''t** right for the steep path, and she **didn''t enjoy** the walk.
+
+> In Bergen, a giant cruise ship arrived, and the streets were very crowded. They **didn''t find** a free table in a café. So on day three they changed their plan. They **didn''t go** to the famous places. They took a back road to a small village. There **weren''t** any crowds, and they **didn''t hear** any noise, only the water. "That was the best day," said Dana.
 
 ## Үлгіні оқыңыз
 
-We are shopping in the city today. Aida is wearing a blue jacket and trying on some shoes. I usually buy clothes online, but today I am visiting small stores. Our friend is waiting outside. He likes the jacket, too.
+- The first day wasn''t easy. It wasn''t quiet at the famous mountain.
+- Dana''s shoes weren''t right for the steep path, and she didn''t enjoy the walk.
+- On day three they didn''t go to the famous places. There weren''t any crowds in the village.
+
+## Қолданатын тілдік үлгі
+
+Past Simple-дің болымсыз түрі барлық жақта didn''t + етістіктің бастапқы түрі арқылы жасалады: I didn''t enjoy it. They didn''t find a table. Didn''t-тен кейін -ed жалғанбайды: didn''t go (didn''t went емес). Be етістігімен wasn''t (I, he, she, it) және weren''t (you, we, they) қолданылады: It wasn''t quiet. The streets weren''t empty. Бір нәрсенің болмағанын айту үшін there wasn''t / there weren''t any қолданыңыз: There weren''t any crowds.
 
 ## Өзіңіз қолданып көріңіз
 
-Сауда көшесіндегі нақты немесе ойдан шығарылған суретке мәтін жазыңыз. Екі адам мен олардың киімін, қазір не істеп жатқанын сипаттаңыз. Бір әрекетті әдеттегі іспен салыстырыңыз. Емле мен be формаларын тексеріңіз.', '## Language to use
+Осы аптада сізбен болмаған бір нәрсені және жақсы болмаған бір нәрсені айтыңыз. Мысалы: I didn''t take the bus. The weather wasn''t warm.', '## Warm-up
 
-- For an action happening now, use am/is/are + verb-ing: I am looking. She is wearing a coat. For a negative, add not after be. In a question, put be before the subject: Are they waiting? Write taking, not takeing; write running with double n.
-- Use the simple present for habits: She works in a bank every day. Use the present progressive for an action now or a temporary situation: This week she is helping in a store. Time phrases help: usually/every Saturday versus now/at the moment/this week. With like and want, normally use the simple present: I like this coat, not I am liking this coat.
-- After a verb, use me, you, him, her, it, us or them: I like this coat. I like it. These boots are nice. Can I try them on? Replace a singular thing with it and plural things with them. In try it on / try them on, the pronoun goes between try and on. Ask politely: Do you have this in a medium? Where are the fitting rooms?
+Answer the questions with a partner or think about them.
+
+- Did you visit a crowded place last year? Where?
+- What is worse on holiday: bad weather or too many people?
+
+## Read the news
+
+Read the article “Too many tourists in Norway” on News in Levels (April 2026). Start with Level 1, then read Level 2. You can listen to it there, too. Find three problems for Norway.
+
+- [Level 1](https://www.newsinlevels.com/products/too-many-tourists-in-norway-level-1/)
+- [Level 2](https://www.newsinlevels.com/products/too-many-tourists-in-norway-level-2/)
+
+## Dana''s trip to Norway
+
+Read the story. The negative sentences are in bold. What went wrong? What was the best day?
+
+> Last summer Dana and her brother went to Norway. The first day **wasn''t** easy. They visited a famous mountain, but it **wasn''t** quiet. There were hundreds of people, and they waited forty minutes for one photo. Dana''s shoes **weren''t** right for the steep path, and she **didn''t enjoy** the walk.
+
+> In Bergen, a giant cruise ship arrived, and the streets were very crowded. They **didn''t find** a free table in a café. So on day three they changed their plan. They **didn''t go** to the famous places. They took a back road to a small village. There **weren''t** any crowds, and they **didn''t hear** any noise, only the water. "That was the best day," said Dana.
 
 ## Read the example
 
-We are shopping in the city today. Aida is wearing a blue jacket and trying on some shoes. I usually buy clothes online, but today I am visiting small stores. Our friend is waiting outside. He likes the jacket, too.
+- The first day wasn''t easy. It wasn''t quiet at the famous mountain.
+- Dana''s shoes weren''t right for the steep path, and she didn''t enjoy the walk.
+- On day three they didn''t go to the famous places. There weren''t any crowds in the village.
+
+## Language to use
+
+To make the past simple negative, use didn''t + the base verb for all people: I didn''t enjoy it. They didn''t find a table. Do not add -ed after didn''t: didn''t go, not didn''t went. With be, use wasn''t (I, he, she, it) and weren''t (you, we, they): It wasn''t quiet. The streets weren''t empty. To say something was not there, use there wasn''t / there weren''t any: There weren''t any crowds.
 
 ## Try it yourself
 
-Write a caption for a real or imaginary photo in a shopping street. Describe two people and their clothes, say what they are doing now, and contrast one action with a usual habit. Check your spelling and forms of be.') on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Тест по разделу', 'Бөлім бойынша тест', 'Unit check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Right now, she ___ a blue coat.","options":["is wearing","wears","wear"],"correct":0},{"question":"I usually ___ clothes online.","options":["am buying","buy","buys"],"correct":1},{"question":"Do you like these boots? — Yes, I like ___.","options":["they","it","them"],"correct":2},{"question":"This week, he ___ in a different store.","options":["is working","work","working"],"correct":0},{"question":"Which sentence is correct?","options":["Can I try on them?","Can I try them on?","Can I them try on?"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300281', '00000000-0000-4000-8000-000000003028', 1) on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Напишите подпись к настоящему или вымышленному фото на торговой улице. Опишите двух людей, их одежду и действия сейчас. Сравните одно действие с привычкой. Проверьте орфографию и формы be.', 'Сауда көшесіндегі нақты немесе ойдан шығарылған суретке мәтін жазыңыз. Екі адам мен олардың киімін, қазір не істеп жатқанын сипаттаңыз. Бір әрекетті әдеттегі іспен салыстырыңыз. Емле мен be формаларын тексеріңіз.', 'Write a caption for a real or imaginary photo in a shopping street. Describe two people and their clothes, say what they are doing now, and contrast one action with a usual habit. Check your spelling and forms of be.', '{"min_words":20,"max_words":60,"checklist":["Describe two people and their clothes.","Use am/is/are + verb-ing for actions now.","Contrast a habit with today and check your work."]}'::jsonb, '00000000-0000-4000-8000-000000300282', '00000000-0000-4000-8000-000000003028', 2) on conflict do nothing;
+Say one thing that didn''t happen to you this week and one thing that wasn''t good. For example: I didn''t take the bus. The weather wasn''t warm.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"crowded","kk":"адамға толы","ru":"переполненный (людьми)","example":"The famous places were very crowded."},{"term":"queue","kk":"кезек","ru":"очередь","example":"We waited in a long queue for a photo."},{"term":"path","kk":"соқпақ","ru":"тропа","example":"Some tourists get hurt on the paths."},{"term":"steep","kk":"тік, құлама","ru":"крутой","example":"The path was steep, so we walked slowly."},{"term":"prepared","kk":"дайын","ru":"подготовленный","example":"Some tourists aren''t prepared for the climb."},{"term":"fjord","kk":"фьорд","ru":"фьорд","example":"We took a boat on the fjord."},{"term":"giant","kk":"алып","ru":"огромный","example":"A giant ship arrived in Bergen."},{"term":"cruise ship","kk":"круиздік кеме","ru":"круизный лайнер","example":"The cruise ship brought thousands of people."},{"term":"noisy","kk":"шулы","ru":"шумный","example":"The streets were noisy."},{"term":"pollution","kk":"ластану","ru":"загрязнение","example":"Big ships bring noise and pollution."},{"term":"record","kk":"рекорд","ru":"рекорд","example":"Norway had a record number of visitors."},{"term":"back road","kk":"шеткері жол","ru":"просёлочная дорога","example":"We took a back road to a quiet village."}]}'::jsonb, '00000000-0000-4000-8000-000000300261', '00000000-0000-4000-8000-000000003026', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Проверка понимания', 'Мәтінді түсіну', 'Reading check', 'Ответьте на вопросы по статье.', 'Мақала бойынша сұрақтарға жауап беріңіз.', 'Answer the questions about the article.', '{"questions":[{"question":"Why do some tourists get hurt in Norway?","options":["They wear bad shoes on the paths.","The weather is very hot.","The trains are too fast."],"correct":0},{"question":"What brings thousands of people to Bergen and Stavanger?","options":["Night trains","Giant cruise ships","Small planes"],"correct":1},{"question":"What is Norway thinking about?","options":["Building more hotels","Closing the mountains","Limiting the number of visitors"],"correct":2},{"question":"Where do many tourists now go for peace and quiet?","options":["Back roads","Famous places","Big cities"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300262', '00000000-0000-4000-8000-000000003026', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"She ___ the walk.","options":["didn''t enjoy","didn''t enjoyed","wasn''t enjoy"],"correct":0},{"question":"The streets ___ quiet.","options":["wasn''t","weren''t","didn''t"],"correct":1},{"question":"We ___ a free table in the café.","options":["didn''t find","not found","didn''t found"],"correct":0},{"question":"There ___ any crowds in the village.","options":["wasn''t","weren''t","didn''t"],"correct":1},{"question":"Choose the correct sentence.","options":["They didn''t went to Bergen.","They didn''t go to Bergen.","They wasn''t go to Bergen."],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300263', '00000000-0000-4000-8000-000000003026', 3) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"It wasn''t quiet."},{"text":"We didn''t find a table."},{"text":"My shoes weren''t right."},{"text":"There weren''t any crowds."}]}'::jsonb, '00000000-0000-4000-8000-000000300264', '00000000-0000-4000-8000-000000003026', 4) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Поездка, которая пошла не по плану. Напишите 5–6 предложений о настоящей или вымышленной поездке. Используйте не меньше трёх отрицаний (didn''t, wasn''t, weren''t) и закончите хорошим моментом, как Дана.', 'Жоспар бойынша болмаған сапар. Нақты немесе ойдан шығарылған сапар туралы 5–6 сөйлем жазыңыз. Кемінде үш болымсыз түр қолданыңыз (didn''t, wasn''t, weren''t) және Дана сияқты жақсы сәтпен аяқтаңыз.', 'A trip that didn''t go to plan. Write 5–6 sentences about a real or imaginary trip. Use at least three negatives (didn''t, wasn''t, weren''t) and finish with a good moment, like Dana.', '{"min_words":30,"max_words":90,"checklist":["Use at least three negatives: didn''t, wasn''t or weren''t.","Use the base verb after didn''t: didn''t go, not didn''t went.","Finish with a good moment."]}'::jsonb, '00000000-0000-4000-8000-000000300265', '00000000-0000-4000-8000-000000003026', 5) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003027', '00000000-0000-4000-8000-000000000500', 27, 25, '7.3 Заселение и выезд', '7.3 Қонақүйге тіркелу және шығу', '7.3 Checking in and out', 'Заселитесь в отель, задайте вопросы о номере и вежливо выезжайте.', 'Қонақүйге тіркеліп, бөлме туралы сұраңыз және сыпайы түрде шығыңыз.', 'Check in to a hotel, ask about your room, and check out politely.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003027', '', '## Прочитайте пример
+
+- Guest: Hello, I have a booking under the name Seitkali. — Receptionist: Welcome. You''re in room 204.
+- Guest: Could I have the Wi-Fi password, please? What time is breakfast? — Receptionist: From seven to ten.
+- Guest: I''d like to check out, please. — Receptionist: Did you enjoy your stay? — Guest: Yes, I did. Could you call a taxi?
+
+## Языковая подсказка
+
+На ресепшене скажите: I have a booking under the name … Чтобы вежливо попросить, используйте Could I …? или Could you …?: Could I have the Wi-Fi password? Could you call a taxi, please? При выезде скажите: I''d like to check out, please. В отеле часто задают вопросы в Past Simple: Did you enjoy your stay? Ответ: Yes, I did или No, I didn''t.
+
+## Попробуйте сами
+
+Разыграйте приезд в отель и выезд на следующий день. Назовите своё имя, задайте два вежливых вопроса и ответьте на один вопрос о вашем пребывании.', '## Үлгіні оқыңыз
+
+- Guest: Hello, I have a booking under the name Seitkali. — Receptionist: Welcome. You''re in room 204.
+- Guest: Could I have the Wi-Fi password, please? What time is breakfast? — Receptionist: From seven to ten.
+- Guest: I''d like to check out, please. — Receptionist: Did you enjoy your stay? — Guest: Yes, I did. Could you call a taxi?
+
+## Қолданатын тілдік үлгі
+
+Ресепшнде былай айтыңыз: I have a booking under the name … Сыпайы сұрау үшін Could I …? немесе Could you …? қолданыңыз: Could I have the Wi-Fi password? Could you call a taxi, please? Кетерде: I''d like to check out, please. Қонақүйде жиі Past Simple-де сұрақ қояды: Did you enjoy your stay? Жауабы: Yes, I did немесе No, I didn''t.
+
+## Өзіңіз қолданып көріңіз
+
+Қонақүйге келу және келесі күні кету жағдайын рөлмен ойнаңыз. Атыңызды айтып, екі сыпайы сұрақ қойыңыз және сапарыңыз туралы бір сұраққа жауап беріңіз.', '## Read the example
+
+- Guest: Hello, I have a booking under the name Seitkali. — Receptionist: Welcome. You''re in room 204.
+- Guest: Could I have the Wi-Fi password, please? What time is breakfast? — Receptionist: From seven to ten.
+- Guest: I''d like to check out, please. — Receptionist: Did you enjoy your stay? — Guest: Yes, I did. Could you call a taxi?
+
+## Language to use
+
+At reception, say: I have a booking under the name … To ask politely, use Could I …? or Could you …?: Could I have the Wi-Fi password? Could you call a taxi, please? When you leave, say: I''d like to check out, please. Hotels often ask past simple questions: Did you enjoy your stay? Answer: Yes, I did or No, I didn''t.
+
+## Try it yourself
+
+Act out arriving at a hotel and leaving the next day. Give your name, ask two polite questions, and answer one question about your stay.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"reception","kk":"ресепшн, қабылдау орны","ru":"ресепшен, стойка регистрации","example":"Please ask at reception."},{"term":"booking","kk":"брондау","ru":"бронирование","example":"I have a booking for two nights."},{"term":"check in","kk":"қонақүйге тіркелу","ru":"заселиться","example":"We checked in at three o''clock."},{"term":"check out","kk":"қонақүйден шығу","ru":"выехать из отеля","example":"I''d like to check out, please."},{"term":"key card","kk":"кілт-карта","ru":"ключ-карта","example":"Here is your key card."}]}'::jsonb, '00000000-0000-4000-8000-000000300271', '00000000-0000-4000-8000-000000003027', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"I have a booking under the name Seitkali."},{"text":"Could I have the Wi-Fi password, please?"},{"text":"I''d like to check out, please."}]}'::jsonb, '00000000-0000-4000-8000-000000300272', '00000000-0000-4000-8000-000000003027', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"You arrive at the hotel. What do you say?","options":["I have a booking under the name Ali.","I''d like to check out, please.","Did you enjoy your stay?"],"correct":0},{"question":"___ you call a taxi, please?","options":["Could","Did","Were"],"correct":0},{"question":"Did you enjoy your stay? — Yes, I ___.","options":["did","was","enjoyed"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300273', '00000000-0000-4000-8000-000000003027', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003028', '00000000-0000-4000-8000-000000000500', 28, 30, '7.4 Повторение и практика', '7.4 Қайталау және қолдану', '7.4 Review and use it', 'Рассказывайте о поездках, о том, что вы смогли и не смогли сделать, и о том, что пошло не по плану; научитесь заселяться в отель и выезжать из него.', 'Сапарлар туралы айтыңыз, не істей алғаныңызды және не істей алмағаныңызды, жоспар бойынша болмаған нәрселерді сипаттаңыз, қонақүйге тіркеліп, одан шығуды үйреніңіз.', 'Talk about journeys, say what you could and couldn''t do, describe what didn''t go to plan, and check in to and out of a hotel.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003028', '', '## Языковая подсказка
+
+- Для того, что было возможно в прошлом, используйте could + глагол, а если это было невозможно — couldn''t + глагол: We could see the mountains. I couldn''t find a taxi. Could и couldn''t одинаковы для всех лиц, а следующий глагол без -ed: she couldn''t sleep, а не she couldn''t slept. С транспортом используйте by: by bus, by train, by plane. А пешком — on foot.
+- Отрицание в Past Simple строится так: didn''t + начальная форма глагола, для всех лиц: I didn''t enjoy it. They didn''t find a table. После didn''t не добавляйте -ed: didn''t go, а не didn''t went. С глаголом be используйте wasn''t (I, he, she, it) и weren''t (you, we, they): It wasn''t quiet. The streets weren''t empty. Чтобы сказать, что чего-то не было, используйте there wasn''t / there weren''t any: There weren''t any crowds.
+- На ресепшене скажите: I have a booking under the name … Чтобы вежливо попросить, используйте Could I …? или Could you …?: Could I have the Wi-Fi password? Could you call a taxi, please? При выезде скажите: I''d like to check out, please. В отеле часто задают вопросы в Past Simple: Did you enjoy your stay? Ответ: Yes, I did или No, I didn''t.
+
+## Прочитайте пример
+
+Hi Aliya! We went to Shymkent by train last week. We couldn''t get tickets for the morning train, so we took the night train. The hotel was nice, but our room wasn''t ready, and we didn''t have breakfast on the first day. We could walk to the old market from the hotel. On the last evening we watched the sunset from the roof. It was perfect! Dana
+
+## Попробуйте сами
+
+Напишите другу сообщение о настоящей или вымышленной поездке. Расскажите, как вы добирались, что смогли и что не смогли сделать, о двух вещах, которые пошли не по плану, и об отеле. Закончите хорошим моментом.', '## Қолданатын тілдік үлгі
+
+- Өткен шақта мүмкін болған әрекет үшін could + етістік, мүмкін болмаған әрекет үшін couldn''t + етістік қолданыңыз: We could see the mountains. I couldn''t find a taxi. Could пен couldn''t барлық жақта өзгермейді, ал келесі етістікке -ed жалғанбайды: she couldn''t sleep (she couldn''t slept емес). Көлікпен by қолданылады: by bus, by train, by plane. Ал жаяу жүру — on foot.
+- Past Simple-дің болымсыз түрі барлық жақта didn''t + етістіктің бастапқы түрі арқылы жасалады: I didn''t enjoy it. They didn''t find a table. Didn''t-тен кейін -ed жалғанбайды: didn''t go (didn''t went емес). Be етістігімен wasn''t (I, he, she, it) және weren''t (you, we, they) қолданылады: It wasn''t quiet. The streets weren''t empty. Бір нәрсенің болмағанын айту үшін there wasn''t / there weren''t any қолданыңыз: There weren''t any crowds.
+- Ресепшнде былай айтыңыз: I have a booking under the name … Сыпайы сұрау үшін Could I …? немесе Could you …? қолданыңыз: Could I have the Wi-Fi password? Could you call a taxi, please? Кетерде: I''d like to check out, please. Қонақүйде жиі Past Simple-де сұрақ қояды: Did you enjoy your stay? Жауабы: Yes, I did немесе No, I didn''t.
+
+## Үлгіні оқыңыз
+
+Hi Aliya! We went to Shymkent by train last week. We couldn''t get tickets for the morning train, so we took the night train. The hotel was nice, but our room wasn''t ready, and we didn''t have breakfast on the first day. We could walk to the old market from the hotel. On the last evening we watched the sunset from the roof. It was perfect! Dana
+
+## Өзіңіз қолданып көріңіз
+
+Нақты немесе ойдан шығарылған сапар туралы досыңызға хабарлама жазыңыз. Қалай барғаныңызды, не істей алғаныңызды және не істей алмағаныңызды, жоспар бойынша болмаған екі нәрсені және қонақүй туралы жазыңыз. Соңында бір жақсы сәтті айтыңыз.', '## Language to use
+
+- Use could + verb for something that was possible in the past, and couldn''t + verb when it was not possible: We could see the mountains. I couldn''t find a taxi. Could and couldn''t are the same for all people, and the next verb has no -ed: she couldn''t sleep, not she couldn''t slept. With transport, use by: by bus, by train, by plane. But walking is on foot.
+- To make the past simple negative, use didn''t + the base verb for all people: I didn''t enjoy it. They didn''t find a table. Do not add -ed after didn''t: didn''t go, not didn''t went. With be, use wasn''t (I, he, she, it) and weren''t (you, we, they): It wasn''t quiet. The streets weren''t empty. To say something was not there, use there wasn''t / there weren''t any: There weren''t any crowds.
+- At reception, say: I have a booking under the name … To ask politely, use Could I …? or Could you …?: Could I have the Wi-Fi password? Could you call a taxi, please? When you leave, say: I''d like to check out, please. Hotels often ask past simple questions: Did you enjoy your stay? Answer: Yes, I did or No, I didn''t.
+
+## Read the example
+
+Hi Aliya! We went to Shymkent by train last week. We couldn''t get tickets for the morning train, so we took the night train. The hotel was nice, but our room wasn''t ready, and we didn''t have breakfast on the first day. We could walk to the old market from the hotel. On the last evening we watched the sunset from the roof. It was perfect! Dana
+
+## Try it yourself
+
+Write a message to a friend about a real or imaginary trip. Say how you travelled, one thing you could do and one thing you couldn''t do, two things that didn''t go to plan, and something about your hotel. Finish with a good moment.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Тест по разделу', 'Бөлім бойынша тест', 'Unit check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"I ___ sleep on the plane. It was too noisy.","options":["couldn''t","didn''t could","wasn''t"],"correct":0},{"question":"We ___ to the museum. It was closed.","options":["didn''t go","didn''t went","weren''t go"],"correct":0},{"question":"The hotel room ___ ready at two o''clock.","options":["weren''t","wasn''t","didn''t"],"correct":1},{"question":"We went to the island ___ ferry.","options":["on","by","with"],"correct":1},{"question":"You want to leave the hotel. What do you say?","options":["I have a booking, please.","I''d like to check out, please.","Could I check in?"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300281', '00000000-0000-4000-8000-000000003028', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Напишите другу сообщение о настоящей или вымышленной поездке. Расскажите, как вы добирались, что смогли и что не смогли сделать, о двух вещах, которые пошли не по плану, и об отеле. Закончите хорошим моментом.', 'Нақты немесе ойдан шығарылған сапар туралы досыңызға хабарлама жазыңыз. Қалай барғаныңызды, не істей алғаныңызды және не істей алмағаныңызды, жоспар бойынша болмаған екі нәрсені және қонақүй туралы жазыңыз. Соңында бір жақсы сәтті айтыңыз.', 'Write a message to a friend about a real or imaginary trip. Say how you travelled, one thing you could do and one thing you couldn''t do, two things that didn''t go to plan, and something about your hotel. Finish with a good moment.', '{"min_words":20,"max_words":60,"checklist":["Say how you travelled.","Use could and couldn''t once each.","Use two past simple negatives: didn''t, wasn''t or weren''t."]}'::jsonb, '00000000-0000-4000-8000-000000300282', '00000000-0000-4000-8000-000000003028', 2) on conflict do nothing;
 insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003029', '00000000-0000-4000-8000-000000000500', 29, 25, '8.1 Где тише?', '8.1 Қай жер тынышырақ?', '8.1 Which place is quieter?', 'Сравните два места или природных ландшафта.', 'Табиғаттағы екі орынды салыстырыңыз.', 'Compare two landscapes or outdoor places.', false, true) on conflict do nothing;
 insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003029', '', '## Прочитайте пример
 
@@ -2496,4 +2564,170 @@ Last Sunday we visited a lake near Almaty. It was colder than the city, but the 
 Write about a real or imaginary day outdoors. Say where you went and what the weather was like. Compare two places, describe one action with an adverb such as slowly or carefully, and say why the day was memorable.') on conflict do nothing;
 insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Тест по разделу', 'Бөлім бойынша тест', 'Unit check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"The mountain path is ___ than the city road.","options":["narrower","narrowest","most narrow"],"correct":0},{"question":"Of these three places, the lake is the ___.","options":["quiet","quietest","quieter"],"correct":1},{"question":"We need ___ warm clothes.","options":["take","taking","to take"],"correct":2},{"question":"Choose a correct invitation.","options":["Would you like to join us?","Would you like join us?","Would you liking to join us?"],"correct":0},{"question":"They crossed the wet path ___.","options":["careful","carefully","more careful"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300321', '00000000-0000-4000-8000-000000003032', 1) on conflict do nothing;
 insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Напишите о настоящем или вымышленном дне на природе. Укажите место и погоду, сравните два места и опишите одно действие наречием, например slowly или carefully. Объясните, почему день запомнился.', 'Табиғатта өткен нақты не ойдан шығарылған күн туралы жазыңыз. Қайда барғаныңызды, ауа райының қандай болғанын айтыңыз. Екі орынды салыстырып, бір әрекетті slowly не carefully сияқты үстеумен сипаттаңыз. Күннің неге есте қалғанын жазыңыз.', 'Write about a real or imaginary day outdoors. Say where you went and what the weather was like. Compare two places, describe one action with an adverb such as slowly or carefully, and say why the day was memorable.', '{"min_words":20,"max_words":60,"checklist":["Describe the place and weather.","Compare two places and use an adverb of manner.","Explain why the day was memorable."]}'::jsonb, '00000000-0000-4000-8000-000000300322', '00000000-0000-4000-8000-000000003032', 2) on conflict do nothing;
+
+-- American English · A2
+insert into public.courses (id, slug, title, title_kk, title_en, subtitle, subtitle_kk, subtitle_en, description, description_kk, description_en, level, category, glyph, cover_url, is_published, sort) values ('00000000-0000-4000-8000-000000000600', 'american-english-a2', 'American English', 'American English', 'American English', 'Американский вариант · Раздел 7: одежда и покупки', 'Американдық нұсқа · 7-бөлім: киім және сауда', 'American edition · Unit 7: Clothes and shopping', 'Уроки по американскому варианту программы Elementary: опишите, во что одеты люди и что они делают сейчас, сравните привычки с сегодняшним днём и купите одежду в магазине.', 'Elementary бағдарламасының американдық нұсқасы бойынша сабақтар: адамдардың не киіп жүргенін және қазір не істеп жатқанын сипаттаңыз, әдеттерді бүгінгі күнмен салыстырыңыз және дүкеннен киім сатып алыңыз.', 'Lessons from the American edition of the Elementary syllabus: describe what people are wearing and doing now, compare habits with today, and buy clothes in a store.', 'A2', 'general', 'general', '/images/english-city/elementary-a2.webp', true, 26) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003601', '00000000-0000-4000-8000-000000000600', 1, 25, '7.1 Во что они одеты?', '7.1 Олар не киіп жүр?', '7.1 What are they wearing?', 'Опишите одежду и действия, происходящие сейчас.', 'Киім мен қазір болып жатқан әрекеттерді сипаттаңыз.', 'Describe clothes and actions happening now.', true, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003601', '', '## Прочитайте пример
+
+- Aida is wearing a green sweater. She is looking at a coat.
+- Two friends are waiting near the shoe store. They are not buying anything.
+- Is Daniyar trying on a jacket? — Yes, he is.
+
+## Языковая подсказка
+
+Для действия сейчас используйте am/is/are + глагол-ing: She is wearing a coat. В отрицании поставьте not после be, в вопросе — be перед подлежащим: Are they waiting? Take → taking, run → running.
+
+## Попробуйте сами
+
+Посмотрите на людей вокруг или представьте улицу. Опишите три действия и два предмета одежды. Задайте вопрос об одном человеке.', '## Үлгіні оқыңыз
+
+- Aida is wearing a green sweater. She is looking at a coat.
+- Two friends are waiting near the shoe store. They are not buying anything.
+- Is Daniyar trying on a jacket? — Yes, he is.
+
+## Қолданатын тілдік үлгі
+
+Қазір болып жатқан әрекет үшін am/is/are + етістік-ing қолданыңыз: She is wearing a coat. Болымсыз сөйлемде be-ден кейін not қойыңыз. Сұрақта be бастауыштың алдына шығады: Are they waiting? Take → taking, run → running.
+
+## Өзіңіз қолданып көріңіз
+
+Айналадағы адамдарға қараңыз немесе көшені елестетіңіз. Үш әрекет пен екі киімді сипаттаңыз. Бір адам туралы сұрақ қойыңыз.', '## Read the example
+
+- Aida is wearing a green sweater. She is looking at a coat.
+- Two friends are waiting near the shoe store. They are not buying anything.
+- Is Daniyar trying on a jacket? — Yes, he is.
+
+## Language to use
+
+For an action happening now, use am/is/are + verb-ing: I am looking. She is wearing a coat. For a negative, add not after be. In a question, put be before the subject: Are they waiting? Write taking, not takeing; write running with double n.
+
+## Try it yourself
+
+Look at people around you or imagine a street. Describe three actions and two items of clothing. Ask one question about a person.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"sweater","kk":"жемпір","ru":"свитер","example":"She is wearing a green sweater."},{"term":"coat","kk":"пальто","ru":"пальто","example":"This coat is warm."},{"term":"boots","kk":"етік","ru":"сапоги","example":"He is cleaning his boots."},{"term":"try on","kk":"киіп көру","ru":"примерять","example":"I am trying on a jacket."}]}'::jsonb, '00000000-0000-4000-8000-000000360011', '00000000-0000-4000-8000-000000003601', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"She is wearing a green sweater."},{"text":"They are not buying anything."},{"text":"Are you trying on these boots?"}]}'::jsonb, '00000000-0000-4000-8000-000000360012', '00000000-0000-4000-8000-000000003601', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Look! Aida ___ a jacket.","options":["tries on","is trying on","try on"],"correct":1},{"question":"They ___ waiting outside now.","options":["is","am","are"],"correct":2},{"question":"Which question asks about an action now?","options":["Is he wearing boots?","Does he wear boots every winter?","Did he buy boots yesterday?"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000360013', '00000000-0000-4000-8000-000000003601', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003602', '00000000-0000-4000-8000-000000000600', 2, 25, '7.2 Обычно и сегодня', '7.2 Әдетте және бүгін', '7.2 Usually and today', 'Сравните повседневные привычки с действиями сейчас.', 'Күнделікті әдеттерді қазір болып жатқан әрекетпен салыстырыңыз.', 'Contrast everyday habits with actions happening now.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003602', '', '## Прочитайте пример
+
+- I usually study at home on Saturday, but today I am shopping with my sister.
+- My sister works in a bank. This week she is helping a friend in a store.
+- Do you like this sweater? — Yes, but I want a smaller size.
+
+## Языковая подсказка
+
+Для привычек используйте Present Simple: She works in a bank every day. Для действия сейчас или временной ситуации — Present Progressive: This week she is helping in a store. Usually и every Saturday обозначают привычку; now, at the moment, this week помогают описать текущую ситуацию. Like и want обычно употребляются в Present Simple: I like this coat.
+
+## Попробуйте сами
+
+Расскажите, что вы обычно делаете по субботам и что делаете сегодня. Составьте два противопоставления с but.', '## Үлгіні оқыңыз
+
+- I usually study at home on Saturday, but today I am shopping with my sister.
+- My sister works in a bank. This week she is helping a friend in a store.
+- Do you like this sweater? — Yes, but I want a smaller size.
+
+## Қолданатын тілдік үлгі
+
+Әдеттегі іске Present Simple қолданыңыз: She works in a bank every day. Қазіргі не уақытша іске Present Progressive қолданыңыз: This week she is helping in a store. Usually, every Saturday — әдет; now, at the moment, this week — осы уақыттағы іс. Like және want әдетте Present Simple-де қолданылады: I like this coat.
+
+## Өзіңіз қолданып көріңіз
+
+Сенбіде әдетте не істейтініңізді және бүгін не істеп жатқаныңызды айтыңыз. But арқылы екі салыстыру жасаңыз.', '## Read the example
+
+- I usually study at home on Saturday, but today I am shopping with my sister.
+- My sister works in a bank. This week she is helping a friend in a store.
+- Do you like this sweater? — Yes, but I want a smaller size.
+
+## Language to use
+
+Use the simple present for habits: She works in a bank every day. Use the present progressive for an action now or a temporary situation: This week she is helping in a store. Time phrases help: usually/every Saturday versus now/at the moment/this week. With like and want, normally use the simple present: I like this coat, not I am liking this coat.
+
+## Try it yourself
+
+Say what you usually do on Saturday and what you are doing today. Make two contrasts with but.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"usually","kk":"әдетте","ru":"обычно","example":"I usually shop online."},{"term":"at the moment","kk":"дәл қазір","ru":"в данный момент","example":"She is working at the moment."},{"term":"this week","kk":"осы аптада","ru":"на этой неделе","example":"We are staying in town this week."},{"term":"shop online","kk":"интернеттен сауда жасау","ru":"делать покупки онлайн","example":"He shops online every month."}]}'::jsonb, '00000000-0000-4000-8000-000000360021', '00000000-0000-4000-8000-000000003602', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"I usually study at home, but today I am shopping."},{"text":"She is helping a friend this week."},{"text":"I like this sweater, but I want a smaller size."}]}'::jsonb, '00000000-0000-4000-8000-000000360022', '00000000-0000-4000-8000-000000003602', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Every Saturday, he ___ online.","options":["shops","is shopping","shop"],"correct":0},{"question":"At the moment, we ___ for a bus.","options":["wait","waits","are waiting"],"correct":2},{"question":"Choose the natural sentence.","options":["I am wanting that coat.","I want that coat.","I wanting that coat."],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000360023', '00000000-0000-4000-8000-000000003602', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003603', '00000000-0000-4000-8000-000000000600', 3, 25, '7.3 Выбираем размер', '7.3 Өлшемін таңдау', '7.3 Finding the right size', 'Используйте объектные местоимения и попросите помощь при покупке одежды.', 'Толықтауыш есімдіктерін қолданып, киім алғанда көмек сұраңыз.', 'Use object pronouns and ask for help when buying clothes.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003603', '', '## Прочитайте пример
+
+- Customer: Do you have this jacket in a medium? — Assistant: Yes. Would you like to try it on?
+- Customer: Where are the fitting rooms? — Assistant: They are next to the checkout.
+- Customer: These shoes are comfortable. I will take them. Can you help me?
+
+## Языковая подсказка
+
+После глагола используйте me, you, him, her, it, us, them: I like it. Одну вещь заменяет it, несколько — them. В try it on / try them on местоимение стоит между try и on. Спросите вежливо: Do you have this in a medium? Where are the fitting rooms?
+
+## Попробуйте сами
+
+Разыграйте разговор в магазине: попросите другой размер, разрешение примерить вещь и скажите, хотите ли её купить. Дважды используйте it или them.', '## Үлгіні оқыңыз
+
+- Customer: Do you have this jacket in a medium? — Assistant: Yes. Would you like to try it on?
+- Customer: Where are the fitting rooms? — Assistant: They are next to the checkout.
+- Customer: These shoes are comfortable. I will take them. Can you help me?
+
+## Қолданатын тілдік үлгі
+
+Етістіктен кейін me, you, him, her, it, us, them есімдіктерін қолданыңыз: I like it. Бір затты it, көп затты them алмастырады. Try it on / try them on тіркестерінде есімдік try мен on арасына қойылады. Сыпайы сұраңыз: Do you have this in a medium? Where are the fitting rooms?
+
+## Өзіңіз қолданып көріңіз
+
+Дүкендегі әңгімені құрастырыңыз. Басқа өлшем сұрап, киіп көруге рұқсат алыңыз және сатып алғыңыз келетінін айтыңыз. It не them есімдігін екі рет қолданыңыз.', '## Read the example
+
+- Customer: Do you have this jacket in a medium? — Assistant: Yes. Would you like to try it on?
+- Customer: Where are the fitting rooms? — Assistant: They are next to the checkout.
+- Customer: These shoes are comfortable. I will take them. Can you help me?
+
+## Language to use
+
+After a verb, use me, you, him, her, it, us or them: I like this coat. I like it. These boots are nice. Can I try them on? Replace a singular thing with it and plural things with them. In try it on / try them on, the pronoun goes between try and on. Ask politely: Do you have this in a medium? Where are the fitting rooms?
+
+## Try it yourself
+
+Act out a store conversation. Ask for a different size, ask to try it on, and say whether you want to buy it. Use it or them twice.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"size","kk":"өлшем","ru":"размер","example":"Do you have this in my size?"},{"term":"fitting room","kk":"киім өлшейтін бөлме","ru":"примерочная","example":"The fitting room is over there."},{"term":"checkout","kk":"касса","ru":"касса","example":"Please pay at the checkout."},{"term":"comfortable","kk":"ыңғайлы","ru":"удобный","example":"These shoes are comfortable."}]}'::jsonb, '00000000-0000-4000-8000-000000360031', '00000000-0000-4000-8000-000000003603', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"Do you have this jacket in a medium?"},{"text":"Can I try them on?"},{"text":"These shoes are comfortable. I will take them."}]}'::jsonb, '00000000-0000-4000-8000-000000360032', '00000000-0000-4000-8000-000000003603', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"These shoes look good. Can I try ___ on?","options":["it","they","them"],"correct":2},{"question":"I like this coat. I want to buy ___.","options":["it","him","them"],"correct":0},{"question":"You need a different size. What do you ask?","options":["What time is breakfast?","Do you have this in a medium?","How often do you study?"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000360033', '00000000-0000-4000-8000-000000003603', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003604', '00000000-0000-4000-8000-000000000600', 4, 30, '7.4 Повторение и практика', '7.4 Қайталау және қолдану', '7.4 Review and use it', 'Опишите действия людей сейчас, сравните привычки с сегодняшними действиями и попросите одежду в магазине.', 'Адамдардың қазір не істеп жатқанын сипаттап, әдеттегі ісін бүгінгі әрекетімен салыстырыңыз және дүкенде киім сұраңыз.', 'Describe what people are doing, compare routines with today, and ask for clothes in a store.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003604', '', '## Языковая подсказка
+
+- Для действия сейчас используйте am/is/are + глагол-ing: She is wearing a coat. В отрицании поставьте not после be, в вопросе — be перед подлежащим: Are they waiting? Take → taking, run → running.
+- Для привычек используйте Present Simple: She works in a bank every day. Для действия сейчас или временной ситуации — Present Progressive: This week she is helping in a store. Usually и every Saturday обозначают привычку; now, at the moment, this week помогают описать текущую ситуацию. Like и want обычно употребляются в Present Simple: I like this coat.
+- После глагола используйте me, you, him, her, it, us, them: I like it. Одну вещь заменяет it, несколько — them. В try it on / try them on местоимение стоит между try и on. Спросите вежливо: Do you have this in a medium? Where are the fitting rooms?
+
+## Прочитайте пример
+
+We are shopping in the city today. Aida is wearing a blue jacket and trying on some shoes. I usually buy clothes online, but today I am visiting small stores. Our friend is waiting outside. He likes the jacket, too.
+
+## Попробуйте сами
+
+Напишите подпись к настоящему или вымышленному фото на торговой улице. Опишите двух людей, их одежду и действия сейчас. Сравните одно действие с привычкой. Проверьте орфографию и формы be.', '## Қолданатын тілдік үлгі
+
+- Қазір болып жатқан әрекет үшін am/is/are + етістік-ing қолданыңыз: She is wearing a coat. Болымсыз сөйлемде be-ден кейін not қойыңыз. Сұрақта be бастауыштың алдына шығады: Are they waiting? Take → taking, run → running.
+- Әдеттегі іске Present Simple қолданыңыз: She works in a bank every day. Қазіргі не уақытша іске Present Progressive қолданыңыз: This week she is helping in a store. Usually, every Saturday — әдет; now, at the moment, this week — осы уақыттағы іс. Like және want әдетте Present Simple-де қолданылады: I like this coat.
+- Етістіктен кейін me, you, him, her, it, us, them есімдіктерін қолданыңыз: I like it. Бір затты it, көп затты them алмастырады. Try it on / try them on тіркестерінде есімдік try мен on арасына қойылады. Сыпайы сұраңыз: Do you have this in a medium? Where are the fitting rooms?
+
+## Үлгіні оқыңыз
+
+We are shopping in the city today. Aida is wearing a blue jacket and trying on some shoes. I usually buy clothes online, but today I am visiting small stores. Our friend is waiting outside. He likes the jacket, too.
+
+## Өзіңіз қолданып көріңіз
+
+Сауда көшесіндегі нақты немесе ойдан шығарылған суретке мәтін жазыңыз. Екі адам мен олардың киімін, қазір не істеп жатқанын сипаттаңыз. Бір әрекетті әдеттегі іспен салыстырыңыз. Емле мен be формаларын тексеріңіз.', '## Language to use
+
+- For an action happening now, use am/is/are + verb-ing: I am looking. She is wearing a coat. For a negative, add not after be. In a question, put be before the subject: Are they waiting? Write taking, not takeing; write running with double n.
+- Use the simple present for habits: She works in a bank every day. Use the present progressive for an action now or a temporary situation: This week she is helping in a store. Time phrases help: usually/every Saturday versus now/at the moment/this week. With like and want, normally use the simple present: I like this coat, not I am liking this coat.
+- After a verb, use me, you, him, her, it, us or them: I like this coat. I like it. These boots are nice. Can I try them on? Replace a singular thing with it and plural things with them. In try it on / try them on, the pronoun goes between try and on. Ask politely: Do you have this in a medium? Where are the fitting rooms?
+
+## Read the example
+
+We are shopping in the city today. Aida is wearing a blue jacket and trying on some shoes. I usually buy clothes online, but today I am visiting small stores. Our friend is waiting outside. He likes the jacket, too.
+
+## Try it yourself
+
+Write a caption for a real or imaginary photo in a shopping street. Describe two people and their clothes, say what they are doing now, and contrast one action with a usual habit. Check your spelling and forms of be.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Тест по разделу', 'Бөлім бойынша тест', 'Unit check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Right now, she ___ a blue coat.","options":["is wearing","wears","wear"],"correct":0},{"question":"I usually ___ clothes online.","options":["am buying","buy","buys"],"correct":1},{"question":"Do you like these boots? — Yes, I like ___.","options":["they","it","them"],"correct":2},{"question":"This week, he ___ in a different store.","options":["is working","work","working"],"correct":0},{"question":"Which sentence is correct?","options":["Can I try on them?","Can I try them on?","Can I them try on?"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000360041', '00000000-0000-4000-8000-000000003604', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Напишите подпись к настоящему или вымышленному фото на торговой улице. Опишите двух людей, их одежду и действия сейчас. Сравните одно действие с привычкой. Проверьте орфографию и формы be.', 'Сауда көшесіндегі нақты немесе ойдан шығарылған суретке мәтін жазыңыз. Екі адам мен олардың киімін, қазір не істеп жатқанын сипаттаңыз. Бір әрекетті әдеттегі іспен салыстырыңыз. Емле мен be формаларын тексеріңіз.', 'Write a caption for a real or imaginary photo in a shopping street. Describe two people and their clothes, say what they are doing now, and contrast one action with a usual habit. Check your spelling and forms of be.', '{"min_words":20,"max_words":60,"checklist":["Describe two people and their clothes.","Use am/is/are + verb-ing for actions now.","Contrast a habit with today and check your work."]}'::jsonb, '00000000-0000-4000-8000-000000360042', '00000000-0000-4000-8000-000000003604', 2) on conflict do nothing;
 commit;
