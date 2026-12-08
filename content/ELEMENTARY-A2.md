@@ -1,4 +1,4 @@
-# Elementary English A2 · Units 1–9
+# Elementary English A2 · Units 1–10
 
 The 32 English City lessons follow the first eight topic and grammar areas of Macmillan Education’s [American Language Hub, Second Edition, Level 1](https://www.macmillanenglish.com/us/catalogue/courses/adults-and-young-adults/american-language-hub-second-edition/levels-samples), print Student’s Book ISBN 9781035197767. The syllabus is the publisher’s **ALH2_SB_L1_Scope_and_Sequence_spread** download on that page. English City wrote its own lessons, dialogues, practice questions and writing tasks.
 
@@ -13,6 +13,7 @@ The 32 English City lessons follow the first eight topic and grammar areas of Ma
 | 7. Travel and transport *(British edition)* | Transport and could/couldn't, the past simple negative with a news article about tourism in Norway, hotel check-in and check-out | A message about a trip that didn't go to plan |
 | 8. Food and drink *(British edition)* | Countable and uncountable nouns with some/any, much/many/a lot of and containers, articles in recipes, ordering in a restaurant | An online restaurant review |
 | 9. Shopping *(British edition)* | Clothes and the present continuous, present simple vs present continuous, object pronouns with shops and services, shopping for clothes | A social media post |
+| 10. The great outdoors *(British edition)* | Landscapes and comparatives, weather and superlatives, verb + to + infinitive and phrasal verbs, invitations | A review of outdoor gear |
 
 Each unit has three 25-minute lessons and one 30-minute review with a quiz and a writing assignment. Lesson 1.1 is public. The main explanations and instructions are in Kazakh, Russian and English. Examples and exercises use English. Speaking activities use the platform’s browser audio and recording features.
 
@@ -54,3 +55,32 @@ Elementary Unit 9 follows the British edition's **Shopping**, with four lessons 
 - **9.5 Review:** unit check and a social media post.
 
 Demo stores upgrade to version 11. On a hosted database, apply `20261208150000_british_unit_9.sql`.
+
+## Unit 10: British edition
+
+Elementary Unit 10 follows the British edition's **The Great Outdoors**, with four lessons and a review (lessons 39–43). It is a new unit, so no existing lessons changed. The grammar and vocabulary match the book's Unit 10 wordlist and Progress Test, but every sentence and question is original.
+
+- **10.1 The right location:** comparatives, landscape words.
+- **10.2 Where on Earth?:** superlatives, seasons and weather. It has an original reading ("Three extreme places": the Atacama Desert, Oymyakon, Mawsynram), a reading check and a writing task.
+- **10.3 Survival:** verb + to + infinitive, phrasal verbs (set off, put on, take off, look for, find out, give up).
+- **10.4 Invitations:** inviting, accepting, saying no politely.
+- **10.5 Review:** unit check and a review of outdoor gear using adverbs of manner.
+
+The American English course's Unit 8, "Outdoor places and plans", covers similar topics; the two courses stay separate. Demo stores upgrade to version 12. On a hosted database, apply `20261208180000_british_unit_10.sql`.
+
+## Tests
+
+Tests sit between the units at the same points as the Language Hub Elementary tests. Every text, recording script and question is original. The published tests may only be photocopied for class use, so they are not on the site. The content is in `src/data/elementaryTests.ts`.
+
+- **Progress test** after every unit: 10 grammar and 10 vocabulary questions.
+- **Skills test** after Units 3, 6 and 9: an original reading text, a recorded conversation and a writing task. The test after Units 10–12 will come with Units 11–12.
+- **Mid-course test** after Unit 6: grammar, vocabulary, reading, two recordings and writing.
+- **End-of-course test:** comes with Units 11–12.
+
+Questions are marked automatically. After checking, a student can send the score and their mistakes to the teacher (Telegram in class mode). Writing goes to the teacher as in the lessons. The recording transcript appears after the student checks the answers.
+
+Lessons are numbered in the order students meet them, so the unit lessons moved to new places. Their ids did not change, so progress and saved work stay attached. A test's id comes from its fixed `key` (lesson id = 3000 + key, from 301). Demo stores upgrade to version 13. On a hosted database, apply `20261208210000_elementary_tests.sql`.
+
+## Audio
+
+All words, phrases and test recordings play from MP3 files in `public/audio`, so they work on phones and browsers without an English voice. A text with no recording falls back to the browser voice. To record new or changed content, install Python with `edge-tts` and ffmpeg, then run `npm run audio`. It records only what is missing or changed, and updates `src/data/audioClips.json`. British voices are used, and American voices for the American English course.

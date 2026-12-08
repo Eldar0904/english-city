@@ -1,5 +1,6 @@
 // Browser speech: the reference voice (speechSynthesis) and the automatic
 // pronunciation check (SpeechRecognition, available in Chrome and Edge).
+import { clipUrl, playClip, stopClip } from "./audio";
 
 type RecognitionResultList = ArrayLike<ArrayLike<{ transcript: string; confidence: number }> & { isFinal: boolean }>;
 type RecognitionEvent = { results: RecognitionResultList };
@@ -18,6 +19,9 @@ export type Recognition = {
 type RecognitionCtor = new () => Recognition;
 
 export const canSpeak = () => typeof window !== "undefined" && "speechSynthesis" in window;
+
+/** Whether a text can be heard: a recorded clip exists or the browser has a voice. */
+export const canPlay = (text: string) => clipUrl(text) !== null || canSpeak();
 
 function recognitionCtor(): RecognitionCtor | null {
   if (typeof window === "undefined") return null;
@@ -43,8 +47,15 @@ function englishVoice() {
   return cachedVoice;
 }
 
-/** Speaks English text; resolves when finished or interrupted. */
-export function speak(text: string, rate = 0.95): Promise<void> {
+/** Speaks English text: the recorded clip when there is one, otherwise the browser voice. Resolves when finished. */
+export async function speak(text: string, rate = 0.95): Promise<void> {
+  const url = clipUrl(text);
+  if (canSpeak()) window.speechSynthesis.cancel();
+  if (url && (await playClip(url, rate / 0.95))) return;
+  return speakWithBrowser(text, rate);
+}
+
+function speakWithBrowser(text: string, rate: number): Promise<void> {
   if (!canSpeak()) return Promise.resolve();
   const synth = window.speechSynthesis;
   synth.cancel();
@@ -61,6 +72,7 @@ export function speak(text: string, rate = 0.95): Promise<void> {
 }
 
 export function stopSpeaking() {
+  stopClip();
   if (canSpeak()) window.speechSynthesis.cancel();
 }
 

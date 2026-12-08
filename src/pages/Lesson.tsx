@@ -113,7 +113,7 @@ export default function LessonPage({ id }: { id: string }) {
                     {t("lesson.loginToSave")} <Link to={`/login?next=/lessons/${lesson.id}`}>{t("nav.login")}</Link>
                   </Notice>
                 )}
-                {CLASS_MODE && tasks.some((task) => task.kind === "writing" || task.kind === "pronunciation") && <StudentNameCard />}
+                {CLASS_MODE && tasks.some((task) => task.kind === "writing" || task.kind === "pronunciation" || task.data.report) && <StudentNameCard />}
                 {tasks.length > 0 && (
                   <section className="stack" aria-labelledby="tasks-title">
                     <h2 className="h3" id="tasks-title">

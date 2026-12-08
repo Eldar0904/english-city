@@ -2,6 +2,7 @@ import type { SeedCourse, SeedLesson } from "./seed.ts";
 import type { Locale, QuizQuestion, Task, VocabWord } from "../lib/types.ts";
 import { elementaryA2Units, type LocalText, type Unit } from "./elementaryA2Units.ts";
 import { clothesAndShoppingUnit, outdoorsUnit } from "./elementaryA2Units7to8.ts";
+import { elementaryTests, type CourseTest } from "./elementaryTests.ts";
 
 const id = (number: number) => `00000000-0000-4000-8000-${String(number).padStart(12, "0")}`;
 export const ELEMENTARY_A2_SLUG = "elementary-a2";
@@ -30,7 +31,11 @@ function task(kind: Task["kind"], title: LocalText, prompt: LocalText, data: Tas
   return { kind, title: title.ru, title_kk: title.kk, title_en: title.en, prompt: prompt.ru, prompt_kk: prompt.kk, prompt_en: prompt.en, data };
 }
 
-/** Where a course's ids start: lessons get lessonBase + sort, tasks taskBase + sort * 10 + position. */
+/**
+ * Where a course's ids start: lessons get lessonBase + key, tasks taskBase + key * 10 + position.
+ * A unit lesson's key is its place among the unit lessons (1, 2, 3 …), so its id stays the same when
+ * tests are placed between units; a test's key is fixed in elementaryTests.ts.
+ */
 type IdPlan = { course: number; lessonBase: number; taskBase: number };
 
 function numberedTitle(number: string, title: LocalText): LocalText {
@@ -47,30 +52,56 @@ function words(rows: readonly [term: string, kk: string, ru: string, example: st
   return rows.map(([term, kk, ru, example]) => ({ term, kk, ru, example }));
 }
 
-/** Builds the lessons of a unit-based course: three lessons and one review per unit. */
-function buildUnitLessons(units: Unit[], ids: IdPlan, firstUnitNumber = 1): SeedLesson[] {
+const english = (text: string): LocalText => ({ en: text, kk: text, ru: text });
+
+const testLabels = {
+  intro: localized("About this test", "Тест туралы", "О тесте"),
+  writing: localized("Writing", "Жазылым", "Письмо"),
+};
+
+/** A unit's lessons, then the tests that follow the unit. */
+type UnitBlock = { lessons: SeedLesson[] };
+
+/** Builds the lessons of a unit-based course: each unit's lessons, a review, then any tests after the unit. */
+function buildUnitLessons(units: Unit[], ids: IdPlan, firstUnitNumber = 1, tests: Record<number, CourseTest[]> = {}) {
   const courseId = id(ids.course);
-  const makeLesson = (sort: number, title: LocalText, goal: LocalText, minutes: number, body: (locale: Locale) => string, activities: TaskDraft[]): SeedLesson => {
-    const lessonId = id(ids.lessonBase + sort);
+  const makeLesson = (key: number, title: LocalText, goal: LocalText, minutes: number, body: (locale: Locale) => string, activities: TaskDraft[]): SeedLesson => {
+    const lessonId = id(ids.lessonBase + key);
     return {
-      id: lessonId, course_id: courseId, sort, minutes,
+      id: lessonId, course_id: courseId, sort: 0, minutes,
       title: title.ru, title_kk: title.kk, title_en: title.en,
       summary: goal.ru, summary_kk: goal.kk, summary_en: goal.en,
-      is_free: sort === 1, is_published: true,
+      is_free: false, is_published: true,
       materials: { lesson_id: lessonId, video_url: "", body: body("ru"), body_kk: body("kk"), body_en: body("en") },
       tasks: activities.map((activity, index) => ({
-        ...activity, id: id(ids.taskBase + sort * 10 + index + 1), lesson_id: lessonId, sort: index + 1,
+        ...activity, id: id(ids.taskBase + key * 10 + index + 1), lesson_id: lessonId, sort: index + 1,
       })),
     };
   };
 
+  const makeTest = (test: CourseTest): SeedLesson =>
+    makeLesson(test.key, english(test.title), english(test.goal), test.minutes,
+      (locale) => [`## ${testLabels.intro[locale]}`, test.intro].join("\n\n"),
+      [
+        ...test.parts.map((part) => task("quiz", english(part.title), english(part.prompt), {
+          ...questions(part.questions),
+          ...(part.passage ? { passage: part.passage } : {}),
+          ...(part.audio ? { audio: `/audio/tests/${part.audio.file}.mp3`, script: part.audio.script } : {}),
+          report: true,
+        })),
+        ...(test.writing ? [task("writing", testLabels.writing, english(test.writing.prompt), {
+          min_words: test.writing.min, max_words: test.writing.max, checklist: test.writing.checklist,
+        })] : []),
+      ],
+    );
+
   let next = 1;
-  return units.flatMap((unit, unitIndex) => {
+  const blocks: UnitBlock[] = units.map((unit, unitIndex) => {
     const number = firstUnitNumber + unitIndex;
     const first = next;
     const review = unit.lessons.length + 1;
     next += review;
-    return [
+    const unitLessons = [
       ...unit.lessons.map((item, index) => {
         const vocabulary = task("vocabulary", labels.vocabulary, labels.vocabularyPrompt, { words: words(item.words) });
         const speaking = task("pronunciation", labels.speaking, labels.speakingPrompt, { phrases: item.speak.map((text) => ({ text })) });
@@ -108,24 +139,28 @@ function buildUnitLessons(units: Unit[], ids: IdPlan, firstUnitNumber = 1): Seed
         ],
       ),
     ];
+    return { lessons: [...unitLessons, ...(tests[number] ?? []).map(makeTest)] };
   });
-}
 
-function unitSections(units: Unit[], lessons: SeedLesson[], firstUnitNumber = 1) {
-  let start = 0;
-  return units.map((unit, index) => {
+  // Lessons are numbered in the order students meet them; the first one is free.
+  const lessons = blocks.flatMap((block) => block.lessons);
+  lessons.forEach((lesson, index) => {
+    lesson.sort = index + 1;
+    lesson.is_free = index === 0;
+  });
+  const sections = blocks.map((block, index) => {
     const number = firstUnitNumber + index;
-    const count = unit.lessons.length + 1;
-    const lessonIds = new Set(lessons.slice(start, start + count).map((lesson) => lesson.id));
-    start += count;
+    const unit = units[index];
     return {
       title: localized(`Unit ${number} · ${unit.title.en}`, `${number}-бөлім · ${unit.title.kk}`, `Раздел ${number} · ${unit.title.ru}`),
-      lessonIds,
+      lessonIds: new Set(block.lessons.map((lesson) => lesson.id)),
     };
   });
+  return { lessons, sections };
 }
 
-const lessons = buildUnitLessons(elementaryA2Units, { course: 500, lessonBase: 3000, taskBase: 300000 });
+const elementary = buildUnitLessons(elementaryA2Units, { course: 500, lessonBase: 3000, taskBase: 300000 }, 1, elementaryTests);
+const lessons = elementary.lessons;
 
 export const elementaryA2Course: SeedCourse = {
   id: id(500),
@@ -133,22 +168,23 @@ export const elementaryA2Course: SeedCourse = {
   title: "Elementary English",
   title_kk: "Elementary English",
   title_en: "Elementary English",
-  subtitle: "Английский для повседневных ситуаций · Разделы 1–9",
-  subtitle_kk: "Күнделікті өмірге арналған ағылшын тілі · 1–9-бөлім",
-  subtitle_en: "English for everyday situations · Units 1–9",
+  subtitle: "Английский для повседневных ситуаций · Разделы 1–10",
+  subtitle_kk: "Күнделікті өмірге арналған ағылшын тілі · 1–10-бөлім",
+  subtitle_en: "English for everyday situations · Units 1–10",
   description: "Научитесь знакомиться, рассказывать о привычках, общаться на работе и учёбе, спрашивать дорогу, рассказывать о поездках и заказывать еду. В каждом разделе есть разговорная практика и итоговое задание.",
   description_kk: "Танысуды, күн тәртібі туралы айтуды, жұмыс пен оқу жайлы сөйлесуді, жол сұрауды, сапарды әңгімелеуді және тағамға тапсырыс беруді үйренесіз. Әр бөлімде айтылым жаттығуы мен қорытынды тапсырма бар.",
-  description_en: "Introduce yourself, describe your routines, talk about work and study, ask for directions, tell travel stories, order food, and shop for clothes. Each unit includes speaking practice and a checkpoint.",
+  description_en: "Introduce yourself, describe your routines, talk about work and study, ask for directions, tell travel stories, order food, shop for clothes, and plan a day outdoors. Each unit includes speaking practice and a checkpoint.",
   level: "A2", category: "general", glyph: "general",
   cover_url: "/images/english-city/elementary-a2.webp", is_published: true, sort: 25, lessons,
 };
 
-export const elementaryA2Sections = unitSections(elementaryA2Units, lessons);
+export const elementaryA2Sections = elementary.sections;
 
 // The American edition's Units 7 and 8, moved out of Elementary English when it switched to the British Units 7 and 8.
 export const AMERICAN_SLUG = "american-english-a2";
 const americanUnits = [clothesAndShoppingUnit, outdoorsUnit];
-const americanLessons = buildUnitLessons(americanUnits, { course: 600, lessonBase: 3600, taskBase: 360000 }, 7);
+const american = buildUnitLessons(americanUnits, { course: 600, lessonBase: 3600, taskBase: 360000 }, 7);
+const americanLessons = american.lessons;
 
 export const americanCourse: SeedCourse = {
   id: id(600),
@@ -167,7 +203,7 @@ export const americanCourse: SeedCourse = {
 };
 
 /** Unit headings for courses whose lessons are grouped by unit. */
-export const courseUnitSections: Record<string, ReturnType<typeof unitSections>> = {
+export const courseUnitSections: Record<string, typeof elementaryA2Sections> = {
   [ELEMENTARY_A2_SLUG]: elementaryA2Sections,
-  [AMERICAN_SLUG]: unitSections(americanUnits, americanLessons, 7),
+  [AMERICAN_SLUG]: american.sections,
 };

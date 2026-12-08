@@ -39,7 +39,9 @@ type DB = {
 
 const DB_KEY = "ec-demo-db";
 const SESSION_KEY = "ec-demo-session";
-const VERSION = 11;
+const VERSION = 13;
+/** An Elementary lesson's id key (id minus 3000): unit lessons are 1, 2, 3 …, tests 300 and up. */
+const lessonKey = (lesson: { id: string }) => Number(lesson.id.slice(-12)) - 3000;
 export const DEMO_ADMIN_ID = "demo-admin";
 export const DEMO_STUDENT_ID = "demo-student";
 
@@ -172,7 +174,7 @@ function load(): DB {
         parsed.courses = parsed.courses.map((existing) => existing.id === course.id ? {
           ...existing, subtitle: course.subtitle, subtitle_kk: course.subtitle_kk, subtitle_en: course.subtitle_en,
         } : existing);
-        for (const { materials, tasks, ...lesson } of lessons.filter((item) => item.sort >= 25)) {
+        for (const { materials, tasks, ...lesson } of lessons.filter((item) => lessonKey(item) >= 25)) {
           if (!parsed.lessons.some((existing) => existing.id === lesson.id)) parsed.lessons.push(lesson);
           if (!parsed.materials.some((existing) => existing.lesson_id === lesson.id)) parsed.materials.push(materials);
           for (const task of tasks) if (!parsed.tasks.some((existing) => existing.id === task.id)) parsed.tasks.push(task);
@@ -182,7 +184,7 @@ function load(): DB {
       if (parsed.version === 8) {
         // Elementary Unit 7 (lessons 25–28) becomes the British edition's Travel and transport;
         // the old Clothes and shopping unit moves to the new American English course. Saved work is kept.
-        const replaced = clone(elementaryA2Course).lessons.filter((item) => item.sort >= 25 && item.sort <= 28);
+        const replaced = clone(elementaryA2Course).lessons.filter((item) => lessonKey(item) >= 25 && lessonKey(item) <= 28);
         const ids = new Set(replaced.map((lesson) => lesson.id));
         parsed.lessons = parsed.lessons.filter((lesson) => !ids.has(lesson.id));
         parsed.materials = parsed.materials.filter((material) => !ids.has(material.lesson_id));
@@ -201,7 +203,7 @@ function load(): DB {
         // Elementary Unit 8 becomes the British edition's Food and drink (lessons 29–33); the old
         // Outdoor places unit moves to the American English course. Saved work is kept.
         const elementary = clone(elementaryA2Course);
-        const replaced = elementary.lessons.filter((item) => item.sort >= 29);
+        const replaced = elementary.lessons.filter((item) => lessonKey(item) >= 29);
         const { lessons: american, ...course } = clone(americanCourse);
         const ids = new Set([...replaced, ...american].map((lesson) => lesson.id));
         const stale = new Set(parsed.lessons.filter((lesson) => lesson.course_id === elementary.id && lesson.sort >= 29).map((lesson) => lesson.id));
@@ -219,14 +221,29 @@ function load(): DB {
         }
         parsed.version = 10;
       }
-      if (parsed.version === 10) {
-        // Adds Elementary Unit 9 (the British edition's Shopping, lessons 34–38) and the new course subtitle.
+      if (parsed.version === 10 || parsed.version === 11) {
+        // v11 adds Elementary Unit 9 (Shopping, lessons 34–38); v12 adds Unit 10 (The great outdoors, lessons 39–43).
+        // Both add any missing lessons and refresh the course subtitle, so one step covers either starting point.
         const { lessons, ...course } = clone(elementaryA2Course);
         parsed.courses = parsed.courses.map((existing) => existing.id === course.id ? {
           ...existing, subtitle: course.subtitle, subtitle_kk: course.subtitle_kk, subtitle_en: course.subtitle_en,
           description: course.description, description_kk: course.description_kk, description_en: course.description_en,
         } : existing);
-        for (const { materials, tasks, ...lesson } of lessons.filter((item) => item.sort >= 34)) {
+        for (const { materials, tasks, ...lesson } of lessons.filter((item) => lessonKey(item) >= 34)) {
+          if (parsed.lessons.some((existing) => existing.id === lesson.id)) continue;
+          parsed.lessons.push(lesson);
+          parsed.materials.push(materials);
+          parsed.tasks.push(...tasks);
+        }
+        parsed.version = 12;
+      }
+      if (parsed.version === 12) {
+        // v13 places tests between the Elementary units: lessons take their new places (ids stay, so
+        // progress and saved work stay attached), and the test lessons are added.
+        const { lessons } = clone(elementaryA2Course);
+        const place = new Map(lessons.map((lesson) => [lesson.id, lesson.sort]));
+        parsed.lessons = parsed.lessons.map((lesson) => place.has(lesson.id) ? { ...lesson, sort: place.get(lesson.id)! } : lesson);
+        for (const { materials, tasks, ...lesson } of lessons) {
           if (parsed.lessons.some((existing) => existing.id === lesson.id)) continue;
           parsed.lessons.push(lesson);
           parsed.materials.push(materials);
