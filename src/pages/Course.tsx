@@ -4,12 +4,12 @@ import { backend } from "../lib/backend";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import { Link } from "../lib/router";
-import type { Lesson, Locale } from "../lib/types";
+import type { Lesson } from "../lib/types";
 import { useAsync } from "../lib/useAsync";
 import { Badge, Button, CATEGORY_META, CourseCover, Empty, ErrorState, Loading, ProgressBar } from "../ui";
 import { CLASS_MODE } from "../lib/classMode";
 
-function courseSections(slug: string, lessons: Lesson[], locale: Locale) {
+function courseSections(slug: string, lessons: Lesson[]) {
   const units = courseUnitSections[slug];
   if (!units) return [{ title: null, lessons }];
 
@@ -18,14 +18,14 @@ function courseSections(slug: string, lessons: Lesson[], locale: Locale) {
   for (const unit of units) {
     const items = lessons.filter((lesson) => unit.lessonIds.has(lesson.id));
     items.forEach((lesson) => remaining.delete(lesson));
-    if (items.length) sections.push({ title: unit.title[locale], lessons: items });
+    if (items.length) sections.push({ title: unit.title.en, lessons: items });
   }
   if (remaining.size) sections.push({ title: null, lessons: [...remaining] });
   return sections;
 }
 
 export default function CoursePage({ slug }: { slug: string }) {
-  const { t, tn, pick, lessonText, date, locale } = useI18n();
+  const { t, tn, courseText, date } = useI18n();
   const { profile, hasAccess, accessUntil, isAdmin } = useAuth();
   const { data, error, loading, reload } = useAsync(() => backend.getCourse(slug), [slug]);
   const progress = useAsync(
@@ -52,7 +52,7 @@ export default function CoursePage({ slug }: { slug: string }) {
   const nextLesson = lessons.find((lesson) => !completed.has(lesson.id) && (hasAccess || lesson.is_free)) ?? firstOpen;
   const totalMinutes = lessons.reduce((sum, lesson) => sum + lesson.minutes, 0);
   const lessonNumbers = new Map(lessons.map((lesson, index) => [lesson.id, index + 1]));
-  const sections = courseSections(slug, lessons, locale);
+  const sections = courseSections(slug, lessons);
 
   return (
     <div className="page" style={{ paddingTop: 16 }}>
@@ -60,7 +60,7 @@ export default function CoursePage({ slug }: { slug: string }) {
         <nav className="breadcrumbs" aria-label={t("nav.breadcrumbs")}>
           <Link to="/courses">{t("nav.courses")}</Link>
           <ChevronRight strokeWidth={1.75} />
-          <span lang="en">{pick(course, "title")}</span>
+          <span lang="en">{courseText(course, "title")}</span>
         </nav>
         <div className="course-hero">
           <div className="stack-lg">
@@ -73,9 +73,9 @@ export default function CoursePage({ slug }: { slug: string }) {
                 {!course.is_published && <Badge tone="warning">{t("admin.draft")}</Badge>}
               </div>
               <h1 className="h1" lang="en">
-                {pick(course, "title")}
+                {courseText(course, "title")}
               </h1>
-              <p className="lead">{pick(course, "subtitle")}</p>
+              <p className="lead">{courseText(course, "subtitle")}</p>
               <div className="course-meta">
                 <span>
                   <PlayCircle strokeWidth={1.75} />
@@ -87,7 +87,7 @@ export default function CoursePage({ slug }: { slug: string }) {
                 </span>
               </div>
             </div>
-            <p style={{ maxWidth: "var(--measure)" }}>{pick(course, "description")}</p>
+            <p style={{ maxWidth: "var(--measure)" }}>{courseText(course, "description")}</p>
 
             <div className="stack">
               <h2 className="h3">{t("course.program")}</h2>
@@ -103,8 +103,8 @@ export default function CoursePage({ slug }: { slug: string }) {
                           <Link to={`/lessons/${lesson.id}`}>
                             <span className="lesson-index">{done ? <CheckCircle2 size={18} strokeWidth={2} /> : lessonNumbers.get(lesson.id)}</span>
                             <span className="lesson-info">
-                              <b>{lessonText(lesson, "title")}</b>
-                              {lessonText(lesson, "summary") && <span>{lessonText(lesson, "summary")}</span>}
+                              <b>{courseText(lesson, "title")}</b>
+                              {courseText(lesson, "summary") && <span>{courseText(lesson, "summary")}</span>}
                             </span>
                             <span className="lesson-side">
                               {lesson.is_free && !hasAccess && <Badge tone="success">{t("common.free")}</Badge>}
