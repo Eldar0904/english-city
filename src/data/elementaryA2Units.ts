@@ -1,6 +1,7 @@
 import type { QuizQuestion } from "../lib/types.ts";
 import { britishUnit7 } from "./britishUnit7.ts";
 import { britishUnit8 } from "./britishUnit8.ts";
+import { britishUnit9 } from "./britishUnit9.ts";
 
 export type LocalText = { en: string; kk: string; ru: string };
 type Word = [term: string, kazakh: string, russian: string, example: string];
@@ -298,4 +299,5 @@ export const elementaryA2Units: Unit[] = [
   },
   britishUnit7,
   britishUnit8,
+  britishUnit9,
 ];

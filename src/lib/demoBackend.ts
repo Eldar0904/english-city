@@ -39,7 +39,7 @@ type DB = {
 
 const DB_KEY = "ec-demo-db";
 const SESSION_KEY = "ec-demo-session";
-const VERSION = 10;
+const VERSION = 11;
 export const DEMO_ADMIN_ID = "demo-admin";
 export const DEMO_STUDENT_ID = "demo-student";
 
@@ -213,6 +213,21 @@ function load(): DB {
           ? parsed.courses.map((existing) => existing.id === course.id ? { ...existing, ...course } : existing)
           : [...parsed.courses, course];
         for (const { materials, tasks, ...lesson } of [...replaced, ...american]) {
+          parsed.lessons.push(lesson);
+          parsed.materials.push(materials);
+          parsed.tasks.push(...tasks);
+        }
+        parsed.version = 10;
+      }
+      if (parsed.version === 10) {
+        // Adds Elementary Unit 9 (the British edition's Shopping, lessons 34–38) and the new course subtitle.
+        const { lessons, ...course } = clone(elementaryA2Course);
+        parsed.courses = parsed.courses.map((existing) => existing.id === course.id ? {
+          ...existing, subtitle: course.subtitle, subtitle_kk: course.subtitle_kk, subtitle_en: course.subtitle_en,
+          description: course.description, description_kk: course.description_kk, description_en: course.description_en,
+        } : existing);
+        for (const { materials, tasks, ...lesson } of lessons.filter((item) => item.sort >= 34)) {
+          if (parsed.lessons.some((existing) => existing.id === lesson.id)) continue;
           parsed.lessons.push(lesson);
           parsed.materials.push(materials);
           parsed.tasks.push(...tasks);
