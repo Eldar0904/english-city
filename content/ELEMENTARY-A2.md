@@ -80,14 +80,26 @@ Elementary Unit 11 follows the British edition's **The Body**, with four lessons
 
 Demo stores upgrade to version 14. On a hosted database, apply `20261208230000_british_unit_11.sql`.
 
+## Unit 12: British edition
+
+Elementary Unit 12 follows the British edition's **Modern Lives**, with four lessons and a review. After it come Progress test 12, the Units 10–12 skills test and the end-of-course test. The grammar and vocabulary match the book's Unit 12 wordlist and Progress Test, but every sentence and question is original.
+
+- **12.1 Plans for the future:** *be going to* for plans, future time expressions.
+- **12.2 The world in 2050:** *will* and *won't* for predictions. It has an original reading ("Life in 2050": cars, work, school, food), a reading check and a writing task.
+- **12.3 Life online:** *might* and *might not*, internet and social media verbs (*post, share, follow, tag, upload, trend*).
+- **12.4 Let's meet up:** arranging to meet, *running late*, collocations with *get*.
+- **12.5 Review:** unit check and a message to a friend about summer plans.
+
+With Unit 12 the course has all its tests. Demo stores upgrade to version 15. On a hosted database, apply `20261208233000_british_unit_12.sql`.
+
 ## Tests
 
 Tests sit between the units at the same points as the Language Hub Elementary tests. Every text, recording script and question is original. The published tests may only be photocopied for class use, so they are not on the site. The content is in `src/data/elementaryTests.ts`.
 
 - **Progress test** after every unit: 10 grammar and 10 vocabulary questions.
-- **Skills test** after Units 3, 6 and 9: an original reading text, a recorded conversation and a writing task. The test after Units 10–12 will come with Units 11–12.
+- **Skills test** after Units 3, 6, 9 and 12: an original reading text, a recorded conversation and a writing task.
 - **Mid-course test** after Unit 6: grammar, vocabulary, reading, two recordings and writing.
-- **End-of-course test:** comes with Units 11–12.
+- **End-of-course test** after Unit 12: grammar, vocabulary, reading, two recordings and writing.
 
 Questions are marked automatically. After checking, a student can send the score and their mistakes to the teacher (Telegram in class mode). Writing goes to the teacher as in the lessons. The recording transcript appears after the student checks the answers.
 

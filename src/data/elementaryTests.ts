@@ -320,6 +320,29 @@ const progressTests: CourseTest[] = [
     q("The doctor asks: “What’s the ___?”", "matter", ["mattering", "trouble you"]),
     q("I’d like to make an ___ with the doctor, please.", "appointment", ["medicine", "temperature"]),
   ]),
+  progress(12, "Modern lives", [
+    q("What ___ you going to do on Saturday?", "are", ["is", "do"]),
+    q("He ___ going to look for a new job.", "is", ["are", "am"]),
+    q("I ___ going to watch TV tonight. I’m too tired.", "’m not", ["not", "don’t"]),
+    q("Where ___ going to stay in London?", "are you", ["you are", "you"]),
+    q("It ___ be cold tomorrow. Take a warm coat.", "will", ["will to", "is"]),
+    q("I don’t think robots ___ teachers in the future.", "will replace", ["replace will", "will to replace"]),
+    q("___ people still use cash in 2050?", "Will", ["Are", "Do"]),
+    q("We ___ go to the cinema tonight. We aren’t sure yet.", "might", ["might to", "are might"]),
+    q("Ali ___ come to the party. He’s very busy this week.", "might not", ["not might", "doesn’t might"]),
+    q("Choose the correct sentence.", "They might travel by train.", ["They might to travel by train.", "They might travelling by train."]),
+  ], [
+    q("Today is Friday. I’ll see you on Saturday or Sunday — ___.", "at the weekend", ["next month", "this afternoon"]),
+    q("It’s 11 o’clock in the morning. I have a meeting at 3 pm ___.", "this afternoon", ["tonight", "last night"]),
+    q("I want to be a famous singer ___.", "one day", ["yesterday", "last year"]),
+    q("It’s March now, so ___ is April.", "next month", ["last month", "tonight"]),
+    q("I need to get ___ from the cash machine.", "money", ["hungry", "home"]),
+    q("I usually get ___ at seven and have dinner with my family.", "home", ["lunch", "tired"]),
+    q("I worked for ten hours today. I’m getting ___.", "tired", ["lunch", "money"]),
+    q("Can you ___ the link to the video with me?", "share", ["trend", "follow"]),
+    q("This song is ___ all over the world today. Everyone is talking about it.", "trending", ["tagging", "uploading"]),
+    q("I ___ my favourite football player online, so I see all his posts.", "follow", ["upload", "tag"]),
+  ]),
 ];
 
 const skills1to3: CourseTest = {
@@ -669,11 +692,217 @@ const midCourse: CourseTest = {
   },
 };
 
+const skills10to12: CourseTest = {
+  key: 324,
+  title: "Skills test · Units 10–12",
+  goal: "Reading, listening and writing practice for Units 10–12.",
+  intro: skillsIntro,
+  minutes: 45,
+  parts: [
+    {
+      title: "Reading",
+      prompt: "Read Aliya’s blog post and choose the correct answers.",
+      passage: lines(
+        "## A week without my phone",
+        "Last month I tried something new: a week without my smartphone. I got my first phone when I was twelve, and I check it about a hundred times a day, so I was a bit worried.",
+        "",
+        "The first two days were the hardest. I didn’t know the time, and I couldn’t find my way to a new café without a map. I got lost twice! But on the third day something changed. I read a book on the bus, I talked to my neighbours, and I went to bed earlier. I slept better than ever.",
+        "",
+        "At the end of the week I turned my phone on. I had 214 messages, but only five were important.",
+        "",
+        "Now I’m going to make some changes. I’m not going to use my phone after 10 pm, and I’m going to leave it in my bag at dinner. I might try another week without my phone in the summer. I don’t think it will be easy, but it will be good for me.",
+      ),
+      questions: [
+        q("Why was Aliya worried before the week started?", "She checks her phone a lot.", ["Her phone was broken.", "She didn’t have any money."]),
+        q("Which days were the most difficult?", "The first two days", ["The last two days", "The third day"]),
+        q("What happened when she looked for a new café?", "She got lost.", ["She met a friend.", "She lost her bag."]),
+        q("What happened to her sleep?", "She slept better.", ["She couldn’t sleep.", "She slept on the bus."]),
+        q("How many of the messages were important?", "Five", ["214", "A hundred"]),
+        q("What is she going to do now?", "Not use her phone after 10 pm", ["Never use her phone again", "Buy a new phone"]),
+      ],
+    },
+    {
+      title: "Listening",
+      prompt: "Listen to Marat inviting Zarina on a trip and choose the correct answers.",
+      audio: {
+        file: "skills-10-12",
+        voices: { Marat: "m", Zarina: "f" },
+        script: lines(
+          "Marat: Hi Zarina! Are you free this Saturday?",
+          "Zarina: I think so. Why?",
+          "Marat: Some friends and I are going to drive to Kolsai Lakes. Would you like to come?",
+          "Zarina: I’d love to! How long does it take to get there?",
+          "Marat: About five hours from Almaty. We’re going to leave at six in the morning.",
+          "Zarina: Six? That’s early! What’s the weather going to be like?",
+          "Marat: The forecast says it will be sunny, but it might rain in the evening. Bring a warm jacket. It’s colder in the mountains.",
+          "Zarina: OK. Shall I bring some food?",
+          "Marat: Yes, please. Maybe some sandwiches and fruit. We’re going to have a barbecue by the lake, and we’ll buy the meat.",
+          "Zarina: Great. Where shall we meet?",
+          "Marat: Outside the sports centre on Abai Street.",
+          "Zarina: Perfect. See you on Saturday!",
+        ),
+      },
+      questions: [
+        q("Where are they going on Saturday?", "To Kolsai Lakes", ["To the sports centre", "To a barbecue in the city"]),
+        q("How long does the journey take?", "About five hours", ["About six hours", "About two hours"]),
+        q("What time are they going to leave?", "At six", ["At five", "At seven"]),
+        q("What might happen in the evening?", "It might rain.", ["It might snow.", "It might be very hot."]),
+        q("What is Zarina going to bring?", "Sandwiches and fruit", ["Meat", "A warm tent"]),
+        q("Where are they going to meet?", "Outside the sports centre", ["At the lake", "At Zarina’s house"]),
+      ],
+    },
+  ],
+  writing: {
+    prompt: "Write an email to a friend about a day out you are planning for next month. Say where you are going to go and how you will get there, what the weather will be like, and what you might do there. Invite your friend to come. Write 60–100 words.",
+    checklist: ["Use be going to for your plans.", "Make a prediction with will.", "Use might for a possibility.", "Invite your friend with Would you like to …?"],
+    min: 60,
+    max: 100,
+  },
+};
+
+const endOfCourse: CourseTest = {
+  key: 341,
+  title: "End-of-course test · Units 1–12",
+  goal: "Grammar, vocabulary, reading, listening and writing from the whole course.",
+  intro: lines(
+    "This test covers the whole course, especially Units 7–12. It has six parts: grammar, vocabulary, reading, two listening parts and writing.",
+    "",
+    "- Do the test without looking at the lessons.",
+    "- You can play each recording more than once.",
+    "- Send your score to your teacher after each part, and send your writing at the end.",
+  ),
+  minutes: 60,
+  parts: [
+    {
+      title: "Grammar",
+      prompt: "Choose the correct answer.",
+      questions: [
+        q("We ___ find a taxi, so we walked home.", "couldn’t", ["can’t", "didn’t could"]),
+        q("There ___ any free seats on the train.", "weren’t", ["wasn’t", "didn’t"]),
+        q("How ___ eggs do you need for the cake?", "many", ["much", "any"]),
+        q("Look! The children ___ in the snow.", "are playing", ["play", "plays"]),
+        q("A plane ticket is ___ than a train ticket.", "more expensive", ["expensiver", "most expensive"]),
+        q("She decided ___ a new language this year.", "to learn", ["learning", "learn"]),
+        q("Have you ever ___ a camel?", "ridden", ["rode", "ride"]),
+        q("You ___ go to bed late before an exam.", "shouldn’t", ["should", "don’t should"]),
+        q("We ___ going to visit my grandparents next week.", "are", ["is", "will"]),
+        q("I think it ___ be sunny tomorrow.", "will", ["is", "going"]),
+      ],
+    },
+    {
+      title: "Vocabulary",
+      prompt: "Choose the correct answer.",
+      questions: [
+        q("We missed the last bus, so we went home ___.", "on foot", ["by foot", "with foot"]),
+        q("Could we have the ___, please? We’d like to pay.", "bill", ["menu", "order"]),
+        q("Excuse me, can I ___ these trousers on?", "try", ["fit", "wear"]),
+        q("Let’s have a picnic. It’s warm and ___ today.", "sunny", ["foggy", "snowing"]),
+        q("Thanks for the ___ to your party!", "invitation", ["barbecue", "busy"]),
+        q("He plays ___ every Saturday with his friends.", "football", ["yoga", "skiing"]),
+        q("I’ve got a ___. My head really hurts.", "headache", ["sore throat", "cough"]),
+        q("I can’t come tomorrow morning. I’ve got a doctor’s ___.", "appointment", ["medicine", "temperature"]),
+        q("I’m going to ___ the photos so my friends can see them.", "upload", ["follow", "trend"]),
+        q("Sorry I’m late! I couldn’t ___ there earlier.", "get", ["make", "do"]),
+      ],
+    },
+    {
+      title: "Reading",
+      prompt: "Read Yerlan’s email and choose the correct answers.",
+      passage: lines(
+        "## A new life in the city",
+        "Hi Bota,",
+        "",
+        "Sorry for my late reply! Three months ago I moved from our village to Astana for my new job. I’m working as a receptionist at a hotel near the river.",
+        "",
+        "City life is very different. Everything is bigger, busier and more expensive than at home. At first I couldn’t find my way, and I got lost on the bus twice! Now I know the city better, and I love the parks and the cafés.",
+        "",
+        "I’m living in a small flat with two other people. It isn’t very comfortable, but it’s cheaper than living alone. Next year I’m going to look for my own flat.",
+        "",
+        "The only problem is the weather. It’s much colder and windier than in the south! You should bring a very warm coat if you visit in winter.",
+        "",
+        "Are you going to come in the summer? I think you’ll love it.",
+        "",
+        "Yerlan",
+      ),
+      questions: [
+        q("Why did Yerlan move to Astana?", "For a new job", ["To study", "To be near his family"]),
+        q("What happened when he first arrived?", "He got lost on the bus.", ["He lost his job.", "He missed his train."]),
+        q("Why does he live with two other people?", "It’s cheaper.", ["He doesn’t like being alone.", "The flat is very big."]),
+        q("What is he going to do next year?", "Look for his own flat", ["Move back to the village", "Change his job"]),
+        q("What does he say about the weather in Astana?", "It’s colder and windier than in the south.", ["It’s hotter than in the south.", "It’s always sunny."]),
+      ],
+    },
+    {
+      title: "Listening 1",
+      prompt: "Listen to Erzhan calling a medical centre and choose the correct answers.",
+      audio: {
+        file: "end-of-course-1",
+        voices: { Receptionist: "f", Erzhan: "m" },
+        script: lines(
+          "Receptionist: Good morning, Green Street Medical Centre.",
+          "Erzhan: Hello. I’d like to make an appointment with a doctor, please.",
+          "Receptionist: Of course. What’s the matter?",
+          "Erzhan: I’ve got a bad cough and a sore throat. It started four days ago.",
+          "Receptionist: Have you got a temperature?",
+          "Erzhan: Yes, a little. Thirty-seven point eight this morning.",
+          "Receptionist: OK. Doctor Omarova can see you tomorrow at a quarter past ten. Is that OK?",
+          "Erzhan: I’m sorry, I’m working tomorrow morning. Is there anything in the afternoon?",
+          "Receptionist: Let me see. Yes, there’s an appointment at half past four.",
+          "Erzhan: Perfect. I’ll take that.",
+          "Receptionist: Can I have your name, please?",
+          "Erzhan: Erzhan Nurlanov.",
+          "Receptionist: Thank you. Please get here ten minutes early. And you should drink lots of water.",
+        ),
+      },
+      questions: [
+        q("What’s the matter with Erzhan?", "A cough and a sore throat", ["A headache", "Stomach ache"]),
+        q("When did it start?", "Four days ago", ["Yesterday", "Two weeks ago"]),
+        q("Why can’t he go at 10:15?", "He’s working.", ["He’s at the gym.", "He’s travelling."]),
+        q("What time is his appointment?", "4:30 pm", ["10:15 am", "4:15 pm"]),
+        q("What should he do?", "Get there ten minutes early and drink water", ["Take some medicine now", "Call the doctor again tomorrow"]),
+      ],
+    },
+    {
+      title: "Listening 2",
+      prompt: "Listen to an interview with a travel blogger and choose the correct answers.",
+      audio: {
+        file: "end-of-course-2",
+        voices: { Interviewer: "f", Timur: "m" },
+        script: lines(
+          "Interviewer: Today I’m talking to Timur, a travel blogger from Shymkent. Timur, how many countries have you been to?",
+          "Timur: Twenty-three! I’ve been to most countries in Asia, and last year I went to Brazil.",
+          "Interviewer: What’s the most beautiful place you’ve ever seen?",
+          "Timur: That’s difficult. Probably the mountains in Kyrgyzstan. They’re more beautiful than any photo.",
+          "Interviewer: How many people follow your blog?",
+          "Timur: About fifty thousand. I post a new video every Friday.",
+          "Interviewer: And what are you going to do next?",
+          "Timur: Next month I’m going to travel across Kazakhstan by train. Then I might go to Japan in the autumn, but I’m not sure yet.",
+          "Interviewer: Will you ever stop travelling?",
+          "Timur: I don’t think so! But one day I’d like to open a small hotel in Turkistan.",
+        ),
+      },
+      questions: [
+        q("How many countries has Timur been to?", "23", ["13", "50"]),
+        q("Where did he go last year?", "Brazil", ["Japan", "Kyrgyzstan"]),
+        q("When does he post a new video?", "Every Friday", ["Every day", "Once a month"]),
+        q("What is he going to do next month?", "Travel across Kazakhstan by train", ["Go to Japan", "Open a hotel"]),
+        q("What would he like to do one day?", "Open a small hotel", ["Write a book", "Stop travelling"]),
+      ],
+    },
+  ],
+  writing: {
+    prompt: "Write about your English course and your plans. Say what you have learnt, which part was the most difficult and why, and what you are going to do next to improve your English. Write 80–150 words.",
+    checklist: ["Use the present perfect (I have learnt …).", "Use the past simple for something that happened in the course.", "Use be going to for your plans.", "Use a superlative (the most difficult, the best)."],
+    min: 80,
+    max: 150,
+  },
+};
+
 /** The tests that follow each unit, keyed by unit number. */
 export const elementaryTests: Record<number, CourseTest[]> = Object.fromEntries(
   progressTests.map((test, index) => {
     const unit = index + 1;
-    const extras: Record<number, CourseTest[]> = { 3: [skills1to3], 6: [skills4to6, midCourse], 9: [skills7to9] };
+    const extras: Record<number, CourseTest[]> = { 3: [skills1to3], 6: [skills4to6, midCourse], 9: [skills7to9], 12: [skills10to12, endOfCourse] };
     const extra = extras[unit] ?? [];
     return [unit, [test, ...extra]];
   }),
