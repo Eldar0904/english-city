@@ -39,7 +39,7 @@ type DB = {
 
 const DB_KEY = "ec-demo-db";
 const SESSION_KEY = "ec-demo-session";
-const VERSION = 16;
+const VERSION = 17;
 /** An Elementary lesson's id key (id minus 3000): unit lessons are 1, 2, 3 …, tests 300 and up. */
 const lessonKey = (lesson: { id: string }) => Number(lesson.id.slice(-12)) - 3000;
 export const DEMO_ADMIN_ID = "demo-admin";
@@ -237,11 +237,12 @@ function load(): DB {
         }
         parsed.version = 12;
       }
-      if (parsed.version >= 12 && parsed.version <= 15) {
+      if (parsed.version >= 12 && parsed.version <= 16) {
         // v13 places tests between the Elementary units; v14 adds Unit 11 (The body); v15 adds Unit 12
         // (Modern lives) with its progress test, the Units 10–12 skills test and the end-of-course test;
         // v16 replaces Unit 6 with the British edition's That's entertainment (lessons 21–24 get new content,
-        // lesson 54 is new) and refreshes the tests that covered the old Unit 6.
+        // lesson 54 is new) and refreshes the tests that covered the old Unit 6; v17 does the same for Unit 5,
+        // which becomes the British edition's Places (lessons 17–20 get new content, lesson 55 is new).
         // Lessons take their new places (ids stay, so progress and saved work stay attached), missing
         // lessons are added, and the course subtitle and description are refreshed.
         const { lessons, ...course } = clone(elementaryA2Course);
@@ -249,7 +250,7 @@ function load(): DB {
           ...existing, subtitle: course.subtitle, subtitle_kk: course.subtitle_kk, subtitle_en: course.subtitle_en,
           description: course.description, description_kk: course.description_kk, description_en: course.description_en,
         } : existing);
-        const refreshed = new Set(lessons.filter((lesson) => [21, 22, 23, 24, 306, 322, 340].includes(lessonKey(lesson))).map((lesson) => lesson.id));
+        const refreshed = new Set(lessons.filter((lesson) => [17, 18, 19, 20, 21, 22, 23, 24, 305, 306, 322, 340].includes(lessonKey(lesson))).map((lesson) => lesson.id));
         parsed.lessons = parsed.lessons.filter((lesson) => !refreshed.has(lesson.id));
         parsed.materials = parsed.materials.filter((material) => !refreshed.has(material.lesson_id));
         parsed.tasks = parsed.tasks.filter((task) => !refreshed.has(task.lesson_id));

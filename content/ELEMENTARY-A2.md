@@ -8,7 +8,7 @@ The 32 English City lessons follow the first eight topic and grammar areas of Ma
 | 2. A day in your life | Routines, frequency, preferences and making suggestions | A post about an ideal Saturday |
 | 3. Work and study | Job interviews, requirements, question words and phone messages | A reply recommending an evening course |
 | 4. Homes and neighborhoods | Rooms, things to do nearby, landmarks and directions | Directions and a neighborhood description |
-| 5. Trips and travel stories | Transport, past questions and answers, hotel check-in | A short travel story |
+| 5. Places *(British edition)* | Rooms and furniture with there is/are and prepositions, places in a town and can for ability, imperatives and adjectives with an original host's note, asking for permission | A message to a friend who is coming to stay |
 | 6. That's entertainment *(British edition)* | Entertainment and like/love/hate + -ing, was/were with past time expressions, life events and the past simple with an original biography, suggestions for a night out | A message about a night out |
 | 7. Travel and transport *(British edition)* | Transport and could/couldn't, the past simple negative with a news article about tourism in Norway, hotel check-in and check-out | A message about a trip that didn't go to plan |
 | 8. Food and drink *(British edition)* | Countable and uncountable nouns with some/any, much/many/a lot of and containers, articles in recipes, ordering in a restaurant | An online restaurant review |
@@ -20,6 +20,18 @@ Each unit has three 25-minute lessons and one 30-minute review with a quiz and a
 The demo inserts the new course on upgrade while retaining existing accounts, payments and progress. On a hosted Supabase project, apply the additive `20261122135336_elementary_a2_units_1_6.sql` migration. The existing subscription rules apply. To update the source seed after curriculum edits, run `npm run seed:sql`.
 
 Units 7–8 add eight original lessons (25–32). Use the additive units_7_8 migration for existing hosted databases. Existing lesson IDs, tasks and student work are preserved. This follows the same American Language Hub Level 1 syllabus as Units 1–6; it is not a reproduction of textbook exercises.
+
+## Unit 5: British edition
+
+Elementary Unit 5 now follows the British edition's **Places** instead of Trips and travel stories, whose past simple and hotel topics are now taught in British Units 6 and 7. It has four lessons and a review. Lessons 17–20 keep their ids; lesson 5.4 is new and has key 55 (see `extraKeys` on the unit). The unit uses no past tense, because the past simple starts in Unit 6. Unit 4 (Homes and neighborhoods) is kept, so Unit 5 uses the British room vocabulary, *can* for ability, and instructions as house rules to avoid repeating it. Every sentence and question is original.
+
+- **5.1 Home sweet home:** rooms and furniture, *there is / there are* with *some* and *any*, prepositions of place.
+- **5.2 Around town:** places in a town, *can / can't* for ability.
+- **5.3 Make yourself at home:** imperatives for instructions and house rules, adjectives for places. It has an original reading ("Welcome to our flat", a host's note), a reading check and a writing task.
+- **5.4 Can I use your Wi-Fi?:** asking for permission and making requests with *Can I …? / Can you …?*.
+- **5.5 Review:** unit check and a message to a friend who is coming to stay.
+
+Progress test 5 and two mid-course questions were rewritten to match. Demo stores upgrade to version 17. On a hosted database, apply `20261208235500_british_unit_5.sql`.
 
 ## Unit 6: British edition
 

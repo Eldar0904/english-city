@@ -1,4 +1,5 @@
 import type { QuizQuestion } from "../lib/types.ts";
+import { britishUnit5 } from "./britishUnit5.ts";
 import { britishUnit6 } from "./britishUnit6.ts";
 import { britishUnit7 } from "./britishUnit7.ts";
 import { britishUnit8 } from "./britishUnit8.ts";
@@ -217,49 +218,7 @@ export const elementaryA2Units: Unit[] = [
       q("___ left after the station.", ["Turning", "Turn", "Turns"], 1), q("The green building is ___ the park and the bank.", ["under", "in", "between"], 2),
     ],
   },
-  {
-    title: t("Trips and travel stories", "Саяхат және сапар оқиғалары", "Поездки и истории о путешествиях"),
-    outcome: t("Talk about a past trip and handle a hotel check-in.", "Өткен сапар туралы айтып, қонақүйге тіркеле біліңіз.", "Расскажите о прошедшей поездке и заселитесь в гостиницу."),
-    writing: t("Write a short travel story. Say where you went, how you got there and one thing that happened. Link two ideas with so or because.", "Сапар туралы қысқа әңгіме жазыңыз. Қайда барғаныңызды, қалай жеткеніңізді және бір оқиғаны айтыңыз. Екі ойды so немесе because арқылы байланыстырыңыз.", "Напишите короткий рассказ о поездке. Скажите, куда и на чём вы ездили и что случилось. Свяжите две мысли с so или because."),
-    writingModel: "Last spring, I went to Turkistan with my cousin. We took an early train because we wanted a full day in the city. It rained after lunch, so we visited a museum. The train home was quiet.",
-    checklist: ["Name a place and a time.", "Use two past verbs.", "Give a reason or result with because or so."],
-    lessons: [
-      {
-        title: t("At the station yesterday", "Кеше вокзалда", "Вчера на вокзале"),
-        goal: t("Use was and were to describe transport in the past.", "Көлік пен сапарды өткен шақта was және were арқылы сипаттаңыз.", "Опишите транспорт в прошлом с was и were."),
-        rule: t("Use was with I, he, she and it; use were with you, we and they. Form negatives with wasn’t and weren’t. For a question, move was or were to the front.", "I, he, she, it есімдіктерімен was, you, we, they есімдіктерімен were қолданылады. Болымсыз түрі wasn’t және weren’t. Сұрақта was немесе were алдына шығады.", "С I, he, she, it употребляется was, с you, we, they — were. Отрицания: wasn’t и weren’t. В вопросе was или were выносится вперёд."),
-        tryIt: t("Think of a trip. Say where you were, whether the transport was busy, and ask one question about someone else’s trip.", "Бір сапарды еске түсіріңіз. Қайда болғаныңызды, көліктің адамға толы-толмағанын айтыңыз және басқа адамның сапары туралы бір сұрақ қойыңыз.", "Вспомните поездку. Скажите, где вы были, много ли было людей в транспорте, и задайте вопрос о чужой поездке."),
-        model: ["We were at the station at seven. The train was on time.", "Was it crowded? — No, it wasn’t. There were plenty of seats."],
-        words: [["train station", "теміржол вокзалы", "железнодорожный вокзал", "We were at the train station."], ["crowded", "адамға толы", "переполненный", "The bus was crowded."], ["on time", "өз уақытында", "вовремя", "Our train was on time."], ["seat", "орын", "сиденье", "There were plenty of seats."]],
-        speak: ["We were at the station at seven.", "Was the train on time?"],
-        quiz: [q("The train ___ on time yesterday.", ["were", "was", "is"], 1), q("___ you at the station at seven?", ["Did", "Was", "Were"], 2), q("Which sentence means the train had space?", ["It wasn’t crowded.", "It wasn’t on time.", "It was crowded."], 0)],
-      },
-      {
-        title: t("One good trip", "Есте қалған сапар", "Одна удачная поездка"),
-        goal: t("Narrate a completed trip using regular and irregular verbs.", "Аяқталған сапарды дұрыс және бұрыс етістіктер арқылы әңгімелеңіз.", "Расскажите о завершившейся поездке с правильными и неправильными глаголами."),
-        rule: t("Add -ed to most regular past verbs: visit → visited. Learn common irregular forms as pairs: go → went, take → took, see → saw. The past form stays the same for all subjects.", "Көптеген дұрыс етістіктің өткен шағына -ed қосылады: visit → visited. Бұрыс етістіктерді жұппен жаттаңыз: go → went, take → took, see → saw. Өткен шақ формасы жаққа қарай өзгермейді.", "У большинства правильных глаголов в прошедшем времени добавляется -ed. Неправильные пары нужно запомнить: go → went, take → took, see → saw. Прошедшая форма одинакова для всех лиц."),
-        tryIt: t("Write three sentences about a journey. Use at least one regular verb and two irregular verbs.", "Сапар туралы үш сөйлем жазыңыз. Кемінде бір дұрыс және екі бұрыс етістік қолданыңыз.", "Напишите три предложения о поездке. Используйте хотя бы один правильный и два неправильных глагола."),
-        model: ["Last Sunday, I went to a lake with my aunt. We took the bus and walked from the village.", "We saw wild horses. We stayed for three hours and then returned home."],
-        words: [["journey", "сапар", "путешествие", "The journey took two hours."], ["visit", "бару; аралау", "посещать", "We visited a museum."], ["return", "қайту", "возвращаться", "We returned home in the evening."], ["take a bus", "автобуспен бару", "поехать на автобусе", "We took a bus to the lake."]],
-        speak: ["Last Sunday, I went to a lake.", "We saw wild horses and returned home at six."],
-        quiz: [q("Last Sunday we ___ to the lake.", ["go", "goed", "went"], 2), q("I ___ the museum yesterday.", ["visited", "visiting", "visit"], 0), q("What did they see in the example?", ["A train station.", "Wild horses.", "A city park."], 1)],
-      },
-      {
-        title: t("Questions about a trip", "Сапар жайлы сұрақтар", "Вопросы о поездке"),
-        goal: t("Ask past questions and explain a change of plan.", "Өткен сапар туралы сұрап, жоспардың өзгеруін түсіндіріңіз.", "Задайте вопросы о прошлой поездке и объясните изменение плана."),
-        rule: t("Use did + subject + base verb for most past questions and didn’t + base verb for negatives. Use was or were without did when the main verb is be. At a hotel, use present phrases for what you need now.", "Өткен шақтағы сұрақта did + бастауыш + етістіктің бастапқы түрі, болымсыз сөйлемде didn’t + бастапқы түр қолданылады. Негізгі етістік be болса, did қолданбай was не were айтыңыз.", "Большинство вопросов в прошлом строится с did + подлежащее + начальная форма, отрицания — с didn’t + начальная форма. С глаголом be используйте was или were без did."),
-        tryIt: t("Ask a partner two questions about a trip. Then role-play arriving at a hotel with a booking.", "Серігіңізден сапары жайлы екі сұрақ сұраңыз. Кейін броньмен қонақүйге келген жағдайды ойнаңыз.", "Задайте собеседнику два вопроса о поездке. Затем разыграйте разговор при заселении в гостиницу с бронью."),
-        model: ["Did you stay near the beach? — No, we didn’t. We stayed in town.", "At the hotel: Hello, I have a reservation under Sadykov. What time is breakfast?"],
-        words: [["reservation", "алдын ала тапсырыс", "бронь", "I have a reservation under Sadykov."], ["check in", "қонақүйге тіркелу", "заселяться", "Can I check in now?"], ["front desk", "қабылдау орны", "стойка регистрации", "The keys are at the front desk."], ["stay in town", "қалада тұру", "остановиться в городе", "We stayed in town last night."]],
-        speak: ["Did you stay near the beach?", "Hello. I have a reservation under Sadykov."],
-        quiz: [q("Did you ___ in town?", ["stayed", "stay", "stays"], 1), q("We didn’t ___ breakfast at the hotel.", ["had", "has", "have"], 2), q("Which phrase works when checking in?", ["I have a reservation under Sadykov.", "I took the train yesterday.", "I usually eat at six."], 0)],
-      },
-    ],
-    checkpoint: [
-      q("We ___ in Turkistan last week.", ["were", "was", "did"], 0), q("I ___ a train to the city.", ["take", "took", "taked"], 1), q("What did you ___ after lunch?", ["did", "doing", "do"], 2),
-      q("I stayed inside ___ it rained.", ["because", "so", "or"], 0), q("I didn’t ___ the museum yesterday.", ["visited", "visit", "visits"], 1),
-    ],
-  },
+  britishUnit5,
   britishUnit6,
   britishUnit7,
   britishUnit8,
