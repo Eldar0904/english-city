@@ -39,7 +39,7 @@ type DB = {
 
 const DB_KEY = "ec-demo-db";
 const SESSION_KEY = "ec-demo-session";
-const VERSION = 14;
+const VERSION = 15;
 /** An Elementary lesson's id key (id minus 3000): unit lessons are 1, 2, 3 …, tests 300 and up. */
 const lessonKey = (lesson: { id: string }) => Number(lesson.id.slice(-12)) - 3000;
 export const DEMO_ADMIN_ID = "demo-admin";
@@ -237,8 +237,9 @@ function load(): DB {
         }
         parsed.version = 12;
       }
-      if (parsed.version === 12 || parsed.version === 13) {
-        // v13 places tests between the Elementary units; v14 adds Unit 11 (The body) and Progress test 11.
+      if (parsed.version >= 12 && parsed.version <= 14) {
+        // v13 places tests between the Elementary units; v14 adds Unit 11 (The body); v15 adds Unit 12
+        // (Modern lives) with its progress test, the Units 10–12 skills test and the end-of-course test.
         // Lessons take their new places (ids stay, so progress and saved work stay attached), missing
         // lessons are added, and the course subtitle and description are refreshed.
         const { lessons, ...course } = clone(elementaryA2Course);

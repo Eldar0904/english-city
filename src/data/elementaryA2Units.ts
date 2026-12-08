@@ -4,6 +4,7 @@ import { britishUnit8 } from "./britishUnit8.ts";
 import { britishUnit9 } from "./britishUnit9.ts";
 import { britishUnit10 } from "./britishUnit10.ts";
 import { britishUnit11 } from "./britishUnit11.ts";
+import { britishUnit12 } from "./britishUnit12.ts";
 
 export type LocalText = { en: string; kk: string; ru: string };
 type Word = [term: string, kazakh: string, russian: string, example: string];
@@ -304,4 +305,5 @@ export const elementaryA2Units: Unit[] = [
   britishUnit9,
   britishUnit10,
   britishUnit11,
+  britishUnit12,
 ];
