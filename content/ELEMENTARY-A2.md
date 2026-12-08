@@ -68,6 +68,18 @@ Elementary Unit 10 follows the British edition's **The Great Outdoors**, with fo
 
 The American English course's Unit 8, "Outdoor places and plans", covers similar topics; the two courses stay separate. Demo stores upgrade to version 12. On a hosted database, apply `20261208180000_british_unit_10.sql`.
 
+## Unit 11: British edition
+
+Elementary Unit 11 follows the British edition's **The Body**, with four lessons and a review, then Progress test 11. The grammar and vocabulary match the book's Unit 11 wordlist and Progress Test, but every sentence and question is original.
+
+- **11.1 Healthy body, healthy mind:** parts of the body, *should* and *shouldn't* for advice.
+- **11.2 Have you ever …?:** the present perfect for experiences with *ever* and *never*, and irregular past participles. It has an original reading ("Never too late": three people who tried a new sport), a reading check and a writing task.
+- **11.3 Sporting life:** sports with *play*, *go* and *do*, and the present perfect vs the past simple (*ago*, *last year*, *in 2019*).
+- **11.4 At the doctor's:** explaining a health problem, the doctor's advice, making an appointment.
+- **11.5 Review:** unit check and a reply giving a friend advice about getting fit.
+
+Demo stores upgrade to version 14. On a hosted database, apply `20261208230000_british_unit_11.sql`.
+
 ## Tests
 
 Tests sit between the units at the same points as the Language Hub Elementary tests. Every text, recording script and question is original. The published tests may only be photocopied for class use, so they are not on the site. The content is in `src/data/elementaryTests.ts`.

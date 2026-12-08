@@ -39,7 +39,7 @@ type DB = {
 
 const DB_KEY = "ec-demo-db";
 const SESSION_KEY = "ec-demo-session";
-const VERSION = 13;
+const VERSION = 14;
 /** An Elementary lesson's id key (id minus 3000): unit lessons are 1, 2, 3 …, tests 300 and up. */
 const lessonKey = (lesson: { id: string }) => Number(lesson.id.slice(-12)) - 3000;
 export const DEMO_ADMIN_ID = "demo-admin";
@@ -237,10 +237,15 @@ function load(): DB {
         }
         parsed.version = 12;
       }
-      if (parsed.version === 12) {
-        // v13 places tests between the Elementary units: lessons take their new places (ids stay, so
-        // progress and saved work stay attached), and the test lessons are added.
-        const { lessons } = clone(elementaryA2Course);
+      if (parsed.version === 12 || parsed.version === 13) {
+        // v13 places tests between the Elementary units; v14 adds Unit 11 (The body) and Progress test 11.
+        // Lessons take their new places (ids stay, so progress and saved work stay attached), missing
+        // lessons are added, and the course subtitle and description are refreshed.
+        const { lessons, ...course } = clone(elementaryA2Course);
+        parsed.courses = parsed.courses.map((existing) => existing.id === course.id ? {
+          ...existing, subtitle: course.subtitle, subtitle_kk: course.subtitle_kk, subtitle_en: course.subtitle_en,
+          description: course.description, description_kk: course.description_kk, description_en: course.description_en,
+        } : existing);
         const place = new Map(lessons.map((lesson) => [lesson.id, lesson.sort]));
         parsed.lessons = parsed.lessons.map((lesson) => place.has(lesson.id) ? { ...lesson, sort: place.get(lesson.id)! } : lesson);
         for (const { materials, tasks, ...lesson } of lessons) {
