@@ -134,6 +134,14 @@ export type TaskData = {
   min_words?: number;
   max_words?: number;
   checklist?: string[];
+  /** A text shown above quiz questions, such as a reading passage (supports RichText). */
+  passage?: string;
+  /** A recording played above quiz questions (a path under /audio). */
+  audio?: string;
+  /** The recording's transcript, shown after the answers are checked. */
+  script?: string;
+  /** A test: the student can send the score to the teacher. */
+  report?: boolean;
 };
 
 export type Task = {

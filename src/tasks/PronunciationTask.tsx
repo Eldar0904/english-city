@@ -3,7 +3,7 @@ import { Mic, RotateCcw, Send, Snail, Square, Volume2 } from "lucide-react";
 import { backend } from "../lib/backend";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
-import { bestMatch, canRecognize, canRecord, canSpeak, comparePhrase, speak, stopSpeaking, type WordMark } from "../lib/speech";
+import { bestMatch, canRecognize, canRecord, canPlay, comparePhrase, speak, stopSpeaking, type WordMark } from "../lib/speech";
 import type { PhraseAttempt, Submission, Task } from "../lib/types";
 import { useRecorder } from "../lib/useRecorder";
 import { Badge, Button, Notice, useToast } from "../ui";
@@ -150,7 +150,7 @@ export function PronunciationTask({ task, submission, onSubmitted }: { task: Tas
 
   return (
     <div className="stack">
-      {!canSpeak() && <Notice tone="warning">{t("pron.noTts")}</Notice>}
+      {phrases.some((phrase) => !canPlay(phrase.text)) && <Notice tone="warning">{t("pron.noTts")}</Notice>}
       {!canRecord() ? (
         <Notice tone="warning">{t("pron.noRecorder")}</Notice>
       ) : (
@@ -174,13 +174,13 @@ export function PronunciationTask({ task, submission, onSubmitted }: { task: Tas
                 size="sm"
                 variant="soft"
                 icon={Volume2}
-                disabled={!canSpeak()}
+                disabled={!canPlay(phrase.text)}
                 aria-pressed={speaking === `n${index}`}
                 onClick={() => void play(phrase.text, 0.95, `n${index}`)}
               >
                 {t("pron.listen")}
               </Button>
-              <Button size="sm" variant="ghost" icon={Snail} disabled={!canSpeak()} onClick={() => void play(phrase.text, 0.6, `s${index}`)}>
+              <Button size="sm" variant="ghost" icon={Snail} disabled={!canPlay(phrase.text)} onClick={() => void play(phrase.text, 0.6, `s${index}`)}>
                 {t("pron.slow")}
               </Button>
               {isActive ? (

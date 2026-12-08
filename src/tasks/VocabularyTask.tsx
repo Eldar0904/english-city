@@ -3,7 +3,7 @@ import { Check, List, Repeat, RotateCcw, Volume2 } from "lucide-react";
 import { backend } from "../lib/backend";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
-import { canSpeak, speak } from "../lib/speech";
+import { canPlay, speak } from "../lib/speech";
 import type { Task, TaskResult, VocabWord } from "../lib/types";
 import { Badge, Button, IconButton, Notice, ProgressBar } from "../ui";
 
@@ -61,7 +61,7 @@ export function VocabularyTask({ task, result, onSaved }: { task: Task; result?:
             </span>
           </button>
           <div className="row" style={{ justifyContent: "center" }}>
-            <IconButton icon={Volume2} label={t("pron.listen")} disabled={!canSpeak()} onClick={() => void speak(list[current].term, 0.9)} />
+            <IconButton icon={Volume2} label={t("pron.listen")} disabled={!canPlay(list[current].term)} onClick={() => void speak(list[current].term, 0.9)} />
             <Button icon={Repeat} onClick={() => void answer(false)}>
               {t("vocab.again")}
             </Button>

@@ -67,3 +67,20 @@ Elementary Unit 10 follows the British edition's **The Great Outdoors**, with fo
 - **10.5 Review:** unit check and a review of outdoor gear using adverbs of manner.
 
 The American English course's Unit 8, "Outdoor places and plans", covers similar topics; the two courses stay separate. Demo stores upgrade to version 12. On a hosted database, apply `20261208180000_british_unit_10.sql`.
+
+## Tests
+
+Tests sit between the units at the same points as the Language Hub Elementary tests. Every text, recording script and question is original. The published tests may only be photocopied for class use, so they are not on the site. The content is in `src/data/elementaryTests.ts`.
+
+- **Progress test** after every unit: 10 grammar and 10 vocabulary questions.
+- **Skills test** after Units 3, 6 and 9: an original reading text, a recorded conversation and a writing task. The test after Units 10–12 will come with Units 11–12.
+- **Mid-course test** after Unit 6: grammar, vocabulary, reading, two recordings and writing.
+- **End-of-course test:** comes with Units 11–12.
+
+Questions are marked automatically. After checking, a student can send the score and their mistakes to the teacher (Telegram in class mode). Writing goes to the teacher as in the lessons. The recording transcript appears after the student checks the answers.
+
+Lessons are numbered in the order students meet them, so the unit lessons moved to new places. Their ids did not change, so progress and saved work stay attached. A test's id comes from its fixed `key` (lesson id = 3000 + key, from 301). Demo stores upgrade to version 13. On a hosted database, apply `20261208210000_elementary_tests.sql`.
+
+## Audio
+
+All words, phrases and test recordings play from MP3 files in `public/audio`, so they work on phones and browsers without an English voice. A text with no recording falls back to the browser voice. To record new or changed content, install Python with `edge-tts` and ffmpeg, then run `npm run audio`. It records only what is missing or changed, and updates `src/data/audioClips.json`. British voices are used, and American voices for the American English course.
