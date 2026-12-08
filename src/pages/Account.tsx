@@ -13,7 +13,7 @@ import { Badge, Button, CourseCover, Empty, ErrorState, Field, Loading, Progress
 const PAYMENT_TONE: Record<PaymentStatus, Tone> = { pending: "warning", approved: "success", rejected: "danger" };
 
 export default function Account() {
-  const { t, tn, pick, date, price } = useI18n();
+  const { t, tn, pick, lessonText, date, price } = useI18n();
   const { profile, ready, accessUntil, isAdmin } = useAuth();
 
   useEffect(() => {
@@ -105,9 +105,9 @@ export default function Account() {
                             <Icon strokeWidth={1.75} />
                           </span>
                           <div className="task-head-text">
-                            <b>{(submission.task && pick(submission.task, "title")) || t(`task.kind.${submission.kind}`)}</b>
+                            <b>{(submission.task && lessonText(submission.task, "title")) || t(`task.kind.${submission.kind}`)}</b>
                             <span className="meta">
-                              {submission.lesson?.course && pick(submission.lesson.course, "title")} · {submission.lesson && pick(submission.lesson, "title")}
+                              {submission.lesson?.course && pick(submission.lesson.course, "title")} · {submission.lesson && lessonText(submission.lesson, "title")}
                             </span>
                           </div>
                           <Button size="sm" variant="ghost" to={`/lessons/${submission.lesson_id}`}>

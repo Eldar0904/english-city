@@ -15,7 +15,7 @@ import { Badge, Button, Empty, ErrorState, Loading, Notice, useToast } from "../
 import { errorText } from "../lib/util";
 
 export default function LessonPage({ id }: { id: string }) {
-  const { t, pick } = useI18n();
+  const { t, pick, lessonText } = useI18n();
   const { profile, hasAccess } = useAuth();
   const toast = useToast();
   const view = useAsync(() => backend.getLesson(id), [id, profile?.id, hasAccess]);
@@ -40,7 +40,7 @@ export default function LessonPage({ id }: { id: string }) {
   const next = lessons[index + 1];
   const done = completed.has(lesson.id);
   const video = materials?.video_url ? embedUrl(materials.video_url) : null;
-  const body = materials ? pick(materials, "body") : "";
+  const body = materials ? lessonText(materials, "body") : "";
   const cover = materials ? lessonCoverUrl(course, lesson) : undefined;
 
   const markDone = async () => {
@@ -67,7 +67,7 @@ export default function LessonPage({ id }: { id: string }) {
             {pick(course, "title")}
           </Link>
           <ChevronRight strokeWidth={1.75} />
-          <span>{pick(lesson, "title")}</span>
+          <span>{lessonText(lesson, "title")}</span>
         </nav>
         <div className="lesson-layout">
           <div className="lesson-main">
@@ -83,8 +83,8 @@ export default function LessonPage({ id }: { id: string }) {
                   </Badge>
                 )}
               </div>
-              <h1 className="h1">{pick(lesson, "title")}</h1>
-              {pick(lesson, "summary") && <p className="lead">{pick(lesson, "summary")}</p>}
+              <h1 className="h1">{lessonText(lesson, "title")}</h1>
+              {lessonText(lesson, "summary") && <p className="lead">{lessonText(lesson, "summary")}</p>}
             </header>
 
             {!materials ? (
@@ -96,7 +96,7 @@ export default function LessonPage({ id }: { id: string }) {
                   <div className="video">
                     <iframe
                       src={video}
-                      title={pick(lesson, "title")}
+                      title={lessonText(lesson, "title")}
                       loading="lazy"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
@@ -105,7 +105,7 @@ export default function LessonPage({ id }: { id: string }) {
                 )}
                 {body && (
                   <div className="card">
-                    <RichText text={body} />
+                    <div lang="en"><RichText text={body} /></div>
                   </div>
                 )}
                 {!profile && tasks.length > 0 && (
@@ -168,7 +168,7 @@ export default function LessonPage({ id }: { id: string }) {
                   aria-current={item.id === lesson.id ? "page" : undefined}
                 >
                   <Icon strokeWidth={1.75} />
-                  <span>{pick(item, "title")}</span>
+                  <span>{lessonText(item, "title")}</span>
                   <span className="caption num">{item.minutes}′</span>
                 </Link>
               );

@@ -1,7 +1,7 @@
 // Demo mode: the whole school in the browser's localStorage, used when
 // Supabase keys aren't configured. Mirrors the rules the database enforces.
 import { seedCourses, seedPaymentSettings, seedPlans } from "../data/seed";
-import { elementaryA2Course } from "../data/elementaryA2";
+import { americanCourse, elementaryA2Course } from "../data/elementaryA2";
 import { signupPasswordIsValid } from "./password";
 import type { Backend } from "./backend";
 import type {
@@ -39,7 +39,7 @@ type DB = {
 
 const DB_KEY = "ec-demo-db";
 const SESSION_KEY = "ec-demo-session";
-const VERSION = 8;
+const VERSION = 9;
 export const DEMO_ADMIN_ID = "demo-admin";
 export const DEMO_STUDENT_ID = "demo-student";
 
@@ -176,6 +176,24 @@ function load(): DB {
           if (!parsed.lessons.some((existing) => existing.id === lesson.id)) parsed.lessons.push(lesson);
           if (!parsed.materials.some((existing) => existing.lesson_id === lesson.id)) parsed.materials.push(materials);
           for (const task of tasks) if (!parsed.tasks.some((existing) => existing.id === task.id)) parsed.tasks.push(task);
+        }
+        parsed.version = 8;
+      }
+      if (parsed.version === 8) {
+        // Elementary Unit 7 (lessons 25–28) becomes the British edition's Travel and transport;
+        // the old Clothes and shopping unit moves to the new American English course. Saved work is kept.
+        const replaced = clone(elementaryA2Course).lessons.filter((item) => item.sort >= 25 && item.sort <= 28);
+        const ids = new Set(replaced.map((lesson) => lesson.id));
+        parsed.lessons = parsed.lessons.filter((lesson) => !ids.has(lesson.id));
+        parsed.materials = parsed.materials.filter((material) => !ids.has(material.lesson_id));
+        parsed.tasks = parsed.tasks.filter((task) => !ids.has(task.lesson_id));
+        const { lessons: american, ...course } = clone(americanCourse);
+        if (!parsed.courses.some((existing) => existing.id === course.id)) parsed.courses.push(course);
+        for (const { materials, tasks, ...lesson } of [...replaced, ...american]) {
+          if (parsed.lessons.some((existing) => existing.id === lesson.id)) continue;
+          parsed.lessons.push(lesson);
+          parsed.materials.push(materials);
+          parsed.tasks.push(...tasks);
         }
         parsed.version = VERSION;
         localStorage.setItem(DB_KEY, JSON.stringify(parsed));

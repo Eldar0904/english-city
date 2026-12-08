@@ -1,5 +1,5 @@
 import { CheckCircle2, ChevronRight, Clock, Lock, PlayCircle, Unlock } from "lucide-react";
-import { ELEMENTARY_A2_SLUG, elementaryA2Sections } from "../data/elementaryA2";
+import { courseUnitSections } from "../data/elementaryA2";
 import { backend } from "../lib/backend";
 import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
@@ -10,11 +10,12 @@ import { Badge, Button, CATEGORY_META, CourseCover, Empty, ErrorState, Loading, 
 import { CLASS_MODE } from "../lib/classMode";
 
 function courseSections(slug: string, lessons: Lesson[], locale: Locale) {
-  if (slug !== ELEMENTARY_A2_SLUG) return [{ title: null, lessons }];
+  const units = courseUnitSections[slug];
+  if (!units) return [{ title: null, lessons }];
 
   const remaining = new Set(lessons);
   const sections: { title: string | null; lessons: Lesson[] }[] = [];
-  for (const unit of elementaryA2Sections) {
+  for (const unit of units) {
     const items = lessons.filter((lesson) => unit.lessonIds.has(lesson.id));
     items.forEach((lesson) => remaining.delete(lesson));
     if (items.length) sections.push({ title: unit.title[locale], lessons: items });
@@ -24,7 +25,7 @@ function courseSections(slug: string, lessons: Lesson[], locale: Locale) {
 }
 
 export default function CoursePage({ slug }: { slug: string }) {
-  const { t, tn, pick, date, locale } = useI18n();
+  const { t, tn, pick, lessonText, date, locale } = useI18n();
   const { profile, hasAccess, accessUntil, isAdmin } = useAuth();
   const { data, error, loading, reload } = useAsync(() => backend.getCourse(slug), [slug]);
   const progress = useAsync(
@@ -102,8 +103,8 @@ export default function CoursePage({ slug }: { slug: string }) {
                           <Link to={`/lessons/${lesson.id}`}>
                             <span className="lesson-index">{done ? <CheckCircle2 size={18} strokeWidth={2} /> : lessonNumbers.get(lesson.id)}</span>
                             <span className="lesson-info">
-                              <b>{pick(lesson, "title")}</b>
-                              {pick(lesson, "summary") && <span>{pick(lesson, "summary")}</span>}
+                              <b>{lessonText(lesson, "title")}</b>
+                              {lessonText(lesson, "summary") && <span>{lessonText(lesson, "summary")}</span>}
                             </span>
                             <span className="lesson-side">
                               {lesson.is_free && !hasAccess && <Badge tone="success">{t("common.free")}</Badge>}

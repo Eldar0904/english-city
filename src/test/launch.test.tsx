@@ -21,11 +21,13 @@ describe("WhatsApp launch page", () => {
     expect(screen.getByRole("button", { name: "Маған курс ұсыныңыз" })).toBeInTheDocument();
   });
 
-  it("carries the landing language into the free beginner lesson", async () => {
+  it("carries the landing language into the free beginner lesson, with the lesson itself in English", async () => {
     localStorage.removeItem("ec-locale");
     render(<App />);
-    fireEvent.click(await screen.findByRole("link", { name: /Hello! Танысамыз/ }));
-    expect(await screen.findByRole("heading", { name: "Hello! Танысамыз" })).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("link", { name: /Hello! Let's meet/ }));
+    expect(await screen.findByRole("heading", { name: "Hello! Let's meet" })).toBeInTheDocument();
+    expect(screen.queryByText("Hello! Танысамыз")).not.toBeInTheDocument();
+    expect(screen.getAllByText("Курстар").length).toBeGreaterThan(0);
   });
 
   it("shows the referral price for the selected number of verified friends", () => {

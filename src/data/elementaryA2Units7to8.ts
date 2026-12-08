@@ -4,7 +4,8 @@ import type { QuizQuestion } from "../lib/types.ts";
 const t = (en: string, kk: string, ru: string): LocalText => ({ en, kk, ru });
 const q = (question: string, options: [string, string, string], correct: 0 | 1 | 2): QuizQuestion => ({ question, options, correct });
 
-// Original English City lessons following the published syllabus topics.
+// Original English City lessons following the published (American edition) syllabus topics.
+// Unit 7 here now lives in the American course; the Elementary course uses the British Unit 7 instead.
 export const elementaryA2Units7to8: Unit[] = [
   {
     title: t("Clothes and shopping", "Киім және сауда", "Одежда и покупки"),
@@ -87,3 +88,5 @@ export const elementaryA2Units7to8: Unit[] = [
     checkpoint: [q("The mountain path is ___ than the city road.", ["narrower", "narrowest", "most narrow"], 0), q("Of these three places, the lake is the ___.", ["quiet", "quietest", "quieter"], 1), q("We need ___ warm clothes.", ["take", "taking", "to take"], 2), q("Choose a correct invitation.", ["Would you like to join us?", "Would you like join us?", "Would you liking to join us?"], 0), q("They crossed the wet path ___.", ["careful", "carefully", "more careful"], 1)],
   },
 ];
+
+export const [clothesAndShoppingUnit, outdoorsUnit] = elementaryA2Units7to8;
