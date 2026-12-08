@@ -39,7 +39,7 @@ type DB = {
 
 const DB_KEY = "ec-demo-db";
 const SESSION_KEY = "ec-demo-session";
-const VERSION = 11;
+const VERSION = 12;
 export const DEMO_ADMIN_ID = "demo-admin";
 export const DEMO_STUDENT_ID = "demo-student";
 
@@ -219,8 +219,9 @@ function load(): DB {
         }
         parsed.version = 10;
       }
-      if (parsed.version === 10) {
-        // Adds Elementary Unit 9 (the British edition's Shopping, lessons 34–38) and the new course subtitle.
+      if (parsed.version === 10 || parsed.version === 11) {
+        // v11 adds Elementary Unit 9 (Shopping, lessons 34–38); v12 adds Unit 10 (The great outdoors, lessons 39–43).
+        // Both add any missing lessons and refresh the course subtitle, so one step covers either starting point.
         const { lessons, ...course } = clone(elementaryA2Course);
         parsed.courses = parsed.courses.map((existing) => existing.id === course.id ? {
           ...existing, subtitle: course.subtitle, subtitle_kk: course.subtitle_kk, subtitle_en: course.subtitle_en,

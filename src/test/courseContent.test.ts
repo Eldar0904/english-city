@@ -54,7 +54,7 @@ describe("pre-intermediate content", () => {
     const updated = JSON.parse(localStorage.getItem('ec-demo-db')!);
     expect(updated.payments).toEqual(stored.payments);
     expect(updated.submissions).toEqual(stored.submissions);
-    expect(updated.version).toBe(11);
+    expect(updated.version).toBe(12);
   });
 });
 
@@ -76,7 +76,7 @@ describe("Elementary A2", () => {
     localStorage.setItem("ec-demo-db", JSON.stringify(stored));
     const upgraded = createDemoBackend();
     const lessons = (await upgraded.getCourse("elementary-a2"))!.lessons;
-    expect(lessons).toHaveLength(38);
+    expect(lessons).toHaveLength(43);
     expect(lessons[0].title).toBe("Teacher-edited title");
     expect(await upgraded.currentUserId()).toBe(user);
     expect((await upgraded.getProgress(user)).completed).toContain(lessons[0].id);
@@ -84,16 +84,16 @@ describe("Elementary A2", () => {
     expect(result.submissions).toEqual(stored.submissions);
     expect(result.payments).toEqual(stored.payments);
     expect(result.results).toEqual(stored.results);
-    expect(result.version).toBe(11);
+    expect(result.version).toBe(12);
     createDemoBackend();
-    expect((await upgraded.getCourse("elementary-a2"))!.lessons).toHaveLength(38);
+    expect((await upgraded.getCourse("elementary-a2"))!.lessons).toHaveLength(43);
   });
   it("adds eight units and keeps a single free lesson with all activities", async () => {
     localStorage.clear();
     const api = createDemoBackend();
     const { lessons } = (await api.getCourse(elementaryA2Course.slug))!;
-    expect(lessons).toHaveLength(38);
-    expect(elementaryA2Sections.map((unit) => unit.lessonIds.size)).toEqual([4, 4, 4, 4, 4, 4, 4, 5, 5]);
+    expect(lessons).toHaveLength(43);
+    expect(elementaryA2Sections.map((unit) => unit.lessonIds.size)).toEqual([4, 4, 4, 4, 4, 4, 4, 5, 5, 5]);
     expect(lessons.filter((lesson) => lesson.is_free).map((lesson) => lesson.sort)).toEqual([1]);
     const trial = (await api.getLesson(lessons[0].id))!;
     expect(trial.materials?.body_kk).toContain("Үлгіні оқыңыз");
@@ -101,7 +101,7 @@ describe("Elementary A2", () => {
     expect((await api.getLesson(lessons[1].id))?.materials).toBeNull();
     expect(elementaryA2Course.lessons.filter((lesson) =>
       lesson.tasks.some((task) => task.kind === "writing"),
-    )).toHaveLength(12);
+    )).toHaveLength(14);
     const allIds = seedCourses.flatMap((course) => [course.id, ...course.lessons.flatMap((lesson) => [lesson.id, ...lesson.tasks.map((task) => task.id)])]);
     expect(new Set(allIds).size).toBe(allIds.length);
   });
@@ -126,7 +126,7 @@ describe("Elementary A2", () => {
     const upgraded = createDemoBackend();
     expect(await upgraded.currentUserId()).toBe(user);
     expect((await upgraded.getProgress(user)).completed).toContain(course.lessons[0].id);
-    expect((await upgraded.getCourse(elementaryA2Course.slug))?.lessons).toHaveLength(38);
+    expect((await upgraded.getCourse(elementaryA2Course.slug))?.lessons).toHaveLength(43);
   });
 });
 
@@ -176,12 +176,12 @@ describe("British Unit 7 and the American course", () => {
 
     const upgraded = createDemoBackend({ classMode: true });
     const elementary = (await upgraded.getCourse(elementaryA2Course.slug))!;
-    expect(elementary.lessons).toHaveLength(38);
+    expect(elementary.lessons).toHaveLength(43);
     expect(elementary.lessons[24].title_en).toBe("7.1 Getting there");
     expect((await upgraded.getLesson(unit7[1].id))!.tasks).toHaveLength(5);
     expect((await upgraded.getCourse(AMERICAN_SLUG))!.lessons).toHaveLength(8);
     expect((await upgraded.getProgress(user)).completed).toContain(unit7[0].id);
-    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(11);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(12);
   });
 
   it("renders https links in lesson text and leaves other links as text", () => {
@@ -222,16 +222,16 @@ describe("British Unit 8", () => {
 
     const upgraded = createDemoBackend({ classMode: true });
     const lessons = (await upgraded.getCourse(elementaryA2Course.slug))!.lessons;
-    expect(lessons).toHaveLength(38);
+    expect(lessons).toHaveLength(43);
     expect(lessons[28].title_en).toBe("8.1 I'm hungry!");
     expect((await upgraded.getCourse(AMERICAN_SLUG))!.lessons).toHaveLength(8);
     expect((await upgraded.getProgress(user)).completed).toContain(unit8[0].id);
-    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(11);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(12);
   });
 });
 
 describe("British Unit 9", () => {
-  const unit9 = elementaryA2Course.lessons.filter((lesson) => lesson.sort >= 34);
+  const unit9 = elementaryA2Course.lessons.filter((lesson) => lesson.sort >= 34 && lesson.sort <= 38);
 
   it("teaches Shopping in four lessons and a review, all in English", () => {
     expect(courseUnitSections[elementaryA2Course.slug][8].title.en).toBe("Unit 9 · Shopping");
@@ -240,7 +240,7 @@ describe("British Unit 9", () => {
     ]);
     expect(unit9[1].tasks.map((task) => task.title_en)).toEqual(["Key words", "Reading check", "Quick check", "Listen and speak", "Put it into writing"]);
     expect(unit9[1].materials.body_en).toContain("Job Swap Week");
-    expect(elementaryA2Course.subtitle_en).toBe("English for everyday situations · Units 1–9");
+    expect(elementaryA2Course.subtitle_en).toBe("English for everyday situations · Units 1–10");
   });
 
   it("upgrades a v10 store by adding Unit 9 and keeping saved work", async () => {
@@ -249,7 +249,7 @@ describe("British Unit 9", () => {
     const user = (await api.currentUserId())!;
     await api.completeLesson(user, elementaryA2Course.lessons[0].id);
     const stored = JSON.parse(localStorage.getItem("ec-demo-db")!);
-    const added = new Set(unit9.map((lesson) => lesson.id));
+    const added = new Set(elementaryA2Course.lessons.filter((lesson) => lesson.sort >= 34).map((lesson) => lesson.id));
     stored.version = 10;
     stored.lessons = stored.lessons.filter((lesson: { id: string }) => !added.has(lesson.id));
     stored.materials = stored.materials.filter((material: { lesson_id: string }) => !added.has(material.lesson_id));
@@ -258,9 +258,43 @@ describe("British Unit 9", () => {
 
     const upgraded = createDemoBackend({ classMode: true });
     const course = (await upgraded.getCourse(elementaryA2Course.slug))!;
-    expect(course.lessons).toHaveLength(38);
-    expect(course.course.subtitle_en).toContain("Units 1–9");
+    expect(course.lessons).toHaveLength(43);
+    expect(course.course.subtitle_en).toContain("Units 1–10");
     expect((await upgraded.getProgress(user)).completed).toContain(elementaryA2Course.lessons[0].id);
-    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(11);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(12);
+  });
+});
+
+describe("British Unit 10", () => {
+  const unit10 = elementaryA2Course.lessons.filter((lesson) => lesson.sort >= 39);
+
+  it("teaches The great outdoors in four lessons and a review, all in English", () => {
+    expect(courseUnitSections[elementaryA2Course.slug][9].title.en).toBe("Unit 10 · The great outdoors");
+    expect(unit10.map((lesson) => lesson.title_en)).toEqual([
+      "10.1 The right location", "10.2 Where on Earth?", "10.3 Survival", "10.4 Invitations", "10.5 Review and use it",
+    ]);
+    expect(unit10[1].tasks.map((task) => task.title_en)).toEqual(["Key words", "Reading check", "Quick check", "Listen and speak", "Put it into writing"]);
+    expect(unit10[1].materials.body_en).toContain("Three extreme places");
+  });
+
+  it("upgrades a v11 store by adding Unit 10 and keeping saved work", async () => {
+    localStorage.clear();
+    const api = createDemoBackend({ classMode: true });
+    const user = (await api.currentUserId())!;
+    await api.completeLesson(user, elementaryA2Course.lessons[33].id);
+    const stored = JSON.parse(localStorage.getItem("ec-demo-db")!);
+    const added = new Set(unit10.map((lesson) => lesson.id));
+    stored.version = 11;
+    stored.lessons = stored.lessons.filter((lesson: { id: string }) => !added.has(lesson.id));
+    stored.materials = stored.materials.filter((material: { lesson_id: string }) => !added.has(material.lesson_id));
+    stored.tasks = stored.tasks.filter((task: { lesson_id: string }) => !added.has(task.lesson_id));
+    localStorage.setItem("ec-demo-db", JSON.stringify(stored));
+
+    const upgraded = createDemoBackend({ classMode: true });
+    const course = (await upgraded.getCourse(elementaryA2Course.slug))!;
+    expect(course.lessons).toHaveLength(43);
+    expect(course.lessons[38].title_en).toBe("10.1 The right location");
+    expect((await upgraded.getProgress(user)).completed).toContain(elementaryA2Course.lessons[33].id);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(12);
   });
 });
