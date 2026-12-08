@@ -25,7 +25,7 @@ function courseSections(slug: string, lessons: Lesson[], locale: Locale) {
 }
 
 export default function CoursePage({ slug }: { slug: string }) {
-  const { t, tn, pick, date, locale } = useI18n();
+  const { t, tn, pick, lessonText, date, locale } = useI18n();
   const { profile, hasAccess, accessUntil, isAdmin } = useAuth();
   const { data, error, loading, reload } = useAsync(() => backend.getCourse(slug), [slug]);
   const progress = useAsync(
@@ -103,8 +103,8 @@ export default function CoursePage({ slug }: { slug: string }) {
                           <Link to={`/lessons/${lesson.id}`}>
                             <span className="lesson-index">{done ? <CheckCircle2 size={18} strokeWidth={2} /> : lessonNumbers.get(lesson.id)}</span>
                             <span className="lesson-info">
-                              <b>{pick(lesson, "title")}</b>
-                              {pick(lesson, "summary") && <span>{pick(lesson, "summary")}</span>}
+                              <b>{lessonText(lesson, "title")}</b>
+                              {lessonText(lesson, "summary") && <span>{lessonText(lesson, "summary")}</span>}
                             </span>
                             <span className="lesson-side">
                               {lesson.is_free && !hasAccess && <Badge tone="success">{t("common.free")}</Badge>}

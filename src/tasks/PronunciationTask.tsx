@@ -31,7 +31,7 @@ export function MarkedPhrase({ marks }: { marks: WordMark[] }) {
 }
 
 export function PronunciationTask({ task, submission, onSubmitted }: { task: Task; submission?: Submission; onSubmitted: () => void }) {
-  const { t, pick } = useI18n();
+  const { t, lessonText } = useI18n();
   const { profile } = useAuth();
   const toast = useToast();
   const sendErrorText = useSendErrorText();
@@ -168,7 +168,7 @@ export function PronunciationTask({ task, submission, onSubmitted }: { task: Tas
                 {attempt?.marks ? <MarkedPhrase marks={attempt.marks} /> : phrase.text}
               </p>
             </div>
-            {pick(phrase, "hint") && <p className="phrase-hint">{pick(phrase, "hint")}</p>}
+            {lessonText(phrase, "hint") && <p className="phrase-hint">{lessonText(phrase, "hint")}</p>}
             <div className="phrase-actions">
               <Button
                 size="sm"

@@ -8,11 +8,11 @@ import { VocabularyTask } from "./VocabularyTask";
 import { WritingTask } from "./WritingTask";
 
 export function TaskView({ task, progress, onChange }: { task: Task; progress: Progress | null; onChange: () => void }) {
-  const { t, pick } = useI18n();
+  const { t, lessonText } = useI18n();
   const meta = TASK_META[task.kind];
   const submission = progress?.submissions.find((item) => item.task_id === task.id);
   const result = progress?.results.find((item) => item.task_id === task.id);
-  const prompt = pick(task, "prompt");
+  const prompt = lessonText(task, "prompt");
 
   return (
     <article className="task-card">
@@ -22,7 +22,7 @@ export function TaskView({ task, progress, onChange }: { task: Task; progress: P
         </span>
         <div className="task-head-text">
           <span className="caption">{t(`task.kind.${task.kind}`)}</span>
-          <h3 className="h4">{pick(task, "title") || t(`task.kind.${task.kind}`)}</h3>
+          <h3 className="h4">{lessonText(task, "title") || t(`task.kind.${task.kind}`)}</h3>
           {prompt && <p className="muted small">{prompt}</p>}
         </div>
         {submission && (

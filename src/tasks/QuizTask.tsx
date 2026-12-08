@@ -7,7 +7,7 @@ import type { Task, TaskResult } from "../lib/types";
 import { Badge, Button, Notice } from "../ui";
 
 export function QuizTask({ task, result, onSaved }: { task: Task; result?: TaskResult; onSaved: () => void }) {
-  const { t, pick } = useI18n();
+  const { t, lessonText } = useI18n();
   const { profile } = useAuth();
   const questions = task.data.questions ?? [];
   const [answers, setAnswers] = useState<number[]>(() => questions.map(() => -1));
@@ -62,7 +62,7 @@ export function QuizTask({ task, result, onSaved }: { task: Task; result?: TaskR
               );
             })}
           </div>
-          {checked && pick(question, "explanation") && <p className="quiz-expl">{pick(question, "explanation")}</p>}
+          {checked && lessonText(question, "explanation") && <p className="quiz-expl">{lessonText(question, "explanation")}</p>}
         </fieldset>
       ))}
       {warn && <Notice tone="warning">{t("quiz.answerAll")}</Notice>}
