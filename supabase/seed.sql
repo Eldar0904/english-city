@@ -1221,7 +1221,7 @@ insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, pr
 insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Напишите письмо', 'Хат жазыңыз', 'Write an email', 'Your manager asked for a report by Monday, but you need two more days. Write a polite email (60–90 words).', 'Your manager asked for a report by Monday, but you need two more days. Write a polite email (60–90 words).', 'Your manager asked for a report by Monday, but you need two more days. Write a polite email (60–90 words).', '{"min_words":60,"max_words":90,"checklist":["I explained the reason briefly.","I suggested a new deadline.","I used polite phrases from the lesson."]}'::jsonb, '00000000-0000-4000-8000-000000040102', '00000000-0000-4000-8000-000000000401', 2) on conflict do nothing;
 
 -- Elementary English · A2
-insert into public.courses (id, slug, title, title_kk, title_en, subtitle, subtitle_kk, subtitle_en, description, description_kk, description_en, level, category, glyph, cover_url, is_published, sort) values ('00000000-0000-4000-8000-000000000500', 'elementary-a2', 'Elementary English', 'Elementary English', 'Elementary English', 'Английский для повседневных ситуаций · Разделы 1–8', 'Күнделікті өмірге арналған ағылшын тілі · 1–8-бөлім', 'English for everyday situations · Units 1–8', 'Научитесь знакомиться, рассказывать о привычках, общаться на работе и учёбе, спрашивать дорогу, рассказывать о поездках и заказывать еду. В каждом разделе есть разговорная практика и итоговое задание.', 'Танысуды, күн тәртібі туралы айтуды, жұмыс пен оқу жайлы сөйлесуді, жол сұрауды, сапарды әңгімелеуді және тағамға тапсырыс беруді үйренесіз. Әр бөлімде айтылым жаттығуы мен қорытынды тапсырма бар.', 'Introduce yourself, describe your routines, talk about work and study, ask for directions, tell travel stories, and order food. Each unit includes speaking practice and a checkpoint.', 'A2', 'general', 'general', '/images/english-city/elementary-a2.webp', true, 25) on conflict do nothing;
+insert into public.courses (id, slug, title, title_kk, title_en, subtitle, subtitle_kk, subtitle_en, description, description_kk, description_en, level, category, glyph, cover_url, is_published, sort) values ('00000000-0000-4000-8000-000000000500', 'elementary-a2', 'Elementary English', 'Elementary English', 'Elementary English', 'Английский для повседневных ситуаций · Разделы 1–9', 'Күнделікті өмірге арналған ағылшын тілі · 1–9-бөлім', 'English for everyday situations · Units 1–9', 'Научитесь знакомиться, рассказывать о привычках, общаться на работе и учёбе, спрашивать дорогу, рассказывать о поездках и заказывать еду. В каждом разделе есть разговорная практика и итоговое задание.', 'Танысуды, күн тәртібі туралы айтуды, жұмыс пен оқу жайлы сөйлесуді, жол сұрауды, сапарды әңгімелеуді және тағамға тапсырыс беруді үйренесіз. Әр бөлімде айтылым жаттығуы мен қорытынды тапсырма бар.', 'Introduce yourself, describe your routines, talk about work and study, ask for directions, tell travel stories, order food, and shop for clothes. Each unit includes speaking practice and a checkpoint.', 'A2', 'general', 'general', '/images/english-city/elementary-a2.webp', true, 25) on conflict do nothing;
 insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003001', '00000000-0000-4000-8000-000000000500', 1, 25, '1.1 Первое знакомство', '1.1 Алғашқы танысу', '1.1 The first hello', 'Представьтесь и спросите, откуда ваш собеседник.', 'Өзіңізді таныстырып, басқа адамның қайдан екенін сұраңыз.', 'Introduce yourself and ask where another person is from.', true, true) on conflict do nothing;
 insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003001', '', '## Прочитайте пример
 
@@ -2670,6 +2670,266 @@ Green Garden Café, Almaty ★★★★☆ We went to Green Garden on Saturday. 
 Write an online review of a real or imaginary restaurant or café. Say where it is and what you ordered. Say one thing that was good and one thing that wasn''t. Use some, any, much or many at least twice, and give the restaurant a score out of five.') on conflict do nothing;
 insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Тест по разделу', 'Бөлім бойынша тест', 'Unit check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"There isn''t ___ milk in the fridge.","options":["some","any","many"],"correct":1},{"question":"How ___ bottles of water do we need?","options":["much","many","a lot"],"correct":1},{"question":"I''ve got ___ apple and a banana.","options":["a","an","the"],"correct":1},{"question":"Can you buy a ___ of tomatoes?","options":["tin","carton","bottle"],"correct":0},{"question":"Fry ___ onions for five minutes.","options":["the","a","an"],"correct":0},{"question":"You want to order. What do you say?","options":["I''d like the chicken, please.","Could we have the bill?","Anything else?"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300331', '00000000-0000-4000-8000-000000003033', 1) on conflict do nothing;
 insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Write an online review of a real or imaginary restaurant or café. Say where it is and what you ordered. Say one thing that was good and one thing that wasn''t. Use some, any, much or many at least twice, and give the restaurant a score out of five.', 'Write an online review of a real or imaginary restaurant or café. Say where it is and what you ordered. Say one thing that was good and one thing that wasn''t. Use some, any, much or many at least twice, and give the restaurant a score out of five.', 'Write an online review of a real or imaginary restaurant or café. Say where it is and what you ordered. Say one thing that was good and one thing that wasn''t. Use some, any, much or many at least twice, and give the restaurant a score out of five.', '{"min_words":20,"max_words":60,"checklist":["Say where the restaurant is and what you ordered.","Use some/any and much/many at least twice.","Give one good point, one bad point and a score."]}'::jsonb, '00000000-0000-4000-8000-000000300332', '00000000-0000-4000-8000-000000003033', 2) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003034', '00000000-0000-4000-8000-000000000500', 34, 25, '9.1 People watching', '9.1 People watching', '9.1 People watching', 'Describe what people are wearing and what they are doing now.', 'Describe what people are wearing and what they are doing now.', 'Describe what people are wearing and what they are doing now.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003034', '', '## Прочитайте пример
+
+- Look at that man near the café. He''s wearing jeans, a white T-shirt and sunglasses.
+- He''s talking on the phone. He isn''t drinking his coffee!
+- Are those girls wearing the same jumper? — Yes, they are. They''re taking a selfie.
+
+## Языковая подсказка
+
+Use the present continuous for actions happening now: am/is/are + verb-ing. She''s wearing a red coat. They''re waiting for the bus. Negative: He isn''t wearing a tie. Question: Are you wearing trainers? — Yes, I am. / No, I''m not. Spelling: make → making, sit → sitting, shop → shopping.
+
+## Попробуйте сами
+
+Look around you or at a photo of a busy street. Describe two people: what they are wearing and what they are doing. Say one thing they aren''t doing.', '## Үлгіні оқыңыз
+
+- Look at that man near the café. He''s wearing jeans, a white T-shirt and sunglasses.
+- He''s talking on the phone. He isn''t drinking his coffee!
+- Are those girls wearing the same jumper? — Yes, they are. They''re taking a selfie.
+
+## Қолданатын тілдік үлгі
+
+Use the present continuous for actions happening now: am/is/are + verb-ing. She''s wearing a red coat. They''re waiting for the bus. Negative: He isn''t wearing a tie. Question: Are you wearing trainers? — Yes, I am. / No, I''m not. Spelling: make → making, sit → sitting, shop → shopping.
+
+## Өзіңіз қолданып көріңіз
+
+Look around you or at a photo of a busy street. Describe two people: what they are wearing and what they are doing. Say one thing they aren''t doing.', '## Read the example
+
+- Look at that man near the café. He''s wearing jeans, a white T-shirt and sunglasses.
+- He''s talking on the phone. He isn''t drinking his coffee!
+- Are those girls wearing the same jumper? — Yes, they are. They''re taking a selfie.
+
+## Language to use
+
+Use the present continuous for actions happening now: am/is/are + verb-ing. She''s wearing a red coat. They''re waiting for the bus. Negative: He isn''t wearing a tie. Question: Are you wearing trainers? — Yes, I am. / No, I''m not. Spelling: make → making, sit → sitting, shop → shopping.
+
+## Try it yourself
+
+Look around you or at a photo of a busy street. Describe two people: what they are wearing and what they are doing. Say one thing they aren''t doing.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"jumper","kk":"жемпір","ru":"свитер","example":"It''s cold, so I''m wearing a warm jumper."},{"term":"trousers","kk":"шалбар","ru":"брюки","example":"He''s wearing grey trousers today."},{"term":"trainers","kk":"кроссовка","ru":"кроссовки","example":"Her trainers are white and blue."},{"term":"coat","kk":"пальто","ru":"пальто","example":"Take your coat. It''s snowing."},{"term":"scarf","kk":"мойынорағыш","ru":"шарф","example":"My grandmother is knitting me a scarf."},{"term":"gloves","kk":"қолғап","ru":"перчатки","example":"I can''t find my gloves."},{"term":"dress","kk":"көйлек","ru":"платье","example":"She''s wearing a green dress to the party."},{"term":"skirt","kk":"юбка","ru":"юбка","example":"This skirt is too long."},{"term":"cap","kk":"кепка","ru":"кепка","example":"The boy is wearing a red cap."},{"term":"sunglasses","kk":"күннен қорғайтын көзілдірік","ru":"солнцезащитные очки","example":"Don''t forget your sunglasses."}]}'::jsonb, '00000000-0000-4000-8000-000000300341', '00000000-0000-4000-8000-000000003034', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"He''s wearing jeans and sunglasses."},{"text":"They''re taking a selfie."},{"text":"Are you wearing trainers today?"}]}'::jsonb, '00000000-0000-4000-8000-000000300342', '00000000-0000-4000-8000-000000003034', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Look! She ___ a red coat.","options":["is wearing","wears","wearing"],"correct":0},{"question":"They ___ waiting for the bus.","options":["is","are","am"],"correct":1},{"question":"He ___ wearing a tie today.","options":["isn''t","doesn''t","not"],"correct":0},{"question":"___ you wearing gloves? — Yes, I am.","options":["Do","Are","Is"],"correct":1},{"question":"Choose the correct spelling.","options":["siting","sitting","sitteing"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300343', '00000000-0000-4000-8000-000000003034', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003035', '00000000-0000-4000-8000-000000000500', 35, 45, '9.2 Job swap', '9.2 Job swap', '9.2 Job swap', 'Talk about what people usually do and what they are doing now with the present simple and present continuous.', 'Talk about what people usually do and what they are doing now with the present simple and present continuous.', 'Talk about what people usually do and what they are doing now with the present simple and present continuous.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003035', '', '## Warm-up
+
+Answer the questions with a partner or think about them.
+
+- What do you usually wear to work or school?
+- Is your life different these days? What are you doing that is new?
+
+## Job Swap Week
+
+Read the posts from Job Swap Week. Who is doing whose job?
+
+> **Dana, bank worker:** Normally I work in an office and I wear a suit every day. But this week I''m working at my friend Timur''s bakery! I''m getting up at four and I''m making bread. Right now I''m wearing a white hat, and I''m covered in flour.
+
+> **Timur, baker:** I usually start work very early, but this week I''m sitting at Dana''s desk in the bank. I''m wearing a shirt and tie, and I''m answering emails. These days I''m sleeping until seven. It''s strange!
+
+> **Dana:** The bakery is hard work, but I love it. At the moment, I''m thinking about a new job!
+
+## Прочитайте пример
+
+- Timur usually works in a bakery, but this week he''s working in a bank.
+- I normally wear jeans to work. Today I''m wearing a suit for a meeting.
+- What do you do? — I''m a teacher. What are you doing? — I''m checking homework.
+
+## Языковая подсказка
+
+Use the present simple for habits and things that are always true: I usually start work at eight. She works in a bank. Use the present continuous for actions now, or for a short time around now: Right now I''m making bread. This week he''s working in a bank. Time expressions help. With usually, normally and every day, use the present simple. With now, right now, at the moment, today, this week, these days and currently, use the present continuous. Some verbs are not usually continuous, such as like, love, want, know and need: I love it, not I''m loving it.
+
+## Попробуйте сами
+
+Tell a partner what you usually do on a weekday and what you are doing these days that is different.', '## Warm-up
+
+Answer the questions with a partner or think about them.
+
+- What do you usually wear to work or school?
+- Is your life different these days? What are you doing that is new?
+
+## Job Swap Week
+
+Read the posts from Job Swap Week. Who is doing whose job?
+
+> **Dana, bank worker:** Normally I work in an office and I wear a suit every day. But this week I''m working at my friend Timur''s bakery! I''m getting up at four and I''m making bread. Right now I''m wearing a white hat, and I''m covered in flour.
+
+> **Timur, baker:** I usually start work very early, but this week I''m sitting at Dana''s desk in the bank. I''m wearing a shirt and tie, and I''m answering emails. These days I''m sleeping until seven. It''s strange!
+
+> **Dana:** The bakery is hard work, but I love it. At the moment, I''m thinking about a new job!
+
+## Үлгіні оқыңыз
+
+- Timur usually works in a bakery, but this week he''s working in a bank.
+- I normally wear jeans to work. Today I''m wearing a suit for a meeting.
+- What do you do? — I''m a teacher. What are you doing? — I''m checking homework.
+
+## Қолданатын тілдік үлгі
+
+Use the present simple for habits and things that are always true: I usually start work at eight. She works in a bank. Use the present continuous for actions now, or for a short time around now: Right now I''m making bread. This week he''s working in a bank. Time expressions help. With usually, normally and every day, use the present simple. With now, right now, at the moment, today, this week, these days and currently, use the present continuous. Some verbs are not usually continuous, such as like, love, want, know and need: I love it, not I''m loving it.
+
+## Өзіңіз қолданып көріңіз
+
+Tell a partner what you usually do on a weekday and what you are doing these days that is different.', '## Warm-up
+
+Answer the questions with a partner or think about them.
+
+- What do you usually wear to work or school?
+- Is your life different these days? What are you doing that is new?
+
+## Job Swap Week
+
+Read the posts from Job Swap Week. Who is doing whose job?
+
+> **Dana, bank worker:** Normally I work in an office and I wear a suit every day. But this week I''m working at my friend Timur''s bakery! I''m getting up at four and I''m making bread. Right now I''m wearing a white hat, and I''m covered in flour.
+
+> **Timur, baker:** I usually start work very early, but this week I''m sitting at Dana''s desk in the bank. I''m wearing a shirt and tie, and I''m answering emails. These days I''m sleeping until seven. It''s strange!
+
+> **Dana:** The bakery is hard work, but I love it. At the moment, I''m thinking about a new job!
+
+## Read the example
+
+- Timur usually works in a bakery, but this week he''s working in a bank.
+- I normally wear jeans to work. Today I''m wearing a suit for a meeting.
+- What do you do? — I''m a teacher. What are you doing? — I''m checking homework.
+
+## Language to use
+
+Use the present simple for habits and things that are always true: I usually start work at eight. She works in a bank. Use the present continuous for actions now, or for a short time around now: Right now I''m making bread. This week he''s working in a bank. Time expressions help. With usually, normally and every day, use the present simple. With now, right now, at the moment, today, this week, these days and currently, use the present continuous. Some verbs are not usually continuous, such as like, love, want, know and need: I love it, not I''m loving it.
+
+## Try it yourself
+
+Tell a partner what you usually do on a weekday and what you are doing these days that is different.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"at the moment","kk":"қазір","ru":"в данный момент","example":"I''m busy at the moment."},{"term":"right now","kk":"дәл қазір","ru":"прямо сейчас","example":"She''s cooking dinner right now."},{"term":"these days","kk":"қазіргі кезде","ru":"в последнее время, сейчас","example":"These days I''m walking to work."},{"term":"currently","kk":"қазіргі уақытта","ru":"в настоящее время","example":"He''s currently living with his parents."},{"term":"today","kk":"бүгін","ru":"сегодня","example":"Today we''re working from home."},{"term":"normally","kk":"әдетте","ru":"обычно","example":"Normally I get up at seven."},{"term":"job swap","kk":"жұмыс алмасу","ru":"обмен работой","example":"They''re doing a job swap for a week."}]}'::jsonb, '00000000-0000-4000-8000-000000300351', '00000000-0000-4000-8000-000000003035', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Проверка понимания', 'Мәтінді түсіну', 'Reading check', 'Ответьте на вопросы по статье.', 'Мақала бойынша сұрақтарға жауап беріңіз.', 'Answer the questions about the article.', '{"questions":[{"question":"What does Dana usually wear to work?","options":["A suit","A white hat","Jeans"],"correct":0},{"question":"Where is Timur working this week?","options":["At the bakery","At the bank","At home"],"correct":1},{"question":"What time is Dana getting up this week?","options":["At four","At seven","At nine"],"correct":0},{"question":"Which sentence about Timur is true?","options":["He usually starts work late.","He is answering emails this week.","He is making bread this week."],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300352', '00000000-0000-4000-8000-000000003035', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"I usually ___ to work by bus.","options":["go","am going","going"],"correct":0},{"question":"Right now she ___ a uniform.","options":["wears","is wearing","wear"],"correct":1},{"question":"What ___ you do? — I''m a nurse.","options":["are","do","does"],"correct":1},{"question":"This week they ___ in a hotel.","options":["are staying","stay","stays"],"correct":0},{"question":"Choose the correct sentence.","options":["I''m loving this bakery.","I love this bakery.","I am love this bakery."],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300353', '00000000-0000-4000-8000-000000003035', 3) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"She usually works in a bank, but this week she''s working in a bakery."},{"text":"What are you doing right now?"},{"text":"These days I''m sleeping until seven."}]}'::jsonb, '00000000-0000-4000-8000-000000300354', '00000000-0000-4000-8000-000000003035', 4) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Write 4–5 sentences about your life. Say what you usually do, and what you are doing these days or this week that is different.', 'Write 4–5 sentences about your life. Say what you usually do, and what you are doing these days or this week that is different.', 'Write 4–5 sentences about your life. Say what you usually do, and what you are doing these days or this week that is different.', '{"min_words":30,"max_words":90,"checklist":["Use the present simple for what you usually do.","Use the present continuous for these days or this week.","Use two time expressions, such as usually and at the moment."]}'::jsonb, '00000000-0000-4000-8000-000000300355', '00000000-0000-4000-8000-000000003035', 5) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003036', '00000000-0000-4000-8000-000000000500', 36, 25, '9.3 Shop till you drop', '9.3 Shop till you drop', '9.3 Shop till you drop', 'Talk about shops, services and shopping habits with object pronouns.', 'Talk about shops, services and shopping habits with object pronouns.', 'Talk about shops, services and shopping habits with object pronouns.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003036', '', '## Прочитайте пример
+
+- My brother loves books, so I often buy him a present at the bookshop.
+- This bread is still warm. We buy it at the bakery every morning.
+- I need some medicine. The pharmacy is closed, so I''m calling my sister. She can help me.
+
+## Языковая подсказка
+
+Object pronouns come after a verb or a preposition: me, you, him, her, it, us, them. I love this jumper. I''m buying it. These trainers are great. Do you like them? Can you help me? I''m going shopping with her. Use it for one thing and them for two or more things or people.
+
+## Попробуйте сами
+
+Talk about three shops in your town. Say what you buy there and who you go with. Use object pronouns: I go there with my mum. I buy them every week.', '## Үлгіні оқыңыз
+
+- My brother loves books, so I often buy him a present at the bookshop.
+- This bread is still warm. We buy it at the bakery every morning.
+- I need some medicine. The pharmacy is closed, so I''m calling my sister. She can help me.
+
+## Қолданатын тілдік үлгі
+
+Object pronouns come after a verb or a preposition: me, you, him, her, it, us, them. I love this jumper. I''m buying it. These trainers are great. Do you like them? Can you help me? I''m going shopping with her. Use it for one thing and them for two or more things or people.
+
+## Өзіңіз қолданып көріңіз
+
+Talk about three shops in your town. Say what you buy there and who you go with. Use object pronouns: I go there with my mum. I buy them every week.', '## Read the example
+
+- My brother loves books, so I often buy him a present at the bookshop.
+- This bread is still warm. We buy it at the bakery every morning.
+- I need some medicine. The pharmacy is closed, so I''m calling my sister. She can help me.
+
+## Language to use
+
+Object pronouns come after a verb or a preposition: me, you, him, her, it, us, them. I love this jumper. I''m buying it. These trainers are great. Do you like them? Can you help me? I''m going shopping with her. Use it for one thing and them for two or more things or people.
+
+## Try it yourself
+
+Talk about three shops in your town. Say what you buy there and who you go with. Use object pronouns: I go there with my mum. I buy them every week.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"bakery","kk":"наубайхана","ru":"пекарня","example":"The bakery opens at seven."},{"term":"butcher''s","kk":"ет дүкені","ru":"мясная лавка","example":"We buy chicken at the butcher''s."},{"term":"pharmacy","kk":"дәріхана","ru":"аптека","example":"Is there a pharmacy near here?"},{"term":"bookshop","kk":"кітап дүкені","ru":"книжный магазин","example":"I love the new bookshop in town."},{"term":"department store","kk":"әмбебап дүкен","ru":"универмаг","example":"You can buy clothes and toys in a department store."},{"term":"hairdresser''s","kk":"шаштараз","ru":"парикмахерская","example":"She''s at the hairdresser''s right now."},{"term":"newsagent''s","kk":"газет дүңгіршегі","ru":"газетный киоск","example":"My grandfather buys a newspaper at the newsagent''s."},{"term":"market","kk":"базар","ru":"рынок","example":"The fruit at the market is cheap."},{"term":"library","kk":"кітапхана","ru":"библиотека","example":"I''m studying at the library today."}]}'::jsonb, '00000000-0000-4000-8000-000000300361', '00000000-0000-4000-8000-000000003036', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"I love this jumper. I''m buying it."},{"text":"Can you help me, please?"},{"text":"We buy our bread at the bakery."}]}'::jsonb, '00000000-0000-4000-8000-000000300362', '00000000-0000-4000-8000-000000003036', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"These trainers are great. I''m buying ___.","options":["it","them","they"],"correct":1},{"question":"Aigerim is my friend. I''m meeting ___ at six.","options":["she","her","him"],"correct":1},{"question":"Can you help ___? I can''t find my size.","options":["I","me","my"],"correct":1},{"question":"Where do you buy medicine?","options":["At the pharmacy","At the butcher''s","At the bookshop"],"correct":0},{"question":"Where do people sell fruit and vegetables on tables outside?","options":["At a market","At a bank","At a library"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300363', '00000000-0000-4000-8000-000000003036', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003037', '00000000-0000-4000-8000-000000000500', 37, 25, '9.4 Shopping for clothes', '9.4 Shopping for clothes', '9.4 Shopping for clothes', 'Ask for help in a clothes shop, try things on and pay.', 'Ask for help in a clothes shop, try things on and pay.', 'Ask for help in a clothes shop, try things on and pay.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003037', '', '## Прочитайте пример
+
+- Assistant: Can I help you? — Customer: Yes. Do you have this jumper in a medium?
+- Customer: Can I try it on? — Assistant: Of course. The changing rooms are over there.
+- Customer: It fits! How much is it? — Assistant: Twelve thousand tenge. — Customer: Great, I''ll take it. Can I pay by card?
+
+## Языковая подсказка
+
+To ask for help, say: Excuse me, do you have this in a medium / in blue? Can I try it on? Where are the changing rooms? The shop assistant asks: Can I help you? What size are you? How is it? To decide, say: It''s too big / too small. It fits. I''ll take it. How much is it? Can I pay by card?
+
+## Попробуйте сами
+
+Act out a conversation in a clothes shop. Ask for a different size, try something on, and decide to buy it or not.', '## Үлгіні оқыңыз
+
+- Assistant: Can I help you? — Customer: Yes. Do you have this jumper in a medium?
+- Customer: Can I try it on? — Assistant: Of course. The changing rooms are over there.
+- Customer: It fits! How much is it? — Assistant: Twelve thousand tenge. — Customer: Great, I''ll take it. Can I pay by card?
+
+## Қолданатын тілдік үлгі
+
+To ask for help, say: Excuse me, do you have this in a medium / in blue? Can I try it on? Where are the changing rooms? The shop assistant asks: Can I help you? What size are you? How is it? To decide, say: It''s too big / too small. It fits. I''ll take it. How much is it? Can I pay by card?
+
+## Өзіңіз қолданып көріңіз
+
+Act out a conversation in a clothes shop. Ask for a different size, try something on, and decide to buy it or not.', '## Read the example
+
+- Assistant: Can I help you? — Customer: Yes. Do you have this jumper in a medium?
+- Customer: Can I try it on? — Assistant: Of course. The changing rooms are over there.
+- Customer: It fits! How much is it? — Assistant: Twelve thousand tenge. — Customer: Great, I''ll take it. Can I pay by card?
+
+## Language to use
+
+To ask for help, say: Excuse me, do you have this in a medium / in blue? Can I try it on? Where are the changing rooms? The shop assistant asks: Can I help you? What size are you? How is it? To decide, say: It''s too big / too small. It fits. I''ll take it. How much is it? Can I pay by card?
+
+## Try it yourself
+
+Act out a conversation in a clothes shop. Ask for a different size, try something on, and decide to buy it or not.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"size","kk":"өлшем","ru":"размер","example":"What size are these jeans?"},{"term":"changing room","kk":"киім өлшейтін бөлме","ru":"примерочная","example":"The changing rooms are next to the stairs."},{"term":"try on","kk":"киіп көру","ru":"примерять","example":"Can I try on this coat?"},{"term":"fit","kk":"шақ келу","ru":"подходить по размеру","example":"These shoes don''t fit me."},{"term":"shop assistant","kk":"сатушы","ru":"продавец-консультант","example":"The shop assistant was very helpful."},{"term":"pay by card","kk":"картамен төлеу","ru":"платить картой","example":"Can I pay by card?"},{"term":"too big","kk":"тым үлкен","ru":"слишком большой","example":"This T-shirt is too big."}]}'::jsonb, '00000000-0000-4000-8000-000000300371', '00000000-0000-4000-8000-000000003037', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"Do you have this jumper in a medium?"},{"text":"Can I try it on?"},{"text":"It fits. I''ll take it."}]}'::jsonb, '00000000-0000-4000-8000-000000300372', '00000000-0000-4000-8000-000000003037', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"You want to wear the jeans in the shop first. What do you say?","options":["Can I try them on?","Can I pay by card?","I''ll take them."],"correct":0},{"question":"The shoes are too small. Do you have them in a bigger ___?","options":["size","price","card"],"correct":0},{"question":"It fits and you want to buy it. What do you say?","options":["It''s too big.","I''ll take it.","Where are the changing rooms?"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300373', '00000000-0000-4000-8000-000000003037', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003038', '00000000-0000-4000-8000-000000000500', 38, 30, '9.5 Повторение и практика', '9.5 Қайталау және қолдану', '9.5 Review and use it', 'Describe clothes and what people are doing now, compare habits with now, talk about shops and services, and shop for clothes.', 'Describe clothes and what people are doing now, compare habits with now, talk about shops and services, and shop for clothes.', 'Describe clothes and what people are doing now, compare habits with now, talk about shops and services, and shop for clothes.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003038', '', '## Языковая подсказка
+
+- Use the present continuous for actions happening now: am/is/are + verb-ing. She''s wearing a red coat. They''re waiting for the bus. Negative: He isn''t wearing a tie. Question: Are you wearing trainers? — Yes, I am. / No, I''m not. Spelling: make → making, sit → sitting, shop → shopping.
+- Use the present simple for habits and things that are always true: I usually start work at eight. She works in a bank. Use the present continuous for actions now, or for a short time around now: Right now I''m making bread. This week he''s working in a bank. Time expressions help. With usually, normally and every day, use the present simple. With now, right now, at the moment, today, this week, these days and currently, use the present continuous. Some verbs are not usually continuous, such as like, love, want, know and need: I love it, not I''m loving it.
+- Object pronouns come after a verb or a preposition: me, you, him, her, it, us, them. I love this jumper. I''m buying it. These trainers are great. Do you like them? Can you help me? I''m going shopping with her. Use it for one thing and them for two or more things or people.
+- To ask for help, say: Excuse me, do you have this in a medium / in blue? Can I try it on? Where are the changing rooms? The shop assistant asks: Can I help you? What size are you? How is it? To decide, say: It''s too big / too small. It fits. I''ll take it. How much is it? Can I pay by card?
+
+## Прочитайте пример
+
+Saturday at the shopping centre! I''m here with my sister Aruzhan. She''s trying on a long black coat right now, and I''m waiting for her with two coffees. I usually shop online, but today we''re looking at real clothes. I love these red trainers. Should I buy them? Aruzhan says they''re perfect for me.
+
+## Попробуйте сами
+
+Write a social media post about a real or imaginary shopping trip. Say where you are and what you and your friends or family are doing right now. Describe what someone is wearing, add one thing you usually do, and use at least two object pronouns (me, him, her, it, us, them). Then check your work for spelling and verb forms.', '## Қолданатын тілдік үлгі
+
+- Use the present continuous for actions happening now: am/is/are + verb-ing. She''s wearing a red coat. They''re waiting for the bus. Negative: He isn''t wearing a tie. Question: Are you wearing trainers? — Yes, I am. / No, I''m not. Spelling: make → making, sit → sitting, shop → shopping.
+- Use the present simple for habits and things that are always true: I usually start work at eight. She works in a bank. Use the present continuous for actions now, or for a short time around now: Right now I''m making bread. This week he''s working in a bank. Time expressions help. With usually, normally and every day, use the present simple. With now, right now, at the moment, today, this week, these days and currently, use the present continuous. Some verbs are not usually continuous, such as like, love, want, know and need: I love it, not I''m loving it.
+- Object pronouns come after a verb or a preposition: me, you, him, her, it, us, them. I love this jumper. I''m buying it. These trainers are great. Do you like them? Can you help me? I''m going shopping with her. Use it for one thing and them for two or more things or people.
+- To ask for help, say: Excuse me, do you have this in a medium / in blue? Can I try it on? Where are the changing rooms? The shop assistant asks: Can I help you? What size are you? How is it? To decide, say: It''s too big / too small. It fits. I''ll take it. How much is it? Can I pay by card?
+
+## Үлгіні оқыңыз
+
+Saturday at the shopping centre! I''m here with my sister Aruzhan. She''s trying on a long black coat right now, and I''m waiting for her with two coffees. I usually shop online, but today we''re looking at real clothes. I love these red trainers. Should I buy them? Aruzhan says they''re perfect for me.
+
+## Өзіңіз қолданып көріңіз
+
+Write a social media post about a real or imaginary shopping trip. Say where you are and what you and your friends or family are doing right now. Describe what someone is wearing, add one thing you usually do, and use at least two object pronouns (me, him, her, it, us, them). Then check your work for spelling and verb forms.', '## Language to use
+
+- Use the present continuous for actions happening now: am/is/are + verb-ing. She''s wearing a red coat. They''re waiting for the bus. Negative: He isn''t wearing a tie. Question: Are you wearing trainers? — Yes, I am. / No, I''m not. Spelling: make → making, sit → sitting, shop → shopping.
+- Use the present simple for habits and things that are always true: I usually start work at eight. She works in a bank. Use the present continuous for actions now, or for a short time around now: Right now I''m making bread. This week he''s working in a bank. Time expressions help. With usually, normally and every day, use the present simple. With now, right now, at the moment, today, this week, these days and currently, use the present continuous. Some verbs are not usually continuous, such as like, love, want, know and need: I love it, not I''m loving it.
+- Object pronouns come after a verb or a preposition: me, you, him, her, it, us, them. I love this jumper. I''m buying it. These trainers are great. Do you like them? Can you help me? I''m going shopping with her. Use it for one thing and them for two or more things or people.
+- To ask for help, say: Excuse me, do you have this in a medium / in blue? Can I try it on? Where are the changing rooms? The shop assistant asks: Can I help you? What size are you? How is it? To decide, say: It''s too big / too small. It fits. I''ll take it. How much is it? Can I pay by card?
+
+## Read the example
+
+Saturday at the shopping centre! I''m here with my sister Aruzhan. She''s trying on a long black coat right now, and I''m waiting for her with two coffees. I usually shop online, but today we''re looking at real clothes. I love these red trainers. Should I buy them? Aruzhan says they''re perfect for me.
+
+## Try it yourself
+
+Write a social media post about a real or imaginary shopping trip. Say where you are and what you and your friends or family are doing right now. Describe what someone is wearing, add one thing you usually do, and use at least two object pronouns (me, him, her, it, us, them). Then check your work for spelling and verb forms.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Тест по разделу', 'Бөлім бойынша тест', 'Unit check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Right now my sister ___ a new dress.","options":["is trying on","tries on","try on"],"correct":0},{"question":"He ___ a suit to work every day.","options":["wears","is wearing","wear"],"correct":0},{"question":"I like these gloves. I''m buying ___.","options":["it","them","they"],"correct":1},{"question":"We usually shop at the market, but today we ___ at the supermarket.","options":["are shopping","shop","shops"],"correct":0},{"question":"Where can you buy bread and cakes?","options":["At the bakery","At the pharmacy","At the bank"],"correct":0},{"question":"You want a different size. What do you ask?","options":["Do you have this in a large?","Can I pay by card?","Can I help you?"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300381', '00000000-0000-4000-8000-000000003038', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Write a social media post about a real or imaginary shopping trip. Say where you are and what you and your friends or family are doing right now. Describe what someone is wearing, add one thing you usually do, and use at least two object pronouns (me, him, her, it, us, them). Then check your work for spelling and verb forms.', 'Write a social media post about a real or imaginary shopping trip. Say where you are and what you and your friends or family are doing right now. Describe what someone is wearing, add one thing you usually do, and use at least two object pronouns (me, him, her, it, us, them). Then check your work for spelling and verb forms.', 'Write a social media post about a real or imaginary shopping trip. Say where you are and what you and your friends or family are doing right now. Describe what someone is wearing, add one thing you usually do, and use at least two object pronouns (me, him, her, it, us, them). Then check your work for spelling and verb forms.', '{"min_words":20,"max_words":60,"checklist":["Use the present continuous for what is happening now.","Use the present simple for one habit.","Use two object pronouns, then check your spelling."]}'::jsonb, '00000000-0000-4000-8000-000000300382', '00000000-0000-4000-8000-000000003038', 2) on conflict do nothing;
 
 -- American English · A2
 insert into public.courses (id, slug, title, title_kk, title_en, subtitle, subtitle_kk, subtitle_en, description, description_kk, description_en, level, category, glyph, cover_url, is_published, sort) values ('00000000-0000-4000-8000-000000000600', 'american-english-a2', 'American English', 'American English', 'American English', 'Американский вариант · Разделы 7–8', 'Американдық нұсқа · 7–8-бөлім', 'American edition · Units 7–8: Clothes and shopping, Outdoor places and plans', 'Уроки по американскому варианту программы Elementary: опишите, во что одеты люди и что они делают сейчас, сравните привычки с сегодняшним днём и купите одежду в магазине.', 'Elementary бағдарламасының американдық нұсқасы бойынша сабақтар: адамдардың не киіп жүргенін және қазір не істеп жатқанын сипаттаңыз, әдеттерді бүгінгі күнмен салыстырыңыз және дүкеннен киім сатып алыңыз.', 'Lessons from the American edition of the Elementary syllabus: describe what people are wearing and doing now, buy clothes in a store, compare outdoor places, and invite a friend for a day outside.', 'A2', 'general', 'general', '/images/english-city/elementary-a2.webp', true, 26) on conflict do nothing;

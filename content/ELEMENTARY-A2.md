@@ -1,4 +1,4 @@
-# Elementary English A2 · Units 1–8
+# Elementary English A2 · Units 1–9
 
 The 32 English City lessons follow the first eight topic and grammar areas of Macmillan Education’s [American Language Hub, Second Edition, Level 1](https://www.macmillanenglish.com/us/catalogue/courses/adults-and-young-adults/american-language-hub-second-edition/levels-samples), print Student’s Book ISBN 9781035197767. The syllabus is the publisher’s **ALH2_SB_L1_Scope_and_Sequence_spread** download on that page. English City wrote its own lessons, dialogues, practice questions and writing tasks.
 
@@ -12,6 +12,7 @@ The 32 English City lessons follow the first eight topic and grammar areas of Ma
 | 6. Food and meals | Count and noncount nouns, quantities, recipes and ordering | A restaurant review |
 | 7. Travel and transport *(British edition)* | Transport and could/couldn't, the past simple negative with a news article about tourism in Norway, hotel check-in and check-out | A message about a trip that didn't go to plan |
 | 8. Food and drink *(British edition)* | Countable and uncountable nouns with some/any, much/many/a lot of and containers, articles in recipes, ordering in a restaurant | An online restaurant review |
+| 9. Shopping *(British edition)* | Clothes and the present continuous, present simple vs present continuous, object pronouns with shops and services, shopping for clothes | A social media post |
 
 Each unit has three 25-minute lessons and one 30-minute review with a quiz and a writing assignment. Lesson 1.1 is public. The main explanations and instructions are in Kazakh, Russian and English. Examples and exercises use English. Speaking activities use the platform’s browser audio and recording features.
 
@@ -41,3 +42,15 @@ Elementary Unit 8 follows the British edition's **Food and drink**, with four le
 - **8.5 Review:** unit check and an online restaurant review.
 
 The unit is written in English only, because course content is shown in English in every interface language. The earlier American-edition Unit 8, **Outdoor places and plans**, moved unchanged to the American English course as its Unit 8. Demo stores upgrade to version 10. On a hosted database, apply `20261208120000_british_unit_8_and_american_unit_8.sql`.
+
+## Unit 9: British edition
+
+Elementary Unit 9 follows the British edition's **Shopping**, with four lessons and a review (lessons 34–38). It is a new unit, so nothing moved and no existing lessons changed. The grammar and vocabulary match the book's Unit 9 wordlist and Progress Test, but every sentence and question is original.
+
+- **9.1 People watching:** present continuous, clothes.
+- **9.2 Job swap:** present simple vs present continuous, present time expressions. It has original social media posts ("Job Swap Week"), a reading check and a writing task.
+- **9.3 Shop till you drop:** object pronouns, shops and services.
+- **9.4 Shopping for clothes:** sizes, trying on, paying.
+- **9.5 Review:** unit check and a social media post.
+
+Demo stores upgrade to version 11. On a hosted database, apply `20261208150000_british_unit_9.sql`.
