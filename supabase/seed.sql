@@ -1221,7 +1221,7 @@ insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, pr
 insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Напишите письмо', 'Хат жазыңыз', 'Write an email', 'Your manager asked for a report by Monday, but you need two more days. Write a polite email (60–90 words).', 'Your manager asked for a report by Monday, but you need two more days. Write a polite email (60–90 words).', 'Your manager asked for a report by Monday, but you need two more days. Write a polite email (60–90 words).', '{"min_words":60,"max_words":90,"checklist":["I explained the reason briefly.","I suggested a new deadline.","I used polite phrases from the lesson."]}'::jsonb, '00000000-0000-4000-8000-000000040102', '00000000-0000-4000-8000-000000000401', 2) on conflict do nothing;
 
 -- Elementary English · A2
-insert into public.courses (id, slug, title, title_kk, title_en, subtitle, subtitle_kk, subtitle_en, description, description_kk, description_en, level, category, glyph, cover_url, is_published, sort) values ('00000000-0000-4000-8000-000000000500', 'elementary-a2', 'Elementary English', 'Elementary English', 'Elementary English', 'Английский для повседневных ситуаций · Разделы 1–10', 'Күнделікті өмірге арналған ағылшын тілі · 1–10-бөлім', 'English for everyday situations · Units 1–10', 'Научитесь знакомиться, рассказывать о привычках, общаться на работе и учёбе, спрашивать дорогу, рассказывать о поездках и заказывать еду. В каждом разделе есть разговорная практика и итоговое задание.', 'Танысуды, күн тәртібі туралы айтуды, жұмыс пен оқу жайлы сөйлесуді, жол сұрауды, сапарды әңгімелеуді және тағамға тапсырыс беруді үйренесіз. Әр бөлімде айтылым жаттығуы мен қорытынды тапсырма бар.', 'Introduce yourself, describe your routines, talk about work and study, ask for directions, tell travel stories, order food, shop for clothes, and plan a day outdoors. Each unit includes speaking practice and a checkpoint.', 'A2', 'general', 'general', '/images/english-city/elementary-a2.webp', true, 25) on conflict do nothing;
+insert into public.courses (id, slug, title, title_kk, title_en, subtitle, subtitle_kk, subtitle_en, description, description_kk, description_en, level, category, glyph, cover_url, is_published, sort) values ('00000000-0000-4000-8000-000000000500', 'elementary-a2', 'Elementary English', 'Elementary English', 'Elementary English', 'Английский для повседневных ситуаций · Разделы 1–11', 'Күнделікті өмірге арналған ағылшын тілі · 1–11-бөлім', 'English for everyday situations · Units 1–11', 'Научитесь знакомиться, рассказывать о привычках, общаться на работе и учёбе, спрашивать дорогу, рассказывать о поездках и заказывать еду. В каждом разделе есть разговорная практика и итоговое задание.', 'Танысуды, күн тәртібі туралы айтуды, жұмыс пен оқу жайлы сөйлесуді, жол сұрауды, сапарды әңгімелеуді және тағамға тапсырыс беруді үйренесіз. Әр бөлімде айтылым жаттығуы мен қорытынды тапсырма бар.', 'Introduce yourself, describe your routines, talk about work and study, ask for directions, tell travel stories, order food, shop for clothes, plan a day outdoors, and talk about health and sport. Each unit includes speaking practice and a checkpoint.', 'A2', 'general', 'general', '/images/english-city/elementary-a2.webp', true, 25) on conflict do nothing;
 insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003001', '00000000-0000-4000-8000-000000000500', 1, 25, '1.1 Первое знакомство', '1.1 Алғашқы танысу', '1.1 The first hello', 'Представьтесь и спросите, откуда ваш собеседник.', 'Өзіңізді таныстырып, басқа адамның қайдан екенін сұраңыз.', 'Introduce yourself and ask where another person is from.', true, true) on conflict do nothing;
 insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003001', '', '## Прочитайте пример
 
@@ -3523,6 +3523,288 @@ This test checks the grammar and vocabulary of Unit 10 (The great outdoors). The
 - Send your score to your teacher after each part.') on conflict do nothing;
 insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Grammar', 'Grammar', 'Grammar', 'Choose the correct answer.', 'Choose the correct answer.', 'Choose the correct answer.', '{"questions":[{"question":"Astana is ___ than Almaty in winter.","options":["colder","more cold","coldest"],"correct":0},{"question":"This path is ___ than the other one.","options":["more dangerous","dangerouser","most dangerous"],"correct":0},{"question":"The weather today is ___ than yesterday.","options":["gooder","more good","better"],"correct":2},{"question":"Is the lake ___ from here than the waterfall?","options":["further","farer","more far"],"correct":0},{"question":"Mawsynram is one of the ___ places on Earth.","options":["wetest","most wet","wettest"],"correct":2},{"question":"This is the ___ beautiful beach in the country.","options":["more","most","much"],"correct":1},{"question":"That was the ___ day of my holiday. It rained all day.","options":["baddest","worse","worst"],"correct":2},{"question":"We need ___ water before we start the walk.","options":["finding","find","to find"],"correct":2},{"question":"She decided ___ off early in the morning.","options":["setting","to set","set"],"correct":1},{"question":"Try ___ get lost in the forest!","options":["to not","don’t","not to"],"correct":2}],"report":true}'::jsonb, '00000000-0000-4000-8000-000000303101', '00000000-0000-4000-8000-000000003310', 1) on conflict do nothing;
 insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Vocabulary and useful phrases', 'Vocabulary and useful phrases', 'Vocabulary and useful phrases', 'Choose the correct answer.', 'Choose the correct answer.', 'Choose the correct answer.', '{"questions":[{"question":"The ___ is very dry. It almost never rains there.","options":["desert","rainforest","lake"],"correct":0},{"question":"We ___ off at six in the morning to climb the mountain.","options":["went","set","put"],"correct":1},{"question":"Would you like to come to my party? — I’d ___ to!","options":["love","enjoy","want"],"correct":0},{"question":"Which answer says no politely?","options":["No. I don’t come.","I’m sorry, I can’t. I’m busy on Saturday.","I not free."],"correct":1},{"question":"Are you ___ on Friday evening? Let’s have dinner.","options":["free","empty","busy to"],"correct":0},{"question":"What time does the party ___?","options":["start","begin to","open up"],"correct":0},{"question":"Take a ___ so you don’t get lost.","options":["tent","map","sleeping bag"],"correct":1},{"question":"He drives very ___. He never goes too fast.","options":["careful","care","carefully"],"correct":2},{"question":"The mountain is 4,000 metres ___.","options":["high","tall up","height"],"correct":0},{"question":"Thanks for ___ me to your barbecue!","options":["inviting","invite","to invite"],"correct":0}],"report":true}'::jsonb, '00000000-0000-4000-8000-000000303102', '00000000-0000-4000-8000-000000003310', 2) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003044', '00000000-0000-4000-8000-000000000500', 58, 25, '11.1 Healthy body, healthy mind', '11.1 Healthy body, healthy mind', '11.1 Healthy body, healthy mind', 'Name parts of the body and give advice with should and shouldn''t.', 'Name parts of the body and give advice with should and shouldn''t.', 'Name parts of the body and give advice with should and shouldn''t.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003044', '', '## Прочитайте пример
+
+- My eyes hurt after work. — You should take a break from your computer every hour.
+- My back and my neck hurt. — You shouldn''t sit for so long. You should go for a walk at lunchtime.
+- Should I drink coffee in the evening? — No, you shouldn''t. It''s bad for your sleep.
+
+## Языковая подсказка
+
+Use should + base verb to give advice, and shouldn''t + base verb to say something is a bad idea: You should drink more water. You shouldn''t sit for hours. Should is the same for all people, and the next verb has no to and no -s: He should rest, not He should to rest or He shoulds rest. For a question, put should first: Should I see a doctor? — Yes, you should. / No, you shouldn''t.
+
+## Попробуйте сами
+
+A friend works at a computer all day and often feels tired. Give three pieces of advice with should and two with shouldn''t.', '## Үлгіні оқыңыз
+
+- My eyes hurt after work. — You should take a break from your computer every hour.
+- My back and my neck hurt. — You shouldn''t sit for so long. You should go for a walk at lunchtime.
+- Should I drink coffee in the evening? — No, you shouldn''t. It''s bad for your sleep.
+
+## Қолданатын тілдік үлгі
+
+Use should + base verb to give advice, and shouldn''t + base verb to say something is a bad idea: You should drink more water. You shouldn''t sit for hours. Should is the same for all people, and the next verb has no to and no -s: He should rest, not He should to rest or He shoulds rest. For a question, put should first: Should I see a doctor? — Yes, you should. / No, you shouldn''t.
+
+## Өзіңіз қолданып көріңіз
+
+A friend works at a computer all day and often feels tired. Give three pieces of advice with should and two with shouldn''t.', '## Read the example
+
+- My eyes hurt after work. — You should take a break from your computer every hour.
+- My back and my neck hurt. — You shouldn''t sit for so long. You should go for a walk at lunchtime.
+- Should I drink coffee in the evening? — No, you shouldn''t. It''s bad for your sleep.
+
+## Language to use
+
+Use should + base verb to give advice, and shouldn''t + base verb to say something is a bad idea: You should drink more water. You shouldn''t sit for hours. Should is the same for all people, and the next verb has no to and no -s: He should rest, not He should to rest or He shoulds rest. For a question, put should first: Should I see a doctor? — Yes, you should. / No, you shouldn''t.
+
+## Try it yourself
+
+A friend works at a computer all day and often feels tired. Give three pieces of advice with should and two with shouldn''t.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"head","kk":"бас","ru":"голова","example":"Put a hat on your head. It''s cold."},{"term":"eye","kk":"көз","ru":"глаз","example":"Close your eyes and relax."},{"term":"ear","kk":"құлақ","ru":"ухо","example":"We hear with our ears."},{"term":"nose","kk":"мұрын","ru":"нос","example":"I''ve got a cold and my nose is red."},{"term":"neck","kk":"мойын","ru":"шея","example":"Wear a scarf around your neck."},{"term":"arm","kk":"қол (иықтан білекке дейін)","ru":"рука (от плеча до кисти)","example":"He broke his arm playing football."},{"term":"hand","kk":"қол (саусақтары бар бөлігі)","ru":"кисть, рука","example":"Wash your hands before you eat."},{"term":"leg","kk":"аяқ (санынан табанына дейін)","ru":"нога","example":"My legs are tired after the walk."},{"term":"foot","kk":"табан, аяқ","ru":"стопа, ступня","example":"This shoe is too small for my foot."},{"term":"stomach","kk":"асқазан, іш","ru":"живот, желудок","example":"Don''t swim with a full stomach."},{"term":"heart","kk":"жүрек","ru":"сердце","example":"Running is good for your heart."},{"term":"brain","kk":"ми","ru":"мозг","example":"Sleep is important for your brain."}]}'::jsonb, '00000000-0000-4000-8000-000000300441', '00000000-0000-4000-8000-000000003044', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"You should take a break every hour."},{"text":"You shouldn''t sit for so long."},{"text":"Should I see a doctor?"}]}'::jsonb, '00000000-0000-4000-8000-000000300442', '00000000-0000-4000-8000-000000003044', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"You look tired. You ___ go to bed early.","options":["should","shouldn''t","should to"],"correct":0},{"question":"You ___ eat so many sweets. They''re bad for your teeth.","options":["should","shouldn''t","don''t should"],"correct":1},{"question":"Choose the correct sentence.","options":["She shoulds drink more water.","She should to drink more water.","She should drink more water."],"correct":2},{"question":"___ I take this medicine before or after food?","options":["Should","Do should","Shall to"],"correct":0},{"question":"We hear with our ___.","options":["ears","eyes","noses"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300443', '00000000-0000-4000-8000-000000003044', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003045', '00000000-0000-4000-8000-000000000500', 59, 45, '11.2 Have you ever …?', '11.2 Have you ever …?', '11.2 Have you ever …?', 'Talk about your experiences with the present perfect, ever and never.', 'Talk about your experiences with the present perfect, ever and never.', 'Talk about your experiences with the present perfect, ever and never.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003045', '', '## Warm-up
+
+Answer the questions with a partner or think about them.
+
+- What is the most exciting thing you have ever done?
+- Is there something you have never done but would like to try?
+
+## Never too late
+
+Read about three people who tried something new. Who do you think is the bravest?
+
+> **Gulnar, 68, Taraz.** Gulnar started running when she was sixty. "My doctor said I should do more exercise, so I bought some trainers." Now she has run three marathons. "I''ve never felt better. My heart is stronger and I sleep well."
+
+> **Arman, 24, Aktau.** Arman started surfing on the Caspian Sea when he was a teenager. He has broken his arm once and his leg twice, but he hasn''t given up. "I''ve been to Bali and Portugal for surfing, but the Caspian is still my favourite place."
+
+> **Zhanna, 35, Astana.** Zhanna didn''t learn to swim as a child. "I was always afraid of the water." Last spring she went to her first swimming lesson. "I''ve only done ten lessons, but now I can swim to the end of the pool. Next summer I want to swim in the sea!"
+
+## Прочитайте пример
+
+- Have you ever ridden a horse? — Yes, I have. I''ve ridden a horse in the mountains near Almaty.
+- Have you ever been to another country? — No, I haven''t. But I''d like to go to Georgia.
+- My grandmother has never seen the sea, but she has run a marathon!
+
+## Языковая подсказка
+
+Use the present perfect to talk about experiences in your life when you don''t say when: have/has + past participle. I''ve eaten horse meat. She has run three marathons. Negative: He hasn''t broken his leg. Use never for no time in your life: I''ve never ridden a camel. Question: Have you ever been to Turkey? — Yes, I have. / No, I haven''t. Regular past participles end in -ed: visited, tried. Many common verbs are irregular: be → been, eat → eaten, see → seen, ride → ridden, win → won, break → broken. Been to means you went and came back.
+
+## Попробуйте сами
+
+Write three Have you ever …? questions for a classmate, for example about food, travel and sport. Then answer them yourself with Yes, I have or No, I haven''t, and add one more sentence.', '## Warm-up
+
+Answer the questions with a partner or think about them.
+
+- What is the most exciting thing you have ever done?
+- Is there something you have never done but would like to try?
+
+## Never too late
+
+Read about three people who tried something new. Who do you think is the bravest?
+
+> **Gulnar, 68, Taraz.** Gulnar started running when she was sixty. "My doctor said I should do more exercise, so I bought some trainers." Now she has run three marathons. "I''ve never felt better. My heart is stronger and I sleep well."
+
+> **Arman, 24, Aktau.** Arman started surfing on the Caspian Sea when he was a teenager. He has broken his arm once and his leg twice, but he hasn''t given up. "I''ve been to Bali and Portugal for surfing, but the Caspian is still my favourite place."
+
+> **Zhanna, 35, Astana.** Zhanna didn''t learn to swim as a child. "I was always afraid of the water." Last spring she went to her first swimming lesson. "I''ve only done ten lessons, but now I can swim to the end of the pool. Next summer I want to swim in the sea!"
+
+## Үлгіні оқыңыз
+
+- Have you ever ridden a horse? — Yes, I have. I''ve ridden a horse in the mountains near Almaty.
+- Have you ever been to another country? — No, I haven''t. But I''d like to go to Georgia.
+- My grandmother has never seen the sea, but she has run a marathon!
+
+## Қолданатын тілдік үлгі
+
+Use the present perfect to talk about experiences in your life when you don''t say when: have/has + past participle. I''ve eaten horse meat. She has run three marathons. Negative: He hasn''t broken his leg. Use never for no time in your life: I''ve never ridden a camel. Question: Have you ever been to Turkey? — Yes, I have. / No, I haven''t. Regular past participles end in -ed: visited, tried. Many common verbs are irregular: be → been, eat → eaten, see → seen, ride → ridden, win → won, break → broken. Been to means you went and came back.
+
+## Өзіңіз қолданып көріңіз
+
+Write three Have you ever …? questions for a classmate, for example about food, travel and sport. Then answer them yourself with Yes, I have or No, I haven''t, and add one more sentence.', '## Warm-up
+
+Answer the questions with a partner or think about them.
+
+- What is the most exciting thing you have ever done?
+- Is there something you have never done but would like to try?
+
+## Never too late
+
+Read about three people who tried something new. Who do you think is the bravest?
+
+> **Gulnar, 68, Taraz.** Gulnar started running when she was sixty. "My doctor said I should do more exercise, so I bought some trainers." Now she has run three marathons. "I''ve never felt better. My heart is stronger and I sleep well."
+
+> **Arman, 24, Aktau.** Arman started surfing on the Caspian Sea when he was a teenager. He has broken his arm once and his leg twice, but he hasn''t given up. "I''ve been to Bali and Portugal for surfing, but the Caspian is still my favourite place."
+
+> **Zhanna, 35, Astana.** Zhanna didn''t learn to swim as a child. "I was always afraid of the water." Last spring she went to her first swimming lesson. "I''ve only done ten lessons, but now I can swim to the end of the pool. Next summer I want to swim in the sea!"
+
+## Read the example
+
+- Have you ever ridden a horse? — Yes, I have. I''ve ridden a horse in the mountains near Almaty.
+- Have you ever been to another country? — No, I haven''t. But I''d like to go to Georgia.
+- My grandmother has never seen the sea, but she has run a marathon!
+
+## Language to use
+
+Use the present perfect to talk about experiences in your life when you don''t say when: have/has + past participle. I''ve eaten horse meat. She has run three marathons. Negative: He hasn''t broken his leg. Use never for no time in your life: I''ve never ridden a camel. Question: Have you ever been to Turkey? — Yes, I have. / No, I haven''t. Regular past participles end in -ed: visited, tried. Many common verbs are irregular: be → been, eat → eaten, see → seen, ride → ridden, win → won, break → broken. Been to means you went and came back.
+
+## Try it yourself
+
+Write three Have you ever …? questions for a classmate, for example about food, travel and sport. Then answer them yourself with Yes, I have or No, I haven''t, and add one more sentence.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"be – was/were – been","kk":"болу","ru":"быть","example":"Have you ever been to Turkistan?"},{"term":"eat – ate – eaten","kk":"жеу","ru":"есть, кушать","example":"I''ve never eaten sushi."},{"term":"see – saw – seen","kk":"көру","ru":"видеть","example":"Have you seen this film?"},{"term":"ride – rode – ridden","kk":"міну (атқа, велосипедке)","ru":"ездить верхом, кататься","example":"She has ridden a camel in the desert."},{"term":"run – ran – run","kk":"жүгіру","ru":"бегать","example":"He has run two marathons."},{"term":"win – won – won","kk":"жеңу, ұту","ru":"побеждать, выигрывать","example":"Our team has won the cup three times."},{"term":"break – broke – broken","kk":"сындыру","ru":"ломать","example":"I''ve broken my arm twice."},{"term":"take – took – taken","kk":"алу; қабылдау","ru":"брать; принимать","example":"Have you taken your medicine?"},{"term":"forget – forgot – forgotten","kk":"ұмыту","ru":"забывать","example":"Oh no! I''ve forgotten my keys."},{"term":"go – went – gone","kk":"бару","ru":"идти, ехать","example":"Ali isn''t here. He''s gone to the gym."}]}'::jsonb, '00000000-0000-4000-8000-000000300451', '00000000-0000-4000-8000-000000003045', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Проверка понимания', 'Мәтінді түсіну', 'Reading check', 'Ответьте на вопросы по статье.', 'Мақала бойынша сұрақтарға жауап беріңіз.', 'Answer the questions about the article.', '{"questions":[{"question":"Why did Gulnar start running?","options":["Her doctor said she should do more exercise.","She wanted to win a prize.","Her friends were runners."],"correct":0},{"question":"How many marathons has Gulnar run?","options":["One","Three","Sixty"],"correct":1},{"question":"Which sentence about Arman is true?","options":["He has never broken a bone.","He has broken his leg twice.","He has never surfed outside Kazakhstan."],"correct":1},{"question":"What is Arman''s favourite place for surfing?","options":["Bali","Portugal","The Caspian Sea"],"correct":2},{"question":"Why didn''t Zhanna swim before?","options":["She didn''t have time.","She was afraid of the water.","There wasn''t a pool in her city."],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300452', '00000000-0000-4000-8000-000000003045', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Have you ever ___ to Georgia?","options":["been","went","go"],"correct":0},{"question":"She has never ___ a horse.","options":["rode","ridden","ride"],"correct":1},{"question":"Have you ever seen a camel? — Yes, I ___.","options":["have","did","has"],"correct":0},{"question":"My brother ___ broken his arm twice.","options":["have","has","is"],"correct":1},{"question":"Choose the correct sentence.","options":["I have never eaten horse meat.","I never have eaten horse meat.","I have eaten never horse meat."],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300453', '00000000-0000-4000-8000-000000003045', 3) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"Have you ever ridden a horse?"},{"text":"Yes, I have. / No, I haven''t."},{"text":"I''ve never eaten sushi."}]}'::jsonb, '00000000-0000-4000-8000-000000300454', '00000000-0000-4000-8000-000000003045', 4) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Write 4–5 sentences about your experiences. Write about two things you have done and two things you have never done. Say which one you would like to try.', 'Write 4–5 sentences about your experiences. Write about two things you have done and two things you have never done. Say which one you would like to try.', 'Write 4–5 sentences about your experiences. Write about two things you have done and two things you have never done. Say which one you would like to try.', '{"min_words":30,"max_words":90,"checklist":["Use have/has + past participle.","Use never at least once.","Use two irregular past participles, such as been, eaten or seen."]}'::jsonb, '00000000-0000-4000-8000-000000300455', '00000000-0000-4000-8000-000000003045', 5) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003046', '00000000-0000-4000-8000-000000000500', 60, 25, '11.3 Sporting life', '11.3 Sporting life', '11.3 Sporting life', 'Talk about sports with play, go and do, and use the present perfect and the past simple.', 'Talk about sports with play, go and do, and use the present perfect and the past simple.', 'Talk about sports with play, go and do, and use the present perfect and the past simple.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003046', '', '## Прочитайте пример
+
+- Have you ever done judo? — Yes, I have. I did judo at school for three years.
+- I''ve never played golf, but I played tennis with my brother last weekend.
+- Have you ever been skiing? — Yes, I went skiing in Shymbulak two years ago. It was amazing!
+
+## Языковая подсказка
+
+Use play with ball games and games with a racket: play football, play tennis. Use go with activities that end in -ing: go swimming, go skiing. Use do with other activities and martial arts: do yoga, do judo, do gymnastics. Use the present perfect for an experience when you don''t say when: I''ve tried surfing. Use the past simple when you say when: I tried surfing last summer / two years ago / in 2019. Don''t use the present perfect with a past time: I went skiing last year, not I''ve gone skiing last year.
+
+## Попробуйте сами
+
+Ask a classmate: Have you ever tried …? If they say Yes, I have, ask When did you …? and Did you like it? Then tell the class about one of their answers.', '## Үлгіні оқыңыз
+
+- Have you ever done judo? — Yes, I have. I did judo at school for three years.
+- I''ve never played golf, but I played tennis with my brother last weekend.
+- Have you ever been skiing? — Yes, I went skiing in Shymbulak two years ago. It was amazing!
+
+## Қолданатын тілдік үлгі
+
+Use play with ball games and games with a racket: play football, play tennis. Use go with activities that end in -ing: go swimming, go skiing. Use do with other activities and martial arts: do yoga, do judo, do gymnastics. Use the present perfect for an experience when you don''t say when: I''ve tried surfing. Use the past simple when you say when: I tried surfing last summer / two years ago / in 2019. Don''t use the present perfect with a past time: I went skiing last year, not I''ve gone skiing last year.
+
+## Өзіңіз қолданып көріңіз
+
+Ask a classmate: Have you ever tried …? If they say Yes, I have, ask When did you …? and Did you like it? Then tell the class about one of their answers.', '## Read the example
+
+- Have you ever done judo? — Yes, I have. I did judo at school for three years.
+- I''ve never played golf, but I played tennis with my brother last weekend.
+- Have you ever been skiing? — Yes, I went skiing in Shymbulak two years ago. It was amazing!
+
+## Language to use
+
+Use play with ball games and games with a racket: play football, play tennis. Use go with activities that end in -ing: go swimming, go skiing. Use do with other activities and martial arts: do yoga, do judo, do gymnastics. Use the present perfect for an experience when you don''t say when: I''ve tried surfing. Use the past simple when you say when: I tried surfing last summer / two years ago / in 2019. Don''t use the present perfect with a past time: I went skiing last year, not I''ve gone skiing last year.
+
+## Try it yourself
+
+Ask a classmate: Have you ever tried …? If they say Yes, I have, ask When did you …? and Did you like it? Then tell the class about one of their answers.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"football","kk":"футбол","ru":"футбол","example":"We play football in the park on Sundays."},{"term":"basketball","kk":"баскетбол","ru":"баскетбол","example":"He''s tall, so he''s good at basketball."},{"term":"tennis","kk":"теннис","ru":"теннис","example":"Do you want to play tennis this afternoon?"},{"term":"badminton","kk":"бадминтон","ru":"бадминтон","example":"We play badminton in the garden."},{"term":"golf","kk":"гольф","ru":"гольф","example":"My uncle plays golf every Saturday."},{"term":"swimming","kk":"жүзу","ru":"плавание","example":"I go swimming twice a week."},{"term":"cycling","kk":"велосипед тебу","ru":"езда на велосипеде","example":"Let''s go cycling by the river."},{"term":"skiing","kk":"шаңғы тебу","ru":"катание на лыжах","example":"We go skiing in the mountains in January."},{"term":"skating","kk":"коньки тебу","ru":"катание на коньках","example":"She went skating at Medeu."},{"term":"surfing","kk":"серфинг","ru":"сёрфинг","example":"The waves are great for surfing."},{"term":"yoga","kk":"йога","ru":"йога","example":"I do yoga every morning."},{"term":"judo","kk":"дзюдо","ru":"дзюдо","example":"My son does judo after school."}]}'::jsonb, '00000000-0000-4000-8000-000000300461', '00000000-0000-4000-8000-000000003046', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"Have you ever done judo?"},{"text":"I went skiing two years ago."},{"text":"I''ve never played golf."}]}'::jsonb, '00000000-0000-4000-8000-000000300462', '00000000-0000-4000-8000-000000003046', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"My sister ___ gymnastics three times a week.","options":["does","plays","goes"],"correct":0},{"question":"Let''s ___ cycling on Saturday.","options":["play","go","do"],"correct":1},{"question":"Do you ___ badminton?","options":["do","go","play"],"correct":2},{"question":"I ___ to Shymbulak last winter.","options":["went","have gone","have been"],"correct":0},{"question":"Have you ever tried surfing? — Yes. I ___ it in Turkey two years ago.","options":["have tried","tried","try"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300463', '00000000-0000-4000-8000-000000003046', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003047', '00000000-0000-4000-8000-000000000500', 61, 25, '11.4 At the doctor''s', '11.4 At the doctor''s', '11.4 At the doctor''s', 'Explain a health problem, understand the doctor''s advice and make an appointment.', 'Explain a health problem, understand the doctor''s advice and make an appointment.', 'Explain a health problem, understand the doctor''s advice and make an appointment.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003047', '', '## Прочитайте пример
+
+- Doctor: Good morning. What''s the matter? — Patient: I don''t feel well. I''ve got a sore throat and a temperature.
+- Doctor: When did it start? — Patient: Two days ago. And my head hurts too.
+- Doctor: You''ve got a cold. You should stay at home and drink lots of water. Take this medicine three times a day.
+
+## Языковая подсказка
+
+The doctor asks: What''s the matter? What''s wrong? When did it start? To explain the problem, use I''ve got + illness: I''ve got a headache / a sore throat / a cough / a cold / a temperature. Or use hurt: My back hurts. My feet hurt. To feel bad in general, say: I don''t feel well. The doctor gives advice: You should stay in bed. Take this medicine three times a day. Drink lots of water. To make an appointment, say: Can I make an appointment with the doctor, please?
+
+## Попробуйте сами
+
+Act out a visit to the doctor. The patient explains two problems and says when they started. The doctor asks one question and gives two pieces of advice.', '## Үлгіні оқыңыз
+
+- Doctor: Good morning. What''s the matter? — Patient: I don''t feel well. I''ve got a sore throat and a temperature.
+- Doctor: When did it start? — Patient: Two days ago. And my head hurts too.
+- Doctor: You''ve got a cold. You should stay at home and drink lots of water. Take this medicine three times a day.
+
+## Қолданатын тілдік үлгі
+
+The doctor asks: What''s the matter? What''s wrong? When did it start? To explain the problem, use I''ve got + illness: I''ve got a headache / a sore throat / a cough / a cold / a temperature. Or use hurt: My back hurts. My feet hurt. To feel bad in general, say: I don''t feel well. The doctor gives advice: You should stay in bed. Take this medicine three times a day. Drink lots of water. To make an appointment, say: Can I make an appointment with the doctor, please?
+
+## Өзіңіз қолданып көріңіз
+
+Act out a visit to the doctor. The patient explains two problems and says when they started. The doctor asks one question and gives two pieces of advice.', '## Read the example
+
+- Doctor: Good morning. What''s the matter? — Patient: I don''t feel well. I''ve got a sore throat and a temperature.
+- Doctor: When did it start? — Patient: Two days ago. And my head hurts too.
+- Doctor: You''ve got a cold. You should stay at home and drink lots of water. Take this medicine three times a day.
+
+## Language to use
+
+The doctor asks: What''s the matter? What''s wrong? When did it start? To explain the problem, use I''ve got + illness: I''ve got a headache / a sore throat / a cough / a cold / a temperature. Or use hurt: My back hurts. My feet hurt. To feel bad in general, say: I don''t feel well. The doctor gives advice: You should stay in bed. Take this medicine three times a day. Drink lots of water. To make an appointment, say: Can I make an appointment with the doctor, please?
+
+## Try it yourself
+
+Act out a visit to the doctor. The patient explains two problems and says when they started. The doctor asks one question and gives two pieces of advice.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"headache","kk":"бас ауруы","ru":"головная боль","example":"I''ve got a headache. Have you got any tablets?"},{"term":"sore throat","kk":"тамақ ауруы","ru":"боль в горле","example":"I''ve got a sore throat, so I can''t sing."},{"term":"cough","kk":"жөтел","ru":"кашель","example":"He''s got a bad cough."},{"term":"cold","kk":"суық тию","ru":"простуда","example":"Stay at home if you''ve got a cold."},{"term":"temperature","kk":"қызу, температура","ru":"температура","example":"She''s got a temperature of 38."},{"term":"stomach ache","kk":"іш ауруы","ru":"боль в животе","example":"I ate too much and now I''ve got stomach ache."},{"term":"hurt","kk":"ауыру","ru":"болеть","example":"My back hurts."},{"term":"medicine","kk":"дәрі","ru":"лекарство","example":"Take this medicine after meals."},{"term":"appointment","kk":"қабылдауға жазылу","ru":"запись (к врачу)","example":"I''ve got an appointment at ten."}]}'::jsonb, '00000000-0000-4000-8000-000000300471', '00000000-0000-4000-8000-000000003047', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"What''s the matter?"},{"text":"I don''t feel well. I''ve got a sore throat."},{"text":"Can I make an appointment with the doctor, please?"}]}'::jsonb, '00000000-0000-4000-8000-000000300472', '00000000-0000-4000-8000-000000003047', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"What does the doctor ask?","options":["What do you matter?","What''s the matter?","Are you matter?"],"correct":1},{"question":"My head hurts. I''ve got a ___.","options":["sore throat","cough","headache"],"correct":2},{"question":"I can''t walk far today. My feet ___.","options":["hurt","hurts","are hurt"],"correct":0},{"question":"Take this ___ three times a day.","options":["appointment","medicine","temperature"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300473', '00000000-0000-4000-8000-000000003047', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003048', '00000000-0000-4000-8000-000000000500', 62, 30, '11.5 Повторение и практика', '11.5 Қайталау және қолдану', '11.5 Review and use it', 'Talk about the body and health, give advice, talk about your experiences and sports, and explain a health problem to a doctor.', 'Talk about the body and health, give advice, talk about your experiences and sports, and explain a health problem to a doctor.', 'Talk about the body and health, give advice, talk about your experiences and sports, and explain a health problem to a doctor.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003048', '', '## Языковая подсказка
+
+- Use should + base verb to give advice, and shouldn''t + base verb to say something is a bad idea: You should drink more water. You shouldn''t sit for hours. Should is the same for all people, and the next verb has no to and no -s: He should rest, not He should to rest or He shoulds rest. For a question, put should first: Should I see a doctor? — Yes, you should. / No, you shouldn''t.
+- Use the present perfect to talk about experiences in your life when you don''t say when: have/has + past participle. I''ve eaten horse meat. She has run three marathons. Negative: He hasn''t broken his leg. Use never for no time in your life: I''ve never ridden a camel. Question: Have you ever been to Turkey? — Yes, I have. / No, I haven''t. Regular past participles end in -ed: visited, tried. Many common verbs are irregular: be → been, eat → eaten, see → seen, ride → ridden, win → won, break → broken. Been to means you went and came back.
+- Use play with ball games and games with a racket: play football, play tennis. Use go with activities that end in -ing: go swimming, go skiing. Use do with other activities and martial arts: do yoga, do judo, do gymnastics. Use the present perfect for an experience when you don''t say when: I''ve tried surfing. Use the past simple when you say when: I tried surfing last summer / two years ago / in 2019. Don''t use the present perfect with a past time: I went skiing last year, not I''ve gone skiing last year.
+- The doctor asks: What''s the matter? What''s wrong? When did it start? To explain the problem, use I''ve got + illness: I''ve got a headache / a sore throat / a cough / a cold / a temperature. Or use hurt: My back hurts. My feet hurt. To feel bad in general, say: I don''t feel well. The doctor gives advice: You should stay in bed. Take this medicine three times a day. Drink lots of water. To make an appointment, say: Can I make an appointment with the doctor, please?
+
+## Прочитайте пример
+
+Hi Dana! Great idea! I''ve tried a lot of sports. I went skiing in Shymbulak two years ago, and last summer I did yoga in the park every morning. I liked yoga best because it''s relaxing and you don''t need much money. You should start slowly, maybe two or three times a week. And you shouldn''t do exercise after a big meal! Good luck, Madina
+
+## Попробуйте сами
+
+A friend wants to get fit and asks for your advice. Write a reply. Say which sports or activities you have tried and when you did them, say which one you liked best, and give two pieces of advice with should and shouldn''t.', '## Қолданатын тілдік үлгі
+
+- Use should + base verb to give advice, and shouldn''t + base verb to say something is a bad idea: You should drink more water. You shouldn''t sit for hours. Should is the same for all people, and the next verb has no to and no -s: He should rest, not He should to rest or He shoulds rest. For a question, put should first: Should I see a doctor? — Yes, you should. / No, you shouldn''t.
+- Use the present perfect to talk about experiences in your life when you don''t say when: have/has + past participle. I''ve eaten horse meat. She has run three marathons. Negative: He hasn''t broken his leg. Use never for no time in your life: I''ve never ridden a camel. Question: Have you ever been to Turkey? — Yes, I have. / No, I haven''t. Regular past participles end in -ed: visited, tried. Many common verbs are irregular: be → been, eat → eaten, see → seen, ride → ridden, win → won, break → broken. Been to means you went and came back.
+- Use play with ball games and games with a racket: play football, play tennis. Use go with activities that end in -ing: go swimming, go skiing. Use do with other activities and martial arts: do yoga, do judo, do gymnastics. Use the present perfect for an experience when you don''t say when: I''ve tried surfing. Use the past simple when you say when: I tried surfing last summer / two years ago / in 2019. Don''t use the present perfect with a past time: I went skiing last year, not I''ve gone skiing last year.
+- The doctor asks: What''s the matter? What''s wrong? When did it start? To explain the problem, use I''ve got + illness: I''ve got a headache / a sore throat / a cough / a cold / a temperature. Or use hurt: My back hurts. My feet hurt. To feel bad in general, say: I don''t feel well. The doctor gives advice: You should stay in bed. Take this medicine three times a day. Drink lots of water. To make an appointment, say: Can I make an appointment with the doctor, please?
+
+## Үлгіні оқыңыз
+
+Hi Dana! Great idea! I''ve tried a lot of sports. I went skiing in Shymbulak two years ago, and last summer I did yoga in the park every morning. I liked yoga best because it''s relaxing and you don''t need much money. You should start slowly, maybe two or three times a week. And you shouldn''t do exercise after a big meal! Good luck, Madina
+
+## Өзіңіз қолданып көріңіз
+
+A friend wants to get fit and asks for your advice. Write a reply. Say which sports or activities you have tried and when you did them, say which one you liked best, and give two pieces of advice with should and shouldn''t.', '## Language to use
+
+- Use should + base verb to give advice, and shouldn''t + base verb to say something is a bad idea: You should drink more water. You shouldn''t sit for hours. Should is the same for all people, and the next verb has no to and no -s: He should rest, not He should to rest or He shoulds rest. For a question, put should first: Should I see a doctor? — Yes, you should. / No, you shouldn''t.
+- Use the present perfect to talk about experiences in your life when you don''t say when: have/has + past participle. I''ve eaten horse meat. She has run three marathons. Negative: He hasn''t broken his leg. Use never for no time in your life: I''ve never ridden a camel. Question: Have you ever been to Turkey? — Yes, I have. / No, I haven''t. Regular past participles end in -ed: visited, tried. Many common verbs are irregular: be → been, eat → eaten, see → seen, ride → ridden, win → won, break → broken. Been to means you went and came back.
+- Use play with ball games and games with a racket: play football, play tennis. Use go with activities that end in -ing: go swimming, go skiing. Use do with other activities and martial arts: do yoga, do judo, do gymnastics. Use the present perfect for an experience when you don''t say when: I''ve tried surfing. Use the past simple when you say when: I tried surfing last summer / two years ago / in 2019. Don''t use the present perfect with a past time: I went skiing last year, not I''ve gone skiing last year.
+- The doctor asks: What''s the matter? What''s wrong? When did it start? To explain the problem, use I''ve got + illness: I''ve got a headache / a sore throat / a cough / a cold / a temperature. Or use hurt: My back hurts. My feet hurt. To feel bad in general, say: I don''t feel well. The doctor gives advice: You should stay in bed. Take this medicine three times a day. Drink lots of water. To make an appointment, say: Can I make an appointment with the doctor, please?
+
+## Read the example
+
+Hi Dana! Great idea! I''ve tried a lot of sports. I went skiing in Shymbulak two years ago, and last summer I did yoga in the park every morning. I liked yoga best because it''s relaxing and you don''t need much money. You should start slowly, maybe two or three times a week. And you shouldn''t do exercise after a big meal! Good luck, Madina
+
+## Try it yourself
+
+A friend wants to get fit and asks for your advice. Write a reply. Say which sports or activities you have tried and when you did them, say which one you liked best, and give two pieces of advice with should and shouldn''t.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Тест по разделу', 'Бөлім бойынша тест', 'Unit check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"You''ve got a cough. You ___ smoke.","options":["should","shouldn''t","don''t should"],"correct":1},{"question":"Have you ever ___ a horse?","options":["rode","ride","ridden"],"correct":2},{"question":"We ___ to Turkey in 2022.","options":["went","have gone","have been"],"correct":0},{"question":"Which is correct?","options":["play yoga","do yoga","go yoga"],"correct":1},{"question":"My throat hurts. I''ve got a ___.","options":["headache","stomach ache","sore throat"],"correct":2},{"question":"I''ve ___ seen the sea. I''d love to go one day!","options":["never","ever","yet"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300481', '00000000-0000-4000-8000-000000003048', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'A friend wants to get fit and asks for your advice. Write a reply. Say which sports or activities you have tried and when you did them, say which one you liked best, and give two pieces of advice with should and shouldn''t.', 'A friend wants to get fit and asks for your advice. Write a reply. Say which sports or activities you have tried and when you did them, say which one you liked best, and give two pieces of advice with should and shouldn''t.', 'A friend wants to get fit and asks for your advice. Write a reply. Say which sports or activities you have tried and when you did them, say which one you liked best, and give two pieces of advice with should and shouldn''t.', '{"min_words":20,"max_words":60,"checklist":["Use the present perfect for an experience (I''ve tried …).","Use the past simple with a time (two years ago, last summer).","Give advice with should and shouldn''t."]}'::jsonb, '00000000-0000-4000-8000-000000300482', '00000000-0000-4000-8000-000000003048', 2) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003311', '00000000-0000-4000-8000-000000000500', 63, 20, 'Progress test 11', 'Progress test 11', 'Progress test 11', 'Check the grammar and vocabulary of Unit 11: The body.', 'Check the grammar and vocabulary of Unit 11: The body.', 'Check the grammar and vocabulary of Unit 11: The body.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003311', '', '## О тесте
+
+This test checks the grammar and vocabulary of Unit 11 (The body). There are two parts with 10 questions each.
+
+- Do the test without looking at the lessons.
+- Answer every question, then press Check.
+- Send your score to your teacher after each part.', '## Тест туралы
+
+This test checks the grammar and vocabulary of Unit 11 (The body). There are two parts with 10 questions each.
+
+- Do the test without looking at the lessons.
+- Answer every question, then press Check.
+- Send your score to your teacher after each part.', '## About this test
+
+This test checks the grammar and vocabulary of Unit 11 (The body). There are two parts with 10 questions each.
+
+- Do the test without looking at the lessons.
+- Answer every question, then press Check.
+- Send your score to your teacher after each part.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Grammar', 'Grammar', 'Grammar', 'Choose the correct answer.', 'Choose the correct answer.', 'Choose the correct answer.', '{"questions":[{"question":"You look pale. You ___ see a doctor.","options":["shouldn’t","should","should to"],"correct":1},{"question":"You ___ carry heavy bags with a bad back.","options":["should","don’t should","shouldn’t"],"correct":2},{"question":"___ I stay at home today? — Yes, you should.","options":["Do","Should","Am"],"correct":1},{"question":"Have you ever ___ to Turkistan?","options":["been","went","go"],"correct":0},{"question":"My dad has never ___ a camel.","options":["ridden","rode","ride"],"correct":0},{"question":"Our team ___ the cup last Saturday.","options":["has won","won","have won"],"correct":1},{"question":"___ your sister ever tried judo?","options":["Have","Did","Has"],"correct":2},{"question":"I broke my arm two years ___.","options":["before","last","ago"],"correct":2},{"question":"When ___ you start doing yoga?","options":["have","did","are"],"correct":1},{"question":"I’ve ___ been skiing. Is it difficult?","options":["never","ever","yet"],"correct":0}],"report":true}'::jsonb, '00000000-0000-4000-8000-000000303111', '00000000-0000-4000-8000-000000003311', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Vocabulary and useful phrases', 'Vocabulary and useful phrases', 'Vocabulary and useful phrases', 'Choose the correct answer.', 'Choose the correct answer.', 'Choose the correct answer.', '{"questions":[{"question":"You see with your ___.","options":["eyes","ears","hands"],"correct":0},{"question":"You wear a scarf around your ___.","options":["neck","stomach","leg"],"correct":0},{"question":"You wear gloves on your ___.","options":["feet","hands","ears"],"correct":1},{"question":"Your ___ sends blood around your body.","options":["brain","stomach","heart"],"correct":2},{"question":"We ___ tennis every Sunday.","options":["play","go","do"],"correct":0},{"question":"She ___ karate at a club near her house.","options":["plays","does","goes"],"correct":1},{"question":"Let’s go ___ at the ice rink.","options":["surfing","golf","skating"],"correct":2},{"question":"I feel hot. I’ve got a ___ of 38.","options":["temperature","headache","cough"],"correct":0},{"question":"The doctor asks: “What’s the ___?”","options":["matter","mattering","trouble you"],"correct":0},{"question":"I’d like to make an ___ with the doctor, please.","options":["medicine","appointment","temperature"],"correct":1}],"report":true}'::jsonb, '00000000-0000-4000-8000-000000303112', '00000000-0000-4000-8000-000000003311', 2) on conflict do nothing;
 
 -- American English · A2
 insert into public.courses (id, slug, title, title_kk, title_en, subtitle, subtitle_kk, subtitle_en, description, description_kk, description_en, level, category, glyph, cover_url, is_published, sort) values ('00000000-0000-4000-8000-000000000600', 'american-english-a2', 'American English', 'American English', 'American English', 'Американский вариант · Разделы 7–8', 'Американдық нұсқа · 7–8-бөлім', 'American edition · Units 7–8: Clothes and shopping, Outdoor places and plans', 'Уроки по американскому варианту программы Elementary: опишите, во что одеты люди и что они делают сейчас, сравните привычки с сегодняшним днём и купите одежду в магазине.', 'Elementary бағдарламасының американдық нұсқасы бойынша сабақтар: адамдардың не киіп жүргенін және қазір не істеп жатқанын сипаттаңыз, әдеттерді бүгінгі күнмен салыстырыңыз және дүкеннен киім сатып алыңыз.', 'Lessons from the American edition of the Elementary syllabus: describe what people are wearing and doing now, buy clothes in a store, compare outdoor places, and invite a friend for a day outside.', 'A2', 'general', 'general', '/images/english-city/elementary-a2.webp', true, 26) on conflict do nothing;

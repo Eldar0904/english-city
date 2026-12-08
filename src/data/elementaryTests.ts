@@ -297,6 +297,29 @@ const progressTests: CourseTest[] = [
     q("The mountain is 4,000 metres ___.", "high", ["tall up", "height"]),
     q("Thanks for ___ me to your barbecue!", "inviting", ["invite", "to invite"]),
   ]),
+  progress(11, "The body", [
+    q("You look pale. You ___ see a doctor.", "should", ["shouldn’t", "should to"]),
+    q("You ___ carry heavy bags with a bad back.", "shouldn’t", ["should", "don’t should"]),
+    q("___ I stay at home today? — Yes, you should.", "Should", ["Do", "Am"]),
+    q("Have you ever ___ to Turkistan?", "been", ["went", "go"]),
+    q("My dad has never ___ a camel.", "ridden", ["rode", "ride"]),
+    q("Our team ___ the cup last Saturday.", "won", ["has won", "have won"]),
+    q("___ your sister ever tried judo?", "Has", ["Have", "Did"]),
+    q("I broke my arm two years ___.", "ago", ["before", "last"]),
+    q("When ___ you start doing yoga?", "did", ["have", "are"]),
+    q("I’ve ___ been skiing. Is it difficult?", "never", ["ever", "yet"]),
+  ], [
+    q("You see with your ___.", "eyes", ["ears", "hands"]),
+    q("You wear a scarf around your ___.", "neck", ["stomach", "leg"]),
+    q("You wear gloves on your ___.", "hands", ["feet", "ears"]),
+    q("Your ___ sends blood around your body.", "heart", ["brain", "stomach"]),
+    q("We ___ tennis every Sunday.", "play", ["go", "do"]),
+    q("She ___ karate at a club near her house.", "does", ["plays", "goes"]),
+    q("Let’s go ___ at the ice rink.", "skating", ["surfing", "golf"]),
+    q("I feel hot. I’ve got a ___ of 38.", "temperature", ["headache", "cough"]),
+    q("The doctor asks: “What’s the ___?”", "matter", ["mattering", "trouble you"]),
+    q("I’d like to make an ___ with the doctor, please.", "appointment", ["medicine", "temperature"]),
+  ]),
 ];
 
 const skills1to3: CourseTest = {
