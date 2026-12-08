@@ -1,6 +1,6 @@
 import type { QuizQuestion } from "../lib/types.ts";
-import { outdoorsUnit } from "./elementaryA2Units7to8.ts";
 import { britishUnit7 } from "./britishUnit7.ts";
+import { britishUnit8 } from "./britishUnit8.ts";
 
 export type LocalText = { en: string; kk: string; ru: string };
 type Word = [term: string, kazakh: string, russian: string, example: string];
@@ -26,7 +26,8 @@ export type Unit = {
   writing: LocalText;
   writingModel: string;
   checklist: string[];
-  lessons: [Lesson, Lesson, Lesson];
+  /** Three lessons, or four when the book has a separate Café Hub lesson; a review lesson follows. */
+  lessons: [Lesson, Lesson, Lesson] | [Lesson, Lesson, Lesson, Lesson];
   checkpoint: QuizQuestion[];
 };
 
@@ -296,5 +297,5 @@ export const elementaryA2Units: Unit[] = [
     ],
   },
   britishUnit7,
-  outdoorsUnit,
+  britishUnit8,
 ];

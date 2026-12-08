@@ -11,7 +11,7 @@ The 32 English City lessons follow the first eight topic and grammar areas of Ma
 | 5. Trips and travel stories | Transport, past questions and answers, hotel check-in | A short travel story |
 | 6. Food and meals | Count and noncount nouns, quantities, recipes and ordering | A restaurant review |
 | 7. Travel and transport *(British edition)* | Transport and could/couldn't, the past simple negative with a news article about tourism in Norway, hotel check-in and check-out | A message about a trip that didn't go to plan |
-| 8. Outdoors and activities | Comparatives, superlatives, weather, verb + infinitive and invitations | A memorable day outdoors |
+| 8. Food and drink *(British edition)* | Countable and uncountable nouns with some/any, much/many/a lot of and containers, articles in recipes, ordering in a restaurant | An online restaurant review |
 
 Each unit has three 25-minute lessons and one 30-minute review with a quiz and a writing assignment. Lesson 1.1 is public. The main explanations and instructions are in Kazakh, Russian and English. Examples and exercises use English. Speaking activities use the platform’s browser audio and recording features.
 
@@ -29,3 +29,15 @@ Elementary Unit 7 now follows the British edition of Language Hub Elementary: **
 - **7.4 Review:** unit check and a message about a trip.
 
 The earlier American-edition Unit 7, **Clothes and shopping**, moved unchanged to a separate course: **American English** (`american-english-a2`, lessons 7.1–7.4). Demo stores upgrade to version 9 automatically. On a hosted Supabase project, apply `20261207120000_british_unit_7_and_american_course.sql`, which `scripts/build-content-upsert.ts` generates.
+
+## Unit 8: British edition
+
+Elementary Unit 8 follows the British edition's **Food and drink**, with four lessons and a review (lessons 29–33). Its grammar and vocabulary match the book's Unit 8 wordlist and Progress Test, but every sentence and question is original.
+
+- **8.1 I'm hungry!:** countable and uncountable nouns, *some/any*, food words.
+- **8.2 What we eat:** *much, many, a lot of* and containers. It has an original reading, "Breakfast around the world", with a reading check and a writing task.
+- **8.3 Yes, chef!:** *a/an, the* and no article, recipe verbs.
+- **8.4 Ordering in a restaurant:** ordering, asking about the menu, asking for the bill.
+- **8.5 Review:** unit check and an online restaurant review.
+
+The unit is written in English only, because course content is shown in English in every interface language. The earlier American-edition Unit 8, **Outdoor places and plans**, moved unchanged to the American English course as its Unit 8. Demo stores upgrade to version 10. On a hosted database, apply `20261208120000_british_unit_8_and_american_unit_8.sql`.

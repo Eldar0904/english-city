@@ -39,7 +39,7 @@ type DB = {
 
 const DB_KEY = "ec-demo-db";
 const SESSION_KEY = "ec-demo-session";
-const VERSION = 9;
+const VERSION = 10;
 export const DEMO_ADMIN_ID = "demo-admin";
 export const DEMO_STUDENT_ID = "demo-student";
 
@@ -191,6 +191,28 @@ function load(): DB {
         if (!parsed.courses.some((existing) => existing.id === course.id)) parsed.courses.push(course);
         for (const { materials, tasks, ...lesson } of [...replaced, ...american]) {
           if (parsed.lessons.some((existing) => existing.id === lesson.id)) continue;
+          parsed.lessons.push(lesson);
+          parsed.materials.push(materials);
+          parsed.tasks.push(...tasks);
+        }
+        parsed.version = 9;
+      }
+      if (parsed.version === 9) {
+        // Elementary Unit 8 becomes the British edition's Food and drink (lessons 29–33); the old
+        // Outdoor places unit moves to the American English course. Saved work is kept.
+        const elementary = clone(elementaryA2Course);
+        const replaced = elementary.lessons.filter((item) => item.sort >= 29);
+        const { lessons: american, ...course } = clone(americanCourse);
+        const ids = new Set([...replaced, ...american].map((lesson) => lesson.id));
+        const stale = new Set(parsed.lessons.filter((lesson) => lesson.course_id === elementary.id && lesson.sort >= 29).map((lesson) => lesson.id));
+        for (const id of stale) ids.add(id);
+        parsed.lessons = parsed.lessons.filter((lesson) => !ids.has(lesson.id));
+        parsed.materials = parsed.materials.filter((material) => !ids.has(material.lesson_id));
+        parsed.tasks = parsed.tasks.filter((task) => !ids.has(task.lesson_id));
+        parsed.courses = parsed.courses.some((existing) => existing.id === course.id)
+          ? parsed.courses.map((existing) => existing.id === course.id ? { ...existing, ...course } : existing)
+          : [...parsed.courses, course];
+        for (const { materials, tasks, ...lesson } of [...replaced, ...american]) {
           parsed.lessons.push(lesson);
           parsed.materials.push(materials);
           parsed.tasks.push(...tasks);
