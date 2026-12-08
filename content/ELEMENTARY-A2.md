@@ -7,7 +7,7 @@ The 32 English City lessons follow the first eight topic and grammar areas of Ma
 | 1. Meeting people | Introductions, family relationships, appearance and polite requests | An email to a new classmate |
 | 2. A day in your life | Routines, frequency, preferences and making suggestions | A post about an ideal Saturday |
 | 3. Work and study | Job interviews, requirements, question words and phone messages | A reply recommending an evening course |
-| 4. Homes and neighborhoods | Rooms, things to do nearby, landmarks and directions | Directions and a neighborhood description |
+| 4. Work and study *(British edition)* | Jobs and the present simple, have to and work routines, question words and education collocations with an original reading, meeting new colleagues | A profile of a person with an interesting job |
 | 5. Places *(British edition)* | Rooms and furniture with there is/are and prepositions, places in a town and can for ability, imperatives and adjectives with an original host's note, asking for permission | A message to a friend who is coming to stay |
 | 6. That's entertainment *(British edition)* | Entertainment and like/love/hate + -ing, was/were with past time expressions, life events and the past simple with an original biography, suggestions for a night out | A message about a night out |
 | 7. Travel and transport *(British edition)* | Transport and could/couldn't, the past simple negative with a news article about tourism in Norway, hotel check-in and check-out | A message about a trip that didn't go to plan |
@@ -20,6 +20,18 @@ Each unit has three 25-minute lessons and one 30-minute review with a quiz and a
 The demo inserts the new course on upgrade while retaining existing accounts, payments and progress. On a hosted Supabase project, apply the additive `20261122135336_elementary_a2_units_1_6.sql` migration. The existing subscription rules apply. To update the source seed after curriculum edits, run `npm run seed:sql`.
 
 Units 7–8 add eight original lessons (25–32). Use the additive units_7_8 migration for existing hosted databases. Existing lesson IDs, tasks and student work are preserved. This follows the same American Language Hub Level 1 syllabus as Units 1–6; it is not a reproduction of textbook exercises.
+
+## Unit 4: British edition
+
+Elementary Unit 4 now follows the British edition's **Work and study** instead of Homes and neighborhoods, whose topics are now in British Unit 5 (Places). It has four lessons and a review. Lessons 13–16 keep their ids; lesson 4.4 is new and has key 56 (see `extraKeys` on the unit). It uses only grammar taught so far: no *can* or *there is/are* (Unit 5) and no past simple (Unit 6). The grammar (do/does, have to, question words) repeats Unit 3, so this unit puts the British job, time and study vocabulary first. Every sentence and question is original.
+
+- **4.1 What do you do?:** jobs, present simple with *he/she*, *do/does* questions and negatives.
+- **4.2 A day at work:** job phrases (*wear a uniform, work long hours, travel a lot*), *have to / don't have to*, *midday, midnight, nine to five*.
+- **4.3 Back to school:** question words and education collocations (*do a course, take an exam, get a degree*). It has an original reading ("Back to school", three adults who study), a reading check and a writing task.
+- **4.4 First day at work:** introducing people, *Nice to meet you*, small talk with a new colleague.
+- **4.5 Review:** unit check and a profile of a person with an interesting job.
+
+Progress test 4 and one mid-course question were rewritten to match. Demo stores upgrade to version 18. On a hosted database, apply `20261208235800_british_unit_4.sql`.
 
 ## Unit 5: British edition
 

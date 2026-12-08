@@ -1,4 +1,5 @@
 import type { QuizQuestion } from "../lib/types.ts";
+import { britishUnit4 } from "./britishUnit4.ts";
 import { britishUnit5 } from "./britishUnit5.ts";
 import { britishUnit6 } from "./britishUnit6.ts";
 import { britishUnit7 } from "./britishUnit7.ts";
@@ -175,49 +176,7 @@ export const elementaryA2Units: Unit[] = [
       q("___ does the course start? — On Monday.", ["When", "Who", "Where"], 0), q("Which is a request to leave a message?", ["I leave for work at seven.", "Could I leave a message?", "Is this message old?"], 1),
     ],
   },
-  {
-    title: t("Homes and neighborhoods", "Үй мен аудан", "Дом и район"),
-    outcome: t("Describe a place and give simple directions.", "Бір орынды сипаттап, оған қалай баруды түсіндіріңіз.", "Опишите место и объясните, как до него добраться."),
-    writing: t("Write a note for a visitor. Describe your neighborhood, say what they can do there and give two directions from the nearest bus stop.", "Қонаққа қысқа жазба жазыңыз. Ауданыңызды сипаттап, онда не істеуге болатынын айтыңыз және жақын аялдамадан екі бағыт нұсқауын беріңіз.", "Напишите записку для гостя. Опишите район, скажите, чем там можно заняться, и дайте два указания от ближайшей остановки."),
-    writingModel: "There’s a small market next to my apartment building. You can buy fruit there in the morning. From the bus stop, go straight and turn right at the pharmacy. My building is opposite the market.",
-    checklist: ["Use there is or there are.", "Use can to describe an option.", "Give two directions."],
-    lessons: [
-      {
-        title: t("A room to stay in", "Бөлмені сипаттау", "Комната для гостя"),
-        goal: t("Describe rooms and say where objects are.", "Бөлмені және ондағы заттардың орнын сипаттаңыз.", "Опишите комнату и скажите, где находятся предметы."),
-        rule: t("Use there is for one thing and there are for more than one. Ask Is there …? or Are there …? Use next to, under, on and between to say where something is.", "Бір зат үшін there is, бірнеше зат үшін there are қолданыңыз. Сұрақты Is there …? немесе Are there …? деп қойыңыз. Орынды next to, under, on және between арқылы сипаттаңыз.", "Для одного предмета используйте there is, для нескольких — there are. Вопросы начинаются с Is there …? или Are there …? Место можно описать словами next to, under, on и between."),
-        tryIt: t("Describe a guest room using two prepositions. Ask whether there is a place to work.", "Қонақ бөлмесін екі орын предлогымен сипаттаңыз. Жұмыс істеуге орын бар-жоғын сұраңыз.", "Опишите комнату для гостя с двумя предлогами места. Спросите, есть ли место для работы."),
-        model: ["There’s a desk next to the window. There are two chairs by the desk.", "Are there any shelves? — Yes, there are. They’re above the desk."],
-        words: [["shelf", "сөре", "полка", "There’s a shelf above the desk."], ["desk", "жазу үстелі", "письменный стол", "The desk is by the window."], ["next to", "жанында", "рядом с", "The chair is next to the bed."], ["between", "арасында", "между", "The desk is between two chairs."]],
-        speak: ["There’s a desk next to the window.", "Are there any shelves?"],
-        quiz: [q("There ___ two chairs by the desk.", ["is", "are", "am"], 1), q("___ a lamp in the room?", ["Are there", "There are", "Is there"], 2), q("Where are the shelves in the example?", ["Above the desk.", "Under the chairs.", "Outside the room."], 0)],
-      },
-      {
-        title: t("What can I do nearby?", "Маңайда не істеуге болады?", "Что можно сделать поблизости?"),
-        goal: t("Explain what people can do in a neighborhood.", "Ауданда не істеуге болатынын түсіндіріңіз.", "Объясните, чем можно заняться в районе."),
-        rule: t("Use can + base verb for an available option and can’t for something that isn’t possible. Start a yes/no question with can: Can we rent bikes here?", "Мүмкін әрекет үшін can + етістіктің бастапқы түрін, мүмкін емес әрекет үшін can’t қолданыңыз. Сұрақты can сөзінен бастаңыз: Can we rent bikes here?", "Возможность обозначают с can + начальная форма глагола, её отсутствие — с can’t. В общем вопросе поставьте can первым."),
-        tryIt: t("Choose a neighborhood you know. Suggest two places and say what someone can do at each.", "Өзіңіз білетін ауданды таңдаңыз. Екі орынды ұсынып, әр жерде не істеуге болатынын айтыңыз.", "Выберите знакомый район. Назовите два места и объясните, чем можно заняться в каждом."),
-        model: ["You can rent bikes near the river, but you can’t ride in the market.", "Can we buy lunch around here? — Yes, there’s a bakery next to the bus stop."],
-        words: [["bakery", "наубайхана", "пекарня", "The bakery opens at eight."], ["bus stop", "автобус аялдамасы", "автобусная остановка", "Meet me at the bus stop."], ["rent a bike", "велосипед жалға алу", "взять велосипед напрокат", "You can rent a bike near the river."], ["around here", "осы маңда", "поблизости", "Is there a market around here?"]],
-        speak: ["Can we buy lunch around here?", "You can rent a bike near the river."],
-        quiz: [q("You can ___ a bike near the river.", ["rent", "rents", "renting"], 0), q("Where can you buy lunch in the example?", ["At the bus stop.", "At the bakery.", "On a bike."], 1), q("The library is closed. We ___ use it now.", ["doesn’t", "can", "can’t"], 2)],
-      },
-      {
-        title: t("Find the blue building", "Көк ғимаратты табу", "Как найти синее здание"),
-        goal: t("Give clear directions and identify a building.", "Жолды түсіндіріп, ғимаратты белгілерімен танытыңыз.", "Объясните дорогу и помогите узнать здание."),
-        rule: t("Begin a direction with the base verb: Go straight. Turn left. Use Don’t + base verb for a negative instruction. Use an adjective before a noun: a blue building, an old station.", "Бағыт нұсқауын етістіктің бастапқы түрінен бастаңыз: Go straight. Turn left. Болымсыз нұсқау Don’t + етістік арқылы жасалады. Сын есім зат есімнің алдында тұрады.", "Начинайте указание с начальной формы глагола: Go straight. Turn left. Отрицательная инструкция строится с Don’t + глагол. Прилагательное ставится перед существительным."),
-        tryIt: t("Give directions from the front door of a building to somewhere inside or nearby. Add a landmark.", "Ғимараттың кіреберісінен ішіндегі не маңайдағы бір орынға жол көрсетіңіз. Бір бағдар қосыңыз.", "Объясните маршрут от входа в здание до места внутри или рядом. Укажите один ориентир."),
-        model: ["Excuse me, how do I get to the library?", "Go straight, then turn left at the pharmacy. Don’t cross the main road.", "Look for the tall blue building next to the park."],
-        words: [["go straight", "тура жүріңіз", "идите прямо", "Go straight for one block."], ["turn left", "солға бұрылыңыз", "поверните налево", "Turn left at the pharmacy."], ["cross", "кесіп өту", "перейти", "Don’t cross the main road."], ["opposite", "қарсы бетінде", "напротив", "The library is opposite the park."]],
-        speak: ["Go straight, then turn left at the pharmacy.", "Look for the tall blue building."],
-        quiz: [q("Which gives a direction?", ["You turning left.", "Turn left at the pharmacy.", "Left is turn."], 1), q("Which order is correct?", ["a building blue", "building a blue", "a blue building"], 2), q("What should you avoid doing in the example?", ["Crossing the main road.", "Turning left.", "Looking for the library."], 0)],
-      },
-    ],
-    checkpoint: [
-      q("There ___ a bank opposite my building.", ["are", "is", "do"], 1), q("___ there two bus stops here?", ["Is", "Does", "Are"], 2), q("Can I ___ a bike near here?", ["rent", "renting", "rents"], 0),
-      q("___ left after the station.", ["Turning", "Turn", "Turns"], 1), q("The green building is ___ the park and the bank.", ["under", "in", "between"], 2),
-    ],
-  },
+  britishUnit4,
   britishUnit5,
   britishUnit6,
   britishUnit7,
