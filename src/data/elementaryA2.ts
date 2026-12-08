@@ -175,9 +175,9 @@ export const elementaryA2Course: SeedCourse = {
   subtitle: "Английский для повседневных ситуаций · Разделы 1–12",
   subtitle_kk: "Күнделікті өмірге арналған ағылшын тілі · 1–12-бөлім",
   subtitle_en: "English for everyday situations · Units 1–12",
-  description: "Научитесь знакомиться, рассказывать о привычках, общаться на работе и учёбе, спрашивать дорогу, рассказывать о поездках, досуге и событиях жизни и заказывать еду. В каждом разделе есть разговорная практика и итоговое задание.",
-  description_kk: "Танысуды, күн тәртібі туралы айтуды, жұмыс пен оқу жайлы сөйлесуді, жол сұрауды, сапарды, бос уақыт пен өмір оқиғаларын әңгімелеуді және тағамға тапсырыс беруді үйренесіз. Әр бөлімде айтылым жаттығуы мен қорытынды тапсырма бар.",
-  description_en: "Introduce yourself, describe your routines, talk about work and study, ask for directions, tell travel stories, talk about entertainment and life stories, order food, shop for clothes, plan a day outdoors, talk about health and sport, and make plans and predictions. Each unit includes speaking practice and a checkpoint, with progress, skills, mid-course and end-of-course tests.",
+  description: "Научитесь знакомиться, рассказывать о привычках, общаться на работе и учёбе, описывать дом и город, рассказывать о поездках, досуге и событиях жизни и заказывать еду. В каждом разделе есть разговорная практика и итоговое задание.",
+  description_kk: "Танысуды, күн тәртібі туралы айтуды, жұмыс пен оқу жайлы сөйлесуді, үй мен қаланы сипаттауды, сапарды, бос уақыт пен өмір оқиғаларын әңгімелеуді және тағамға тапсырыс беруді үйренесіз. Әр бөлімде айтылым жаттығуы мен қорытынды тапсырма бар.",
+  description_en: "Introduce yourself, describe your routines, talk about work and study, describe your home and town, tell travel stories, talk about entertainment and life stories, order food, shop for clothes, plan a day outdoors, talk about health and sport, and make plans and predictions. Each unit includes speaking practice and a checkpoint, with progress, skills, mid-course and end-of-course tests.",
   level: "A2", category: "general", glyph: "general",
   cover_url: "/images/english-city/elementary-a2.webp", is_published: true, sort: 25, lessons,
 };
