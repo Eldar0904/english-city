@@ -9,11 +9,13 @@ import { Link } from "../lib/router";
 import { useAsync } from "../lib/useAsync";
 import { embedUrl } from "../lib/youtube";
 import { TaskView } from "../tasks/TaskView";
+import { StudentNameCard } from "../tasks/StudentName";
+import { CLASS_MODE } from "../lib/classMode";
 import { Badge, Button, Empty, ErrorState, Loading, Notice, useToast } from "../ui";
 import { errorText } from "../lib/util";
 
 export default function LessonPage({ id }: { id: string }) {
-  const { t, pick } = useI18n();
+  const { t, courseText } = useI18n();
   const { profile, hasAccess } = useAuth();
   const toast = useToast();
   const view = useAsync(() => backend.getLesson(id), [id, profile?.id, hasAccess]);
@@ -38,7 +40,7 @@ export default function LessonPage({ id }: { id: string }) {
   const next = lessons[index + 1];
   const done = completed.has(lesson.id);
   const video = materials?.video_url ? embedUrl(materials.video_url) : null;
-  const body = materials ? pick(materials, "body") : "";
+  const body = materials ? courseText(materials, "body") : "";
   const cover = materials ? lessonCoverUrl(course, lesson) : undefined;
 
   const markDone = async () => {
@@ -62,10 +64,10 @@ export default function LessonPage({ id }: { id: string }) {
           <Link to="/courses">{t("nav.courses")}</Link>
           <ChevronRight strokeWidth={1.75} />
           <Link to={`/courses/${course.slug}`} lang="en">
-            {pick(course, "title")}
+            {courseText(course, "title")}
           </Link>
           <ChevronRight strokeWidth={1.75} />
-          <span>{pick(lesson, "title")}</span>
+          <span>{courseText(lesson, "title")}</span>
         </nav>
         <div className="lesson-layout">
           <div className="lesson-main">
@@ -74,15 +76,15 @@ export default function LessonPage({ id }: { id: string }) {
                 <span className="caption">
                   {t("lesson.number", { n: index + 1, total: lessons.length })}
                 </span>
-                {lesson.is_free && <Badge tone="success">{t("common.free")}</Badge>}
+                {lesson.is_free && !CLASS_MODE && <Badge tone="success">{t("common.free")}</Badge>}
                 {done && (
                   <Badge tone="success" icon={CheckCircle2}>
                     {t("lesson.done")}
                   </Badge>
                 )}
               </div>
-              <h1 className="h1">{pick(lesson, "title")}</h1>
-              {pick(lesson, "summary") && <p className="lead">{pick(lesson, "summary")}</p>}
+              <h1 className="h1">{courseText(lesson, "title")}</h1>
+              {courseText(lesson, "summary") && <p className="lead">{courseText(lesson, "summary")}</p>}
             </header>
 
             {!materials ? (
@@ -94,7 +96,7 @@ export default function LessonPage({ id }: { id: string }) {
                   <div className="video">
                     <iframe
                       src={video}
-                      title={pick(lesson, "title")}
+                      title={courseText(lesson, "title")}
                       loading="lazy"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
@@ -103,7 +105,7 @@ export default function LessonPage({ id }: { id: string }) {
                 )}
                 {body && (
                   <div className="card">
-                    <RichText text={body} />
+                    <div lang="en"><RichText text={body} /></div>
                   </div>
                 )}
                 {!profile && tasks.length > 0 && (
@@ -111,6 +113,7 @@ export default function LessonPage({ id }: { id: string }) {
                     {t("lesson.loginToSave")} <Link to={`/login?next=/lessons/${lesson.id}`}>{t("nav.login")}</Link>
                   </Notice>
                 )}
+                {CLASS_MODE && tasks.some((task) => task.kind === "writing" || task.kind === "pronunciation") && <StudentNameCard />}
                 {tasks.length > 0 && (
                   <section className="stack" aria-labelledby="tasks-title">
                     <h2 className="h3" id="tasks-title">
@@ -151,7 +154,7 @@ export default function LessonPage({ id }: { id: string }) {
               <span className="caption">
                 {course.level} · {t("lesson.contents")}
               </span>
-              <b lang="en">{pick(course, "title")}</b>
+              <b lang="en">{courseText(course, "title")}</b>
             </div>
             {lessons.map((item) => {
               const open = hasAccess || item.is_free;
@@ -165,7 +168,7 @@ export default function LessonPage({ id }: { id: string }) {
                   aria-current={item.id === lesson.id ? "page" : undefined}
                 >
                   <Icon strokeWidth={1.75} />
-                  <span>{pick(item, "title")}</span>
+                  <span>{courseText(item, "title")}</span>
                   <span className="caption num">{item.minutes}′</span>
                 </Link>
               );

@@ -5,14 +5,16 @@ import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import { words } from "../lib/speech";
 import type { Submission, Task } from "../lib/types";
-import { errorText } from "../lib/util";
 import { Button, useToast } from "../ui";
+import { CLASS_MODE } from "../lib/classMode";
+import { focusStudentName, useSendErrorText } from "./StudentName";
 import { Feedback } from "./shared";
 
 export function WritingTask({ task, submission, onSubmitted }: { task: Task; submission?: Submission; onSubmitted: () => void }) {
   const { t } = useI18n();
   const { profile } = useAuth();
   const toast = useToast();
+  const sendErrorText = useSendErrorText();
   const [editingChoice, setEditing] = useState<boolean | null>(null);
   const editing = editingChoice ?? !submission;
   // Until the student types, the draft is their previous answer (which may load late).
@@ -25,14 +27,19 @@ export function WritingTask({ task, submission, onSubmitted }: { task: Task; sub
 
   const submit = async () => {
     if (!profile) return;
+    if (CLASS_MODE && !profile.full_name.trim()) {
+      toast(t("class.nameFirst"), true);
+      focusStudentName();
+      return;
+    }
     setSending(true);
     try {
       await backend.submitTask(profile.id, { task, answer: { text: text.trim() }, auto_score: null });
-      toast(t("task.sent"));
+      toast(t(CLASS_MODE ? "class.sent" : "task.sent"));
       setEditing(false);
       onSubmitted();
     } catch (error) {
-      toast(errorText(error), true);
+      toast(sendErrorText(error), true);
     } finally {
       setSending(false);
     }

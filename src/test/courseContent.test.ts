@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { seedCourses, seedPlans } from "../data/seed";
 import { signupPasswordIsValid } from "../lib/password";
 import { createDemoBackend } from "../lib/demoBackend";
-import { elementaryA2Course, elementaryA2Sections } from "../data/elementaryA2";
+import { renderToStaticMarkup } from "react-dom/server";
+import { AMERICAN_SLUG, americanCourse, courseUnitSections, elementaryA2Course, elementaryA2Sections } from "../data/elementaryA2";
+import { RichText } from "../lib/richtext";
 
 describe("pre-intermediate content", () => {
   it("publishes 18 ordered lessons with valid task relationships", () => {
@@ -52,7 +54,7 @@ describe("pre-intermediate content", () => {
     const updated = JSON.parse(localStorage.getItem('ec-demo-db')!);
     expect(updated.payments).toEqual(stored.payments);
     expect(updated.submissions).toEqual(stored.submissions);
-    expect(updated.version).toBe(8);
+    expect(updated.version).toBe(9);
   });
 });
 
@@ -82,7 +84,7 @@ describe("Elementary A2", () => {
     expect(result.submissions).toEqual(stored.submissions);
     expect(result.payments).toEqual(stored.payments);
     expect(result.results).toEqual(stored.results);
-    expect(result.version).toBe(8);
+    expect(result.version).toBe(9);
     createDemoBackend();
     expect((await upgraded.getCourse("elementary-a2"))!.lessons).toHaveLength(32);
   });
@@ -99,7 +101,7 @@ describe("Elementary A2", () => {
     expect((await api.getLesson(lessons[1].id))?.materials).toBeNull();
     expect(elementaryA2Course.lessons.filter((lesson) =>
       lesson.tasks.some((task) => task.kind === "writing"),
-    )).toHaveLength(8);
+    )).toHaveLength(9);
     const allIds = seedCourses.flatMap((course) => [course.id, ...course.lessons.flatMap((lesson) => [lesson.id, ...lesson.tasks.map((task) => task.id)])]);
     expect(new Set(allIds).size).toBe(allIds.length);
   });
@@ -125,5 +127,66 @@ describe("Elementary A2", () => {
     expect(await upgraded.currentUserId()).toBe(user);
     expect((await upgraded.getProgress(user)).completed).toContain(course.lessons[0].id);
     expect((await upgraded.getCourse(elementaryA2Course.slug))?.lessons).toHaveLength(32);
+  });
+});
+
+describe("British Unit 7 and the American course", () => {
+  const unit7 = elementaryA2Course.lessons.filter((lesson) => lesson.sort >= 25 && lesson.sort <= 28);
+
+  it("teaches Travel and transport in Elementary Unit 7, with lesson 7.2 on the past simple negative", () => {
+    expect(courseUnitSections[elementaryA2Course.slug][6].title.en).toBe("Unit 7 · Travel and transport");
+    expect(unit7.map((lesson) => lesson.title_en)).toEqual([
+      "7.1 Getting there", "7.2 It wasn't a quiet holiday", "7.3 Checking in and out", "7.4 Review and use it",
+    ]);
+    const lesson = unit7[1];
+    expect(lesson.tasks.map((task) => [task.kind, task.title_en])).toEqual([
+      ["vocabulary", "Key words"], ["quiz", "Reading check"], ["quiz", "Quick check"], ["pronunciation", "Listen and speak"], ["writing", "Put it into writing"],
+    ]);
+    for (const body of [lesson.materials.body, lesson.materials.body_kk, lesson.materials.body_en]) {
+      expect(body).toContain("https://www.newsinlevels.com/products/too-many-tourists-in-norway-level-1/");
+      expect(body).toContain("**didn't enjoy**");
+    }
+  });
+
+  it("moves Clothes and shopping to a separate American English course", () => {
+    expect(americanCourse.slug).toBe(AMERICAN_SLUG);
+    expect(americanCourse.lessons.map((lesson) => lesson.title_en)).toEqual([
+      "7.1 What are they wearing?", "7.2 Usually and today", "7.3 Finding the right size", "7.4 Review and use it",
+    ]);
+    expect(courseUnitSections[AMERICAN_SLUG][0].title.en).toBe("Unit 7 · Clothes and shopping");
+    expect(elementaryA2Course.lessons.some((lesson) => lesson.title_en.includes("What are they wearing?"))).toBe(false);
+  });
+
+  it("upgrades a v8 store: replaces Unit 7, adds the American course, and keeps saved work", async () => {
+    localStorage.clear();
+    const api = createDemoBackend({ classMode: true });
+    const user = (await api.currentUserId())!;
+    await api.completeLesson(user, unit7[0].id);
+    const stored = JSON.parse(localStorage.getItem("ec-demo-db")!);
+    const old = (title: string) => ({ ...stored.lessons.find((lesson: { id: string }) => lesson.id === unit7[0].id), title, title_en: "7.1 What are they wearing?" });
+    stored.version = 8;
+    stored.courses = stored.courses.filter((course: { id: string }) => course.id !== americanCourse.id);
+    const americanIds = new Set(americanCourse.lessons.map((lesson) => lesson.id));
+    stored.lessons = stored.lessons.filter((lesson: { id: string }) => !americanIds.has(lesson.id))
+      .map((lesson: { id: string }) => lesson.id === unit7[0].id ? old("7.1 Во что они одеты?") : lesson);
+    stored.tasks = stored.tasks.filter((task: { lesson_id: string }) => !americanIds.has(task.lesson_id));
+    stored.materials = stored.materials.filter((material: { lesson_id: string }) => !americanIds.has(material.lesson_id));
+    localStorage.setItem("ec-demo-db", JSON.stringify(stored));
+
+    const upgraded = createDemoBackend({ classMode: true });
+    const elementary = (await upgraded.getCourse(elementaryA2Course.slug))!;
+    expect(elementary.lessons).toHaveLength(32);
+    expect(elementary.lessons[24].title_en).toBe("7.1 Getting there");
+    expect((await upgraded.getLesson(unit7[1].id))!.tasks).toHaveLength(5);
+    expect((await upgraded.getCourse(AMERICAN_SLUG))!.lessons).toHaveLength(4);
+    expect((await upgraded.getProgress(user)).completed).toContain(unit7[0].id);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(9);
+  });
+
+  it("renders https links in lesson text and leaves other links as text", () => {
+    const html = renderToStaticMarkup(RichText({ text: "Read [Level 1](https://example.com/a) or [this](javascript:alert(1))." }));
+    expect(html).toContain('<a href="https://example.com/a" target="_blank" rel="noopener noreferrer">Level 1</a>');
+    expect(html).not.toContain("javascript:alert(1)\"");
+    expect(html).toContain("[this](javascript:alert(1))");
   });
 });

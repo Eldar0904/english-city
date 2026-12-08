@@ -3,6 +3,7 @@ import { BookOpen, House, LogIn, LogOut, Menu, Search, ShieldCheck, Tags, UserRo
 import { backend } from "./lib/backend";
 import { resetDemo } from "./lib/demoBackend";
 import { useAuth } from "./lib/auth";
+import { CLASS_MODE } from "./lib/classMode";
 import { useI18n } from "./lib/i18n";
 import { Link, navigate, useLocation } from "./lib/router";
 import { Avatar, Button, IconButton, Logo } from "./ui";
@@ -26,7 +27,7 @@ export function LocaleSwitch() {
 
 export function DemoBar() {
   const { t } = useI18n();
-  if (backend.mode !== "demo") return null;
+  if (backend.mode !== "demo" || CLASS_MODE) return null;
   return (
     <div className="demo-bar">
       <span>{t("demo.banner")}</span>
@@ -162,7 +163,14 @@ export function AppShell({
           <div className="topbar-actions">
             <LocaleSwitch />
             <span className="topbar-divider" aria-hidden="true" />
-            {profile ? (
+            {CLASS_MODE ? (
+              profile?.full_name ? (
+                <span className="user-chip">
+                  <Avatar name={profile.full_name} />
+                  <span className="user-chip-name">{profile.full_name}</span>
+                </span>
+              ) : null
+            ) : profile ? (
               <Link to="/account" className="user-chip" aria-label={t("nav.account")}>
                 <Avatar name={profile.full_name || profile.email} />
                 <span className="user-chip-name">{profile.full_name || profile.email}</span>
@@ -186,12 +194,28 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   const { t, date } = useI18n();
   const { profile, isAdmin, hasAccess, accessUntil } = useAuth();
 
+  const learn: NavItem[] = [
+    { to: "/", label: t("nav.home"), icon: House, exact: true },
+    { to: "/courses", label: t("nav.courses"), icon: BookOpen },
+  ];
+  if (CLASS_MODE)
+    return (
+      <AppShell home="/" sections={[{ label: t("nav.learn"), items: learn }]} search>
+        {children}
+        <footer className="site-footer">
+          <span>© {new Date().getFullYear()} English City</span>
+          <nav aria-label={t("nav.footer")}>
+            <Link to="/courses">{t("nav.courses")}</Link>
+          </nav>
+        </footer>
+      </AppShell>
+    );
+
   const sections: NavSection[] = [
     {
       label: t("nav.learn"),
       items: [
-        { to: "/", label: t("nav.home"), icon: House, exact: true },
-        { to: "/courses", label: t("nav.courses"), icon: BookOpen },
+        ...learn,
         { to: "/pricing", label: t("nav.pricing"), icon: Tags },
         ...(profile ? [{ to: "/account", label: t("nav.account"), icon: UserRound }] : []),
         ...(isAdmin ? [{ to: "/admin", label: t("nav.admin"), icon: ShieldCheck }] : []),

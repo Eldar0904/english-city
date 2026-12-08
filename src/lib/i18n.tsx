@@ -63,6 +63,13 @@ function useI18nValue() {
       const local = locale === "ru" ? undefined : record[`${field}_${locale}`];
       return String(typeof local === "string" && local.trim() ? local : record[field] ?? "");
     };
+    /** Course content (course and lesson titles, descriptions, instructions, tasks) is always in English;
+     * only the interface follows the chosen language.
+     * Falls back to the localized field when a lesson has no English version. */
+    const courseText = <T extends object>(item: T, field: keyof T & string) => {
+      const english = (item as Record<string, unknown>)[`${field}_en`];
+      return typeof english === "string" && english.trim() ? english : pick(item, field);
+    };
     const date = (iso: string | null | undefined, withTime = false) => {
       if (!iso) return "";
       const value = new Date(iso);
@@ -76,7 +83,7 @@ function useI18nValue() {
       return time ? `${day}, ${time}` : day;
     };
     const price = (amount: number) => `${new Intl.NumberFormat(locale === "en" ? "en-US" : "ru-RU").format(amount)}${NBSP}₸`;
-    return { locale, setLocale, t, tn, pick, date, price };
+    return { locale, setLocale, t, tn, pick, courseText, date, price };
   }, [locale, setLocale]);
 }
 

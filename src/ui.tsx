@@ -337,7 +337,7 @@ export function CourseCover({ course, className = "course-media" }: { course: Pi
 }
 
 export function CourseCard({ course }: { course: CourseSummary }) {
-  const { t, tn, pick } = useI18n();
+  const { t, tn, courseText } = useI18n();
   const meta = CATEGORY_META[course.category];
   return (
     <Link to={`/courses/${course.slug}`} className="course-card">
@@ -349,9 +349,9 @@ export function CourseCard({ course }: { course: CourseSummary }) {
         {meta.label}
       </Badge>
       <h3 className="course-title" lang="en">
-        {pick(course, "title")}
+        {courseText(course, "title")}
       </h3>
-      <p className="course-sub">{pick(course, "subtitle")}</p>
+      <p className="course-sub">{courseText(course, "subtitle")}</p>
       <div className="course-meta">
         <span>
           <PlayCircle strokeWidth={1.75} />

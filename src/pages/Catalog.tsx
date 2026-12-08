@@ -8,7 +8,7 @@ import { useAsync } from "../lib/useAsync";
 import { CATEGORY_META, CourseCard, Empty, ErrorState, Loading, Tabs } from "../ui";
 
 export default function Catalog() {
-  const { t, tn, pick } = useI18n();
+  const { t, tn, pick, courseText } = useI18n();
   const { query } = useLocation();
   const q = (query.get("q") ?? "").trim().toLowerCase();
   const { data, error, loading, reload } = useAsync(() => backend.listCourses(), []);
@@ -19,7 +19,7 @@ export default function Catalog() {
     (course) =>
       (level === "all" || course.level === level) &&
       (category === "all" || course.category === category) &&
-      (!q || [pick(course, "title"), pick(course, "subtitle"), course.title, CATEGORY_META[course.category].label].some((text) => text.toLowerCase().includes(q))),
+      (!q || [courseText(course, "title"), courseText(course, "subtitle"), pick(course, "title"), pick(course, "subtitle"), CATEGORY_META[course.category].label].some((text) => text.toLowerCase().includes(q))),
   );
   const levels = LEVELS.filter((l) => data?.some((course) => course.level === l));
   const categories = CATEGORIES.filter((c) => data?.some((course) => course.category === c));

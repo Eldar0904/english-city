@@ -1,7 +1,7 @@
 // Demo mode: the whole school in the browser's localStorage, used when
 // Supabase keys aren't configured. Mirrors the rules the database enforces.
 import { seedCourses, seedPaymentSettings, seedPlans } from "../data/seed";
-import { elementaryA2Course } from "../data/elementaryA2";
+import { americanCourse, elementaryA2Course } from "../data/elementaryA2";
 import { signupPasswordIsValid } from "./password";
 import type { Backend } from "./backend";
 import type {
@@ -39,7 +39,7 @@ type DB = {
 
 const DB_KEY = "ec-demo-db";
 const SESSION_KEY = "ec-demo-session";
-const VERSION = 8;
+const VERSION = 9;
 export const DEMO_ADMIN_ID = "demo-admin";
 export const DEMO_STUDENT_ID = "demo-student";
 
@@ -177,6 +177,24 @@ function load(): DB {
           if (!parsed.materials.some((existing) => existing.lesson_id === lesson.id)) parsed.materials.push(materials);
           for (const task of tasks) if (!parsed.tasks.some((existing) => existing.id === task.id)) parsed.tasks.push(task);
         }
+        parsed.version = 8;
+      }
+      if (parsed.version === 8) {
+        // Elementary Unit 7 (lessons 25–28) becomes the British edition's Travel and transport;
+        // the old Clothes and shopping unit moves to the new American English course. Saved work is kept.
+        const replaced = clone(elementaryA2Course).lessons.filter((item) => item.sort >= 25 && item.sort <= 28);
+        const ids = new Set(replaced.map((lesson) => lesson.id));
+        parsed.lessons = parsed.lessons.filter((lesson) => !ids.has(lesson.id));
+        parsed.materials = parsed.materials.filter((material) => !ids.has(material.lesson_id));
+        parsed.tasks = parsed.tasks.filter((task) => !ids.has(task.lesson_id));
+        const { lessons: american, ...course } = clone(americanCourse);
+        if (!parsed.courses.some((existing) => existing.id === course.id)) parsed.courses.push(course);
+        for (const { materials, tasks, ...lesson } of [...replaced, ...american]) {
+          if (parsed.lessons.some((existing) => existing.id === lesson.id)) continue;
+          parsed.lessons.push(lesson);
+          parsed.materials.push(materials);
+          parsed.tasks.push(...tasks);
+        }
         parsed.version = VERSION;
         localStorage.setItem(DB_KEY, JSON.stringify(parsed));
         return parsed;
@@ -199,15 +217,47 @@ export function resetDemo() {
 
 export type DemoBackend = Backend & { demoSignIn(role: Role): Promise<void> };
 
-export function createDemoBackend(): DemoBackend {
+/** What a student sends to the teacher in class mode. */
+export type ClassSubmission = {
+  student: string;
+  course: string;
+  lesson: string;
+  task: string;
+  text?: string;
+  recordings: { phrase: string; score: number | null; audio: Blob }[];
+};
+
+export type DemoOptions = {
+  /** Class mode: a local student is signed in automatically and every published lesson is open. */
+  classMode?: boolean;
+  /** Called before a submission is saved; if it throws, nothing is saved. */
+  onSubmit?: (submission: ClassSubmission) => Promise<void>;
+};
+
+const CLASS_SESSION_KEY = "ec-class-student";
+
+export function createDemoBackend({ classMode = false, onSubmit }: DemoOptions = {}): DemoBackend {
   let db = load();
   const audio = new Map<string, Blob>();
   const listeners = new Set<() => void>();
+  // Class mode keeps its own student, separate from any old demo sign-in in this browser.
+  const sessionKey = classMode ? CLASS_SESSION_KEY : SESSION_KEY;
   let session: string | null = null;
   try {
-    session = localStorage.getItem(SESSION_KEY);
+    session = localStorage.getItem(sessionKey);
   } catch {
     session = null;
+  }
+  if (classMode && !db.users.some((user) => user.id === session && user.role === "student")) {
+    const student: DemoUser = { id: newId(), full_name: "", email: "", phone: "", role: "student", password: "", created_at: now() };
+    db.users.push(student);
+    session = student.id;
+    try {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      localStorage.setItem(sessionKey, student.id);
+    } catch {
+      /* in-memory only */
+    }
   }
 
   const save = () => {
@@ -220,8 +270,8 @@ export function createDemoBackend(): DemoBackend {
   const setSession = (userId: string | null) => {
     session = userId;
     try {
-      if (userId) localStorage.setItem(SESSION_KEY, userId);
-      else localStorage.removeItem(SESSION_KEY);
+      if (userId) localStorage.setItem(sessionKey, userId);
+      else localStorage.removeItem(sessionKey);
     } catch {
       /* in-memory session only */
     }
@@ -246,6 +296,7 @@ export function createDemoBackend(): DemoBackend {
     if (isAdmin()) return true;
     const course = db.courses.find((c) => c.id === lesson.course_id);
     if (!course?.is_published || !lesson.is_published) return false;
+    if (classMode) return true;
     return lesson.is_free || (session !== null && isActive(accessUntil(session)));
   };
   const grant = (studentId: string, days: number, note: string) => {
@@ -445,6 +496,24 @@ export function createDemoBackend(): DemoBackend {
       }
     },
     async submitTask(userId, { task, answer, auto_score }) {
+      if (onSubmit) {
+        const lesson = db.lessons.find((l) => l.id === task.lesson_id);
+        const course = lesson && db.courses.find((c) => c.id === lesson.course_id);
+        const english = (item: { title: string; title_en: string } | undefined) => item?.title_en || item?.title || "";
+        const recordings = (answer.items ?? []).map((item) => {
+          const blob = audio.get(item.audio_path);
+          if (!blob) throw new Error("Recording not found. Please record it again.");
+          return { phrase: item.text, score: item.score, audio: blob };
+        });
+        await onSubmit({
+          student: me()?.full_name.trim() ?? "",
+          course: english(course),
+          lesson: english(lesson),
+          task: english(task),
+          text: answer.text,
+          recordings,
+        });
+      }
       const existing = db.submissions.find((s) => s.student_id === userId && s.task_id === task.id);
       const base = {
         answer,

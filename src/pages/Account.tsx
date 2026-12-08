@@ -13,7 +13,7 @@ import { Badge, Button, CourseCover, Empty, ErrorState, Field, Loading, Progress
 const PAYMENT_TONE: Record<PaymentStatus, Tone> = { pending: "warning", approved: "success", rejected: "danger" };
 
 export default function Account() {
-  const { t, tn, pick, date, price } = useI18n();
+  const { t, tn, pick, courseText, date, price } = useI18n();
   const { profile, ready, accessUntil, isAdmin } = useAuth();
 
   useEffect(() => {
@@ -74,7 +74,7 @@ export default function Account() {
                       <CourseCover course={course} className="mini-cover" />
                       <div className="stack-sm" style={{ flex: 1, minWidth: 0 }}>
                         <b lang="en">
-                          {pick(course, "title")} · {course.level}
+                          {courseText(course, "title")} · {course.level}
                         </b>
                         <ProgressBar value={done} max={total} label={t("course.progress")} valueText={`${done}/${total}`} />
                       </div>
@@ -105,9 +105,9 @@ export default function Account() {
                             <Icon strokeWidth={1.75} />
                           </span>
                           <div className="task-head-text">
-                            <b>{(submission.task && pick(submission.task, "title")) || t(`task.kind.${submission.kind}`)}</b>
+                            <b>{(submission.task && courseText(submission.task, "title")) || t(`task.kind.${submission.kind}`)}</b>
                             <span className="meta">
-                              {submission.lesson?.course && pick(submission.lesson.course, "title")} · {submission.lesson && pick(submission.lesson, "title")}
+                              {submission.lesson?.course && courseText(submission.lesson.course, "title")} · {submission.lesson && courseText(submission.lesson, "title")}
                             </span>
                           </div>
                           <Button size="sm" variant="ghost" to={`/lessons/${submission.lesson_id}`}>

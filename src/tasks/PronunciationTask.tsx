@@ -6,8 +6,9 @@ import { useI18n } from "../lib/i18n";
 import { bestMatch, canRecognize, canRecord, canSpeak, comparePhrase, speak, stopSpeaking, type WordMark } from "../lib/speech";
 import type { PhraseAttempt, Submission, Task } from "../lib/types";
 import { useRecorder } from "../lib/useRecorder";
-import { errorText } from "../lib/util";
 import { Badge, Button, Notice, useToast } from "../ui";
+import { CLASS_MODE } from "../lib/classMode";
+import { focusStudentName, useSendErrorText } from "./StudentName";
 import { Feedback, StoredAudio } from "./shared";
 
 type Attempt = { blob: Blob; url: string; transcript: string; score: number | null; marks: WordMark[] | null };
@@ -30,9 +31,10 @@ export function MarkedPhrase({ marks }: { marks: WordMark[] }) {
 }
 
 export function PronunciationTask({ task, submission, onSubmitted }: { task: Task; submission?: Submission; onSubmitted: () => void }) {
-  const { t, pick } = useI18n();
+  const { t, courseText } = useI18n();
   const { profile } = useAuth();
   const toast = useToast();
+  const sendErrorText = useSendErrorText();
   const phrases = task.data.phrases ?? [];
   const recognize = canRecognize();
   const recorder = useRecorder({ recognize });
@@ -88,6 +90,11 @@ export function PronunciationTask({ task, submission, onSubmitted }: { task: Tas
 
   const submit = async () => {
     if (!profile) return;
+    if (CLASS_MODE && !profile.full_name.trim()) {
+      toast(t("class.nameFirst"), true);
+      focusStudentName();
+      return;
+    }
     setSending(true);
     try {
       const items: PhraseAttempt[] = [];
@@ -103,11 +110,11 @@ export function PronunciationTask({ task, submission, onSubmitted }: { task: Tas
       const scores = items.map((item) => item.score).filter((score): score is number => score !== null);
       const auto = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
       await backend.submitTask(profile.id, { task, answer: { items }, auto_score: auto });
-      toast(t("task.sent"));
+      toast(t(CLASS_MODE ? "class.sent" : "task.sent"));
       setEditing(false);
       onSubmitted();
     } catch (error) {
-      toast(errorText(error), true);
+      toast(sendErrorText(error), true);
     } finally {
       setSending(false);
     }
@@ -161,7 +168,7 @@ export function PronunciationTask({ task, submission, onSubmitted }: { task: Tas
                 {attempt?.marks ? <MarkedPhrase marks={attempt.marks} /> : phrase.text}
               </p>
             </div>
-            {pick(phrase, "hint") && <p className="phrase-hint">{pick(phrase, "hint")}</p>}
+            {courseText(phrase, "hint") && <p className="phrase-hint">{courseText(phrase, "hint")}</p>}
             <div className="phrase-actions">
               <Button
                 size="sm"

@@ -1,5 +1,6 @@
 import type { QuizQuestion } from "../lib/types.ts";
-import { elementaryA2Units7to8 } from "./elementaryA2Units7to8.ts";
+import { outdoorsUnit } from "./elementaryA2Units7to8.ts";
+import { britishUnit7 } from "./britishUnit7.ts";
 
 export type LocalText = { en: string; kk: string; ru: string };
 type Word = [term: string, kazakh: string, russian: string, example: string];
@@ -12,6 +13,12 @@ type Lesson = {
   words: Word[];
   speak: string[];
   quiz: QuizQuestion[];
+  /** Extra sections shown before the example, such as a warm-up or a reading link. */
+  intro?: { heading: LocalText; text: LocalText }[];
+  /** A comprehension check on a reading, shown before the grammar quiz. */
+  reading?: QuizQuestion[];
+  /** A writing task inside the lesson, sent to the teacher. */
+  writing?: { prompt: LocalText; checklist: string[] };
 };
 export type Unit = {
   title: LocalText;
@@ -288,5 +295,6 @@ export const elementaryA2Units: Unit[] = [
       q("Can I have a ___ of water?", ["bottle", "bread", "tomato"], 0), q("Which sentence recommends a dish?", ["The menu is on the table.", "Try the pumpkin soup.", "I sat near the door."], 1),
     ],
   },
-  ...elementaryA2Units7to8,
+  britishUnit7,
+  outdoorsUnit,
 ];
