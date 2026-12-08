@@ -100,7 +100,11 @@ function buildUnitLessons(units: Unit[], ids: IdPlan, firstUnitNumber = 1, tests
     const number = firstUnitNumber + unitIndex;
     const first = next;
     const review = unit.lessons.length + 1;
-    next += review;
+    const extra = unit.extraKeys ?? [];
+    const sequential = unit.lessons.length - extra.length;
+    // Lessons take the next free keys; lessons added later take their extra keys; the review takes the key after the sequential ones.
+    const keyOf = (index: number) => index < sequential ? first + index : extra[index - sequential];
+    next += sequential + 1;
     const unitLessons = [
       ...unit.lessons.map((item, index) => {
         const vocabulary = task("vocabulary", labels.vocabulary, labels.vocabularyPrompt, { words: words(item.words) });
@@ -116,7 +120,7 @@ function buildUnitLessons(units: Unit[], ids: IdPlan, firstUnitNumber = 1, tests
               ...(item.writing ? [task("writing", labels.writing, item.writing.prompt, { min_words: 30, max_words: 90, checklist: item.writing.checklist })] : []),
             ]
           : [vocabulary, speaking, quiz];
-        return makeLesson(first + index, numberedTitle(`${number}.${index + 1}`, item.title), item.goal, item.intro ? 45 : 25,
+        return makeLesson(keyOf(index), numberedTitle(`${number}.${index + 1}`, item.title), item.goal, item.intro ? 45 : 25,
           (locale) => [
             ...(item.intro ?? []).flatMap((section) => [`## ${section.heading[locale]}`, section.text[locale]]),
             `## ${labels.model[locale]}`, cases(item.model),
@@ -126,7 +130,7 @@ function buildUnitLessons(units: Unit[], ids: IdPlan, firstUnitNumber = 1, tests
           activities,
         );
       }),
-      makeLesson(first + review - 1, numberedTitle(`${number}.${review}`, labels.review), unit.outcome, 30,
+      makeLesson(first + sequential, numberedTitle(`${number}.${review}`, labels.review), unit.outcome, 30,
         (locale) => [
           `## ${labels.language[locale]}`,
           cases(unit.lessons.map((item) => item.rule[locale])),
@@ -171,9 +175,9 @@ export const elementaryA2Course: SeedCourse = {
   subtitle: "Английский для повседневных ситуаций · Разделы 1–12",
   subtitle_kk: "Күнделікті өмірге арналған ағылшын тілі · 1–12-бөлім",
   subtitle_en: "English for everyday situations · Units 1–12",
-  description: "Научитесь знакомиться, рассказывать о привычках, общаться на работе и учёбе, спрашивать дорогу, рассказывать о поездках и заказывать еду. В каждом разделе есть разговорная практика и итоговое задание.",
-  description_kk: "Танысуды, күн тәртібі туралы айтуды, жұмыс пен оқу жайлы сөйлесуді, жол сұрауды, сапарды әңгімелеуді және тағамға тапсырыс беруді үйренесіз. Әр бөлімде айтылым жаттығуы мен қорытынды тапсырма бар.",
-  description_en: "Introduce yourself, describe your routines, talk about work and study, ask for directions, tell travel stories, order food, shop for clothes, plan a day outdoors, talk about health and sport, and make plans and predictions. Each unit includes speaking practice and a checkpoint, with progress, skills, mid-course and end-of-course tests.",
+  description: "Научитесь знакомиться, рассказывать о привычках, общаться на работе и учёбе, спрашивать дорогу, рассказывать о поездках, досуге и событиях жизни и заказывать еду. В каждом разделе есть разговорная практика и итоговое задание.",
+  description_kk: "Танысуды, күн тәртібі туралы айтуды, жұмыс пен оқу жайлы сөйлесуді, жол сұрауды, сапарды, бос уақыт пен өмір оқиғаларын әңгімелеуді және тағамға тапсырыс беруді үйренесіз. Әр бөлімде айтылым жаттығуы мен қорытынды тапсырма бар.",
+  description_en: "Introduce yourself, describe your routines, talk about work and study, ask for directions, tell travel stories, talk about entertainment and life stories, order food, shop for clothes, plan a day outdoors, talk about health and sport, and make plans and predictions. Each unit includes speaking practice and a checkpoint, with progress, skills, mid-course and end-of-course tests.",
   level: "A2", category: "general", glyph: "general",
   cover_url: "/images/english-city/elementary-a2.webp", is_published: true, sort: 25, lessons,
 };

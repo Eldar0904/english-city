@@ -1,4 +1,5 @@
 import type { QuizQuestion } from "../lib/types.ts";
+import { britishUnit6 } from "./britishUnit6.ts";
 import { britishUnit7 } from "./britishUnit7.ts";
 import { britishUnit8 } from "./britishUnit8.ts";
 import { britishUnit9 } from "./britishUnit9.ts";
@@ -33,6 +34,8 @@ export type Unit = {
   /** Three lessons, or four when the book has a separate Café Hub lesson; a review lesson follows. */
   lessons: [Lesson, Lesson, Lesson] | [Lesson, Lesson, Lesson, Lesson];
   checkpoint: QuizQuestion[];
+  /** Ids for lessons added after the unit was first published: the last lessons before the review take them, so later ids stay the same. */
+  extraKeys?: number[];
 };
 
 const t = (en: string, kk: string, ru: string): LocalText => ({ en, kk, ru });
@@ -257,49 +260,7 @@ export const elementaryA2Units: Unit[] = [
       q("I stayed inside ___ it rained.", ["because", "so", "or"], 0), q("I didn’t ___ the museum yesterday.", ["visited", "visit", "visits"], 1),
     ],
   },
-  {
-    title: t("Food and meals", "Тағам және ас ішу", "Еда и приёмы пищи"),
-    outcome: t("Talk about ingredients, order a meal, and write a short review.", "Құрамын айтып, асқа тапсырыс беріңіз және қысқа пікір жазыңыз.", "Расскажите об ингредиентах, закажите блюдо и напишите короткий отзыв."),
-    writing: t("Write a short review of a real or imaginary restaurant. Say what you ordered, describe the food, and recommend one dish to a friend.", "Нақты не ойдан шығарылған мейрамхана туралы қысқа пікір жазыңыз. Не алғаныңызды айтып, тағамды сипаттаңыз және досыңызға бір тағам ұсыныңыз.", "Напишите короткий отзыв о настоящем или вымышленном ресторане. Расскажите, что заказали, опишите еду и порекомендуйте другу одно блюдо."),
-    writingModel: "I went to a small café near the station. I ordered a bowl of soup and some bread. The soup was hot and fresh. My friend liked the salad, too. Try the soup if you visit.",
-    checklist: ["Name two items you ordered.", "Use one adjective to describe a dish.", "Give one recommendation."],
-    lessons: [
-      {
-        title: t("What’s in the kitchen?", "Асүйде не бар?", "Что есть на кухне?"),
-        goal: t("Sort food into count and noncount nouns and ask what is available.", "Тағам атауларын саналатын және саналмайтын зат есімдерге бөліп, не барын сұраңыз.", "Различайте исчисляемые и неисчисляемые названия продуктов и спрашивайте, что есть."),
-        rule: t("Use a or an for one countable item: an egg. Use some with plurals or noncount nouns in positive statements. Any is common in questions and negatives. Some is also common in polite requests: Can I have some water?", "Бір саналатын зат үшін a немесе an айтыңыз: an egg. Болымды сөйлемде көпше және саналмайтын зат есімдермен some, сұрақ пен болымсыз сөйлемде көбіне any қолданылады. Сыпайы өтініште some де айтылады.", "С одним исчисляемым предметом используйте a или an. В утверждениях с множественным числом и неисчисляемыми словами употребляйте some. Any часто стоит в вопросах и отрицаниях; some употребляется и в вежливой просьбе."),
-        tryIt: t("Make a list for lunch. Say what you have and ask about two things you need.", "Түскі асқа тізім жасаңыз. Не барын айтып, қажет екі зат туралы сұраңыз.", "Составьте список на обед. Скажите, что у вас уже есть, и спросите о двух нужных продуктах."),
-        model: ["We have some bread and an egg. Do we have any tomatoes?", "No, we don’t have any. Can I have some water before we go shopping?"],
-        words: [["egg", "жұмыртқа", "яйцо", "I need an egg."], ["bread", "нан", "хлеб", "We have some bread."], ["rice", "күріш", "рис", "Do we have any rice?"], ["tomato", "қызанақ", "помидор", "There are three tomatoes."]],
-        speak: ["We have some bread and an egg.", "Do we have any tomatoes?"],
-        quiz: [q("I need ___ egg.", ["a", "an", "any"], 1), q("We don’t have ___ rice.", ["a", "an", "any"], 2), q("Which word is usually noncount here?", ["Bread", "Egg", "Tomato"], 0)],
-      },
-      {
-        title: t("Enough for four people", "Төрт адамға жететін ас", "Хватит на четверых"),
-        goal: t("Ask about quantities and use containers to measure food.", "Мөлшерін сұрап, азықты ыдыс не өлшем бірлігімен айтыңыз.", "Спросите о количестве и назовите продукты с единицами измерения."),
-        rule: t("Ask How many? about plural countable items and How much? about noncount nouns. A lot of works with both. Use a bottle of water or a bag of rice to count packages.", "Көпше саналатын затпен How many?, саналмайтын затпен How much? сұрағын қойыңыз. A lot of екі түрімен де қолданылады. Ыдыс пен қаптаманы a bottle of water немесе a bag of rice деп санауға болады.", "С исчисляемыми словами во множественном числе спрашивайте How many?, с неисчисляемыми — How much? A lot of подходит для обоих типов. Чтобы посчитать упаковки, скажите a bottle of water или a bag of rice."),
-        tryIt: t("Plan dinner for four. Ask about two quantities, then give a shopping list with at least two containers.", "Төрт адамға кешкі ас жоспарлаңыз. Екі мөлшерді сұрап, кемінде екі қаптамасы бар тізім жасаңыз.", "Спланируйте ужин на четверых. Задайте два вопроса о количестве и составьте список покупок минимум с двумя упаковками."),
-        model: ["How many apples do we need? — Four.", "How much juice do we have? — Not much. Let’s buy two bottles of juice and a bag of rice."],
-        words: [["a bottle of", "бір бөтелке", "бутылка", "We need two bottles of juice."], ["a bag of", "бір қап", "пакет", "Buy a bag of rice."], ["a bowl of", "бір тостаған", "миска", "I’d like a bowl of soup."], ["enough", "жеткілікті", "достаточно", "There’s enough juice for everyone."]],
-        speak: ["How many apples do we need?", "We need two bottles of juice."],
-        quiz: [q("How ___ rice do we need?", ["many", "a lot", "much"], 2), q("How ___ apples do you want?", ["many", "much", "a"], 0), q("Choose the natural phrase.", ["two juices of bottle", "two bottles of juice", "two bottle juice"], 1)],
-      },
-      {
-        title: t("From a recipe to an order", "Ас дайындау және тапсырыс беру", "От рецепта к заказу"),
-        goal: t("Explain a short recipe and order food politely.", "Қысқа рецептті түсіндіріп, сыпайы тапсырыс беріңіз.", "Объясните короткий рецепт и вежливо закажите еду."),
-        rule: t("Use a or an when you first mention one item, then the when the listener knows which item you mean. Use no article when talking about food in general. To order, use I’d like …, please.", "Бір затты алғаш атағанда a не an, кейін нақты қай зат екенін білеміз дегенде the қолданыңыз. Жалпы тағам түрі туралы айтқанда артикль қажет емес. Тапсырыс үшін I’d like …, please үлгісін айтыңыз.", "При первом упоминании одного предмета используйте a или an, а затем the, если уже ясно, о каком предмете речь. Говоря о продукте в целом, опускайте артикль. Для заказа используйте I’d like …, please."),
-        tryIt: t("Give three steps for making a simple dish. Then order it and a drink as if you were in a café.", "Қарапайым тағамның үш қадамын айтыңыз. Кейін дәмханада отырғандай сол тағам мен сусынға тапсырыс беріңіз.", "Назовите три шага приготовления простого блюда. Затем закажите блюдо и напиток, как в кафе."),
-        model: ["Take a tomato. Chop the tomato and put it in a bowl. Add some cheese.", "Server: Are you ready to order? — Yes. I’d like the tomato salad and some tea, please."],
-        words: [["chop", "турау", "нарезать", "Chop the tomato."], ["mix", "араластыру", "смешивать", "Mix the cheese and vegetables."], ["menu", "ас мәзірі", "меню", "Could I see the menu?"], ["order", "тапсырыс беру", "заказывать", "We’re ready to order."]],
-        speak: ["Chop the tomato and put it in a bowl.", "I’d like the salad and some tea, please."],
-        quiz: [q("Take a tomato. Then chop ___ tomato.", ["a", "an", "the"], 2), q("Choose the polite order.", ["I’d like the soup, please.", "Soup me.", "Have soup me, please."], 0), q("Which action uses a knife?", ["Mix the ingredients.", "Chop the tomato.", "Order tea."], 1)],
-      },
-    ],
-    checkpoint: [
-      q("Do you have ___ milk?", ["any", "an", "a"], 0), q("How ___ bowls do we need?", ["much", "many", "any"], 1), q("I bought a cake. ___ cake was delicious.", ["An", "Some", "The"], 2),
-      q("Can I have a ___ of water?", ["bottle", "bread", "tomato"], 0), q("Which sentence recommends a dish?", ["The menu is on the table.", "Try the pumpkin soup.", "I sat near the door."], 1),
-    ],
-  },
+  britishUnit6,
   britishUnit7,
   britishUnit8,
   britishUnit9,

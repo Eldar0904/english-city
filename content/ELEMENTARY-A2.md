@@ -9,7 +9,7 @@ The 32 English City lessons follow the first eight topic and grammar areas of Ma
 | 3. Work and study | Job interviews, requirements, question words and phone messages | A reply recommending an evening course |
 | 4. Homes and neighborhoods | Rooms, things to do nearby, landmarks and directions | Directions and a neighborhood description |
 | 5. Trips and travel stories | Transport, past questions and answers, hotel check-in | A short travel story |
-| 6. Food and meals | Count and noncount nouns, quantities, recipes and ordering | A restaurant review |
+| 6. That's entertainment *(British edition)* | Entertainment and like/love/hate + -ing, was/were with past time expressions, life events and the past simple with an original biography, suggestions for a night out | A message about a night out |
 | 7. Travel and transport *(British edition)* | Transport and could/couldn't, the past simple negative with a news article about tourism in Norway, hotel check-in and check-out | A message about a trip that didn't go to plan |
 | 8. Food and drink *(British edition)* | Countable and uncountable nouns with some/any, much/many/a lot of and containers, articles in recipes, ordering in a restaurant | An online restaurant review |
 | 9. Shopping *(British edition)* | Clothes and the present continuous, present simple vs present continuous, object pronouns with shops and services, shopping for clothes | A social media post |
@@ -20,6 +20,18 @@ Each unit has three 25-minute lessons and one 30-minute review with a quiz and a
 The demo inserts the new course on upgrade while retaining existing accounts, payments and progress. On a hosted Supabase project, apply the additive `20261122135336_elementary_a2_units_1_6.sql` migration. The existing subscription rules apply. To update the source seed after curriculum edits, run `npm run seed:sql`.
 
 Units 7–8 add eight original lessons (25–32). Use the additive units_7_8 migration for existing hosted databases. Existing lesson IDs, tasks and student work are preserved. This follows the same American Language Hub Level 1 syllabus as Units 1–6; it is not a reproduction of textbook exercises.
+
+## Unit 6: British edition
+
+Elementary Unit 6 now follows the British edition's **That's Entertainment** instead of the old Food and meals unit, which repeated British Unit 8 (Food and drink). It has four lessons and a review. Lessons 21–24 keep their ids, so saved work stays attached; lesson 6.4 is new and has key 54 (see `extraKeys` on the unit), so the ids of Units 7–12 don't move. The grammar and vocabulary match the book's Unit 6 wordlist and Progress Test, but every sentence and question is original.
+
+- **6.1 A night out:** places of entertainment, *love, like, enjoy, don't mind, hate* + -ing.
+- **6.2 Where were you last night?:** *was/were*, past time expressions (*yesterday, last, ago, in, on*), *be born*.
+- **6.3 Life stories:** life events and the past simple with common irregular verbs. It has an original reading ("A life in music", about an invented singer), a reading check and a writing task.
+- **6.4 What's on tonight?:** suggestions with *Why don't we …?, How about …?, Let's …*, accepting and refusing.
+- **6.5 Review:** unit check and a message about a night out.
+
+Progress test 6, the Units 4–6 skills test (a new listening, "planning a night out") and two mid-course questions were rewritten to match. Demo stores upgrade to version 16. On a hosted database, apply `20261208235000_british_unit_6.sql`.
 
 ## Unit 7: British edition, and the American English course
 
