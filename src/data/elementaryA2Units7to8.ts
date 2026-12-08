@@ -5,7 +5,7 @@ const t = (en: string, kk: string, ru: string): LocalText => ({ en, kk, ru });
 const q = (question: string, options: [string, string, string], correct: 0 | 1 | 2): QuizQuestion => ({ question, options, correct });
 
 // Original English City lessons following the published (American edition) syllabus topics.
-// Unit 7 here now lives in the American course; the Elementary course uses the British Unit 7 instead.
+// Both units now live in the American English course; the Elementary course uses the British Units 7 and 8 instead.
 export const elementaryA2Units7to8: Unit[] = [
   {
     title: t("Clothes and shopping", "Киім және сауда", "Одежда и покупки"),

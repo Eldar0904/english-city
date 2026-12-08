@@ -2401,172 +2401,278 @@ Hi Aliya! We went to Shymkent by train last week. We couldn''t get tickets for t
 Write a message to a friend about a real or imaginary trip. Say how you travelled, one thing you could do and one thing you couldn''t do, two things that didn''t go to plan, and something about your hotel. Finish with a good moment.') on conflict do nothing;
 insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Тест по разделу', 'Бөлім бойынша тест', 'Unit check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"I ___ sleep on the plane. It was too noisy.","options":["couldn''t","didn''t could","wasn''t"],"correct":0},{"question":"We ___ to the museum. It was closed.","options":["didn''t go","didn''t went","weren''t go"],"correct":0},{"question":"The hotel room ___ ready at two o''clock.","options":["weren''t","wasn''t","didn''t"],"correct":1},{"question":"We went to the island ___ ferry.","options":["on","by","with"],"correct":1},{"question":"You want to leave the hotel. What do you say?","options":["I have a booking, please.","I''d like to check out, please.","Could I check in?"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300281', '00000000-0000-4000-8000-000000003028', 1) on conflict do nothing;
 insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Напишите другу сообщение о настоящей или вымышленной поездке. Расскажите, как вы добирались, что смогли и что не смогли сделать, о двух вещах, которые пошли не по плану, и об отеле. Закончите хорошим моментом.', 'Нақты немесе ойдан шығарылған сапар туралы досыңызға хабарлама жазыңыз. Қалай барғаныңызды, не істей алғаныңызды және не істей алмағаныңызды, жоспар бойынша болмаған екі нәрсені және қонақүй туралы жазыңыз. Соңында бір жақсы сәтті айтыңыз.', 'Write a message to a friend about a real or imaginary trip. Say how you travelled, one thing you could do and one thing you couldn''t do, two things that didn''t go to plan, and something about your hotel. Finish with a good moment.', '{"min_words":20,"max_words":60,"checklist":["Say how you travelled.","Use could and couldn''t once each.","Use two past simple negatives: didn''t, wasn''t or weren''t."]}'::jsonb, '00000000-0000-4000-8000-000000300282', '00000000-0000-4000-8000-000000003028', 2) on conflict do nothing;
-insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003029', '00000000-0000-4000-8000-000000000500', 29, 25, '8.1 Где тише?', '8.1 Қай жер тынышырақ?', '8.1 Which place is quieter?', 'Сравните два места или природных ландшафта.', 'Табиғаттағы екі орынды салыстырыңыз.', 'Compare two landscapes or outdoor places.', false, true) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003029', '00000000-0000-4000-8000-000000000500', 29, 25, '8.1 I''m hungry!', '8.1 I''m hungry!', '8.1 I''m hungry!', 'Talk about the food you eat with countable and uncountable nouns, some and any.', 'Talk about the food you eat with countable and uncountable nouns, some and any.', 'Talk about the food you eat with countable and uncountable nouns, some and any.', false, true) on conflict do nothing;
 insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003029', '', '## Прочитайте пример
 
-- The lake is quieter than the city park.
-- The mountain trail is longer than the riverside path.
-- For me, the valley is more beautiful than the beach.
+- Ali: I''m hungry! Is there any food in the fridge?
+- Mira: There are some eggs and there''s some cheese, but there isn''t any bread.
+- Ali: Are there any tomatoes? — Mira: Yes, there are. Let''s make an omelette!
 
 ## Языковая подсказка
 
-Для сравнения двух предметов используйте сравнительную степень + than: colder than. К коротким прилагательным часто добавляют -er: big → bigger, busy → busier. С длинными используйте more: more beautiful than. Исключения: good → better, bad → worse. Не соединяйте more и -er: bigger, не more bigger.
+Countable nouns have a singular and a plural: an egg, two eggs, a tomato, some tomatoes. Uncountable nouns have no plural and no a/an: rice, cheese, butter, pasta, tea. Use some in positive sentences: There are some eggs. There''s some cheese. Use any in negatives and most questions: We haven''t got any rice. Are there any mushrooms? To offer or ask for something, use some: Would you like some tea? Can I have some water?
 
 ## Попробуйте сами
 
-Сравните знакомый парк и горную тропу. Составьте три сравнения о шуме, размере или красоте. Выберите место для спокойного отдыха.', '## Үлгіні оқыңыз
+Open your fridge or imagine it. Say three things that are there and two things that aren''t. Use some and any.', '## Үлгіні оқыңыз
 
-- The lake is quieter than the city park.
-- The mountain trail is longer than the riverside path.
-- For me, the valley is more beautiful than the beach.
-
-## Қолданатын тілдік үлгі
-
-Екі затты салыстыруда салыстырмалы шырай + than қолданылады: colder than. Көптеген қысқа сын есімге -er жалғанады: big → bigger, busy → busier. Ұзын сын есімнің алдына more қойылады: more beautiful than. Ерекше формалар: good → better, bad → worse. More bigger демеңіз: bigger деңіз.
-
-## Өзіңіз қолданып көріңіз
-
-Өзіңіз білетін саябақ пен тау соқпағын салыстырыңыз. Шу, көлем немесе әсемдік туралы үш салыстыру жасаңыз. Тыныш демалысқа бір орынды таңдаңыз.', '## Read the example
-
-- The lake is quieter than the city park.
-- The mountain trail is longer than the riverside path.
-- For me, the valley is more beautiful than the beach.
-
-## Language to use
-
-Use a comparative + than to compare two things: quieter than, colder than. For many short adjectives add -er; double the final consonant in big → bigger; change y in busy → busier. For longer adjectives use more: more beautiful than. Learn good → better and bad → worse. Do not combine more with -er: bigger, not more bigger.
-
-## Try it yourself
-
-Compare a park and a mountain trail you know. Make three comparisons about noise, size or beauty. Choose a place for a relaxing afternoon.') on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"lake","kk":"көл","ru":"озеро","example":"The lake is quieter than the park."},{"term":"valley","kk":"аңғар","ru":"долина","example":"The valley is wide and green."},{"term":"trail","kk":"соқпақ","ru":"тропа","example":"This trail is longer than that one."},{"term":"river","kk":"өзен","ru":"река","example":"The river is wider here."}]}'::jsonb, '00000000-0000-4000-8000-000000300291', '00000000-0000-4000-8000-000000003029', 1) on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"The lake is quieter than the park."},{"text":"This trail is longer than that one."},{"text":"The valley is more beautiful than the beach."}]}'::jsonb, '00000000-0000-4000-8000-000000300292', '00000000-0000-4000-8000-000000003029', 2) on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"This trail is ___ than the road.","options":["quiet","quieter","quietest"],"correct":1},{"question":"The valley is more beautiful ___ the car park.","options":["that","then","than"],"correct":2},{"question":"Which comparison is correct?","options":["This lake is bigger than that lake.","This lake is more bigger than that lake.","This lake is biggest than that lake."],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300293', '00000000-0000-4000-8000-000000003029', 3) on conflict do nothing;
-insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003030', '00000000-0000-4000-8000-000000000500', 30, 25, '8.2 Лучший день для прогулки', '8.2 Баруға ең қолайлы күн', '8.2 The best day to go', 'Используйте превосходную степень и расскажите о временах года и погоде.', 'Күшейтпелі салыстыру формаларын қолданып, жыл мезгілі мен ауа райы туралы айтыңыз.', 'Use superlatives and talk about seasons and weather.', false, true) on conflict do nothing;
-insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003030', '', '## Прочитайте пример
-
-- Of these three months, July is the hottest. October is the coldest.
-- For our group, spring is the best season for a picnic.
-- Yesterday it was windy. We walked carefully on the wet path.
-
-## Языковая подсказка
-
-Чтобы выделить один предмет из группы, используйте the + превосходную степень: the coldest day, the most beautiful place. Для коротких прилагательных часто используют -est, для длинных — most. Good → the best, bad → the worst. Два предмета: colder than; выбор из трёх и более: the coldest. Действие описывают наречием: walk slowly, drive carefully. Good → well: she swims well.
-
-## Попробуйте сами
-
-Выберите лучший сезон для отдыха на природе в вашем регионе. Назовите самый жаркий и самый холодный сезон, затем дайте один совет со словом carefully или slowly.', '## Үлгіні оқыңыз
-
-- Of these three months, July is the hottest. October is the coldest.
-- For our group, spring is the best season for a picnic.
-- Yesterday it was windy. We walked carefully on the wet path.
+- Ali: I''m hungry! Is there any food in the fridge?
+- Mira: There are some eggs and there''s some cheese, but there isn''t any bread.
+- Ali: Are there any tomatoes? — Mira: Yes, there are. Let''s make an omelette!
 
 ## Қолданатын тілдік үлгі
 
-Бір топтан ерекшелеу үшін the + ең жоғарғы шырай формасын қолданыңыз: the coldest day, the most beautiful place. Қысқа сын есімдерге көбіне -est, ұзындарына most қолданылады. Good → the best, bad → the worst. Екі затқа colder than, үш не одан көптің ішінен таңдауға the coldest қолданыңыз. Әрекетті үстеумен сипаттаңыз: walk slowly, drive carefully. Good → well: she swims well.
+Countable nouns have a singular and a plural: an egg, two eggs, a tomato, some tomatoes. Uncountable nouns have no plural and no a/an: rice, cheese, butter, pasta, tea. Use some in positive sentences: There are some eggs. There''s some cheese. Use any in negatives and most questions: We haven''t got any rice. Are there any mushrooms? To offer or ask for something, use some: Would you like some tea? Can I have some water?
 
 ## Өзіңіз қолданып көріңіз
 
-Өз өңіріңізде табиғатта демалуға ең жақсы мезгілді таңдаңыз. Ең ыстық және ең суық мезгілді атап, carefully не slowly сөзімен қауіпсіздікке қатысты бір нұсқау айтыңыз.', '## Read the example
+Open your fridge or imagine it. Say three things that are there and two things that aren''t. Use some and any.', '## Read the example
 
-- Of these three months, July is the hottest. October is the coldest.
-- For our group, spring is the best season for a picnic.
-- Yesterday it was windy. We walked carefully on the wet path.
-
-## Language to use
-
-Use the + superlative to choose one from a group: the coldest day, the most beautiful place. Add -est to many short adjectives; use most with longer ones. Good → the best; bad → the worst. Compare two with colder than; choose one from three or more with the coldest. Describe an action with an adverb: walk slowly, drive carefully. Good changes to well: she swims well.
-
-## Try it yourself
-
-Choose the best season for an outdoor activity in your area. Say which season is the hottest and the coldest, then give one safety instruction with carefully or slowly.') on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"sunny","kk":"күн ашық","ru":"солнечный","example":"It is sunny today."},{"term":"windy","kk":"желді","ru":"ветреный","example":"It was windy near the lake."},{"term":"season","kk":"жыл мезгілі","ru":"время года","example":"Spring is my favorite season."},{"term":"carefully","kk":"абайлап","ru":"осторожно","example":"Walk carefully on the wet path."}]}'::jsonb, '00000000-0000-4000-8000-000000300301', '00000000-0000-4000-8000-000000003030', 1) on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"Spring is the best season for a picnic."},{"text":"It was windy near the lake."},{"text":"We walked carefully on the wet path."}]}'::jsonb, '00000000-0000-4000-8000-000000300302', '00000000-0000-4000-8000-000000003030', 2) on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Of these three days, Monday is ___ coldest.","options":["the","a","than"],"correct":0},{"question":"This is the ___ beautiful place in the park.","options":["more","most","much"],"correct":1},{"question":"Choose the sentence with an adverb describing an action.","options":["The path is careful.","It is a slowly day.","We walked slowly."],"correct":2}]}'::jsonb, '00000000-0000-4000-8000-000000300303', '00000000-0000-4000-8000-000000003030', 3) on conflict do nothing;
-insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003031', '00000000-0000-4000-8000-000000000500', 31, 25, '8.3 Пойдём на природу?', '8.3 Табиғатқа шығайық па?', '8.3 Shall we go outdoors?', 'Спланируйте день на природе, пригласите друга и ответьте на приглашение.', 'Табиғаттағы демалысты жоспарлап, шақыру жасаңыз және оған жауап беріңіз.', 'Plan an outdoor day and make or respond to an invitation.', false, true) on conflict do nothing;
-insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003031', '', '## Прочитайте пример
-
-- We plan to walk around the lake. We need to take water and a warm jacket.
-- Let’s set off at nine. Can you pick me up near the station?
-- Would you like to join us? — I’d love to. / I’d love to, but I have to work.
-
-## Языковая подсказка
-
-После want, need, plan используйте to + начальную форму глагола: We need to take water. Set off означает отправиться в путь, pick up — забрать или поднять. С местоимением: pick it up. Приглашение: Would you like to join us? Согласие: I’d love to. Вежливый отказ: I’d love to, but I have to work. Возможность выражает can: We can visit the lake.
-
-## Попробуйте сами
-
-Спланируйте короткую прогулку в знакомом парке. Назовите две нужные вещи, договоритесь о времени встречи и пригласите друга. Потренируйте согласие и отказ.', '## Үлгіні оқыңыз
-
-- We plan to walk around the lake. We need to take water and a warm jacket.
-- Let’s set off at nine. Can you pick me up near the station?
-- Would you like to join us? — I’d love to. / I’d love to, but I have to work.
-
-## Қолданатын тілдік үлгі
-
-Want, need, plan етістіктерінен кейін to + негізгі етістік қолданыңыз: We need to take water. Set off — сапарға шығу, pick up — алып кету не жинап алу. Есімдікпен pick it up деңіз. Шақыру: Would you like to join us? Келісу: I’d love to. Сыпайы бас тарту: I’d love to, but I have to work. Мүмкіндікті can арқылы айтыңыз: We can visit the lake.
-
-## Өзіңіз қолданып көріңіз
-
-Таныс саябақта қысқа серуен жоспарлаңыз. Алатын екі затыңызды атап, кездесу уақытын келісіңіз және досыңызды шақырыңыз. Келісу мен бас тартуды жаттықтырыңыз.', '## Read the example
-
-- We plan to walk around the lake. We need to take water and a warm jacket.
-- Let’s set off at nine. Can you pick me up near the station?
-- Would you like to join us? — I’d love to. / I’d love to, but I have to work.
+- Ali: I''m hungry! Is there any food in the fridge?
+- Mira: There are some eggs and there''s some cheese, but there isn''t any bread.
+- Ali: Are there any tomatoes? — Mira: Yes, there are. Let''s make an omelette!
 
 ## Language to use
 
-After want, need and plan, use to + base verb: We plan to walk. We need to take water. Some verbs have a particle: set off means start a journey; pick up means collect. With a pronoun, say pick it up. Invite someone with Would you like to join us? Accept with I’d love to, or decline politely: I’d love to, but I have to work. These patterns use can for possibility: We can visit the lake.
+Countable nouns have a singular and a plural: an egg, two eggs, a tomato, some tomatoes. Uncountable nouns have no plural and no a/an: rice, cheese, butter, pasta, tea. Use some in positive sentences: There are some eggs. There''s some cheese. Use any in negatives and most questions: We haven''t got any rice. Are there any mushrooms? To offer or ask for something, use some: Would you like some tea? Can I have some water?
 
 ## Try it yourself
 
-Plan a short walk in a familiar park. Name two things you need to take, agree on a meeting time, and invite a friend. Practice accepting and declining.') on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"set off","kk":"жолға шығу","ru":"отправляться в путь","example":"We set off at nine."},{"term":"pick up","kk":"алып кету","ru":"забирать","example":"Can you pick me up?"},{"term":"join","kk":"қосылу","ru":"присоединяться","example":"Would you like to join us?"},{"term":"warm jacket","kk":"жылы күрте","ru":"тёплая куртка","example":"I need to take a warm jacket."}]}'::jsonb, '00000000-0000-4000-8000-000000300311', '00000000-0000-4000-8000-000000003031', 1) on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"We need to take water and a warm jacket."},{"text":"Can you pick me up near the station?"},{"text":"I’d love to, but I have to work."}]}'::jsonb, '00000000-0000-4000-8000-000000300312', '00000000-0000-4000-8000-000000003031', 2) on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"We plan ___ around the lake.","options":["walk","walking","to walk"],"correct":2},{"question":"Which reply politely declines an invitation?","options":["I’d love to, but I have to work.","Yes, I’d love to.","That sounds great!"],"correct":0},{"question":"Which sentence is correct?","options":["Can you pick up me?","Can you pick me up?","Can you me pick up?"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300313', '00000000-0000-4000-8000-000000003031', 3) on conflict do nothing;
-insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003032', '00000000-0000-4000-8000-000000000500', 32, 30, '8.4 Повторение и практика', '8.4 Қайталау және қолдану', '8.4 Review and use it', 'Сравните места на природе, спланируйте отдых, пригласите друга и опишите памятный день.', 'Табиғаттағы орындарды салыстырып, демалыс жоспарын құрыңыз, досыңызды шақырыңыз және есте қалған күнді сипаттаңыз.', 'Compare outdoor places, plan a day outside, invite a friend, and describe a memorable day.', false, true) on conflict do nothing;
-insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003032', '', '## Языковая подсказка
+Open your fridge or imagine it. Say three things that are there and two things that aren''t. Use some and any.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"cheese","kk":"ірімшік","ru":"сыр","example":"There''s some cheese in the fridge."},{"term":"butter","kk":"сары май","ru":"сливочное масло","example":"I have bread and butter for breakfast."},{"term":"egg","kk":"жұмыртқа","ru":"яйцо","example":"We need six eggs for the cake."},{"term":"rice","kk":"күріш","ru":"рис","example":"Is there any rice for dinner?"},{"term":"pasta","kk":"макарон","ru":"паста, макароны","example":"My children love pasta with cheese."},{"term":"mushroom","kk":"саңырауқұлақ","ru":"гриб","example":"I don''t like mushrooms on pizza."},{"term":"lettuce","kk":"салат жапырағы","ru":"салат-латук","example":"Wash the lettuce for the salad."},{"term":"prawn","kk":"асшаян","ru":"креветка","example":"Are there any prawns in this soup?"},{"term":"crisps","kk":"чипсы","ru":"чипсы","example":"We haven''t got any crisps."}]}'::jsonb, '00000000-0000-4000-8000-000000300291', '00000000-0000-4000-8000-000000003029', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"Is there any food in the fridge?"},{"text":"There are some eggs, but there isn''t any bread."},{"text":"Would you like some tea?"}]}'::jsonb, '00000000-0000-4000-8000-000000300292', '00000000-0000-4000-8000-000000003029', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"There ___ some cheese in the fridge.","options":["is","are","be"],"correct":0},{"question":"We haven''t got ___ rice.","options":["some","any","a"],"correct":1},{"question":"Which noun is uncountable?","options":["egg","tomato","butter"],"correct":2},{"question":"Would you like ___ tea?","options":["any","some","a"],"correct":1},{"question":"Are there ___ mushrooms on the pizza?","options":["any","a","much"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300293', '00000000-0000-4000-8000-000000003029', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003030', '00000000-0000-4000-8000-000000000500', 30, 45, '8.2 What we eat', '8.2 What we eat', '8.2 What we eat', 'Talk about the food your family eats with much, many and a lot of.', 'Talk about the food your family eats with much, many and a lot of.', 'Talk about the food your family eats with much, many and a lot of.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003030', '', '## Warm-up
 
-- Для сравнения двух предметов используйте сравнительную степень + than: colder than. К коротким прилагательным часто добавляют -er: big → bigger, busy → busier. С длинными используйте more: more beautiful than. Исключения: good → better, bad → worse. Не соединяйте more и -er: bigger, не more bigger.
-- Чтобы выделить один предмет из группы, используйте the + превосходную степень: the coldest day, the most beautiful place. Для коротких прилагательных часто используют -est, для длинных — most. Good → the best, bad → the worst. Два предмета: colder than; выбор из трёх и более: the coldest. Действие описывают наречием: walk slowly, drive carefully. Good → well: she swims well.
-- После want, need, plan используйте to + начальную форму глагола: We need to take water. Set off означает отправиться в путь, pick up — забрать или поднять. С местоимением: pick it up. Приглашение: Would you like to join us? Согласие: I’d love to. Вежливый отказ: I’d love to, but I have to work. Возможность выражает can: We can visit the lake.
+Answer the questions with a partner or think about them.
+
+- What do you usually have for breakfast?
+- Do you eat a lot of bread?
+- How many cups of tea do you drink a day?
+
+## Breakfast around the world
+
+Read the article. Find two things people eat or drink in each country.
+
+> **Japan.** A lot of people eat rice, fish and miso soup for breakfast. They don''t eat much bread, and they don''t drink much coffee in the morning. Green tea is more popular.
+
+> **Mexico.** Breakfast is often big. Many families eat eggs with beans, tortillas and a lot of spicy sauce.
+
+> **Turkey.** A typical breakfast has many small plates: cheese, olives, tomatoes, cucumbers, honey and a jar of jam. People drink a lot of black tea from small glasses.
+
+> **Kazakhstan.** Many people start the day with tea with milk, bread, butter and sometimes baursaks. How many cups of tea do you drink in the morning?
 
 ## Прочитайте пример
 
-Last Sunday we visited a lake near Almaty. It was colder than the city, but the sky was clear. We walked slowly along the shore and looked at the mountains. The quietest place was behind the trees. I remember the day because I saw an eagle.
+- How many eggs do you eat a week? — Not many. About two.
+- How much water do you drink? — A lot! Two bottles a day.
+- We need a carton of milk, a jar of honey and two tins of tomatoes.
+
+## Языковая подсказка
+
+Use many with plural countable nouns: How many eggs? We don''t eat many sweets. Use much with uncountable nouns: How much rice? I don''t drink much coffee. Use a lot of with both: a lot of eggs, a lot of rice. In positive sentences, a lot of is more natural than much: I drink a lot of tea, not I drink much tea. To count uncountable food, use a container: a bottle of water, a carton of milk, a jar of honey, a packet of rice, a tin of tomatoes, a box of chocolates.
 
 ## Попробуйте сами
 
-Напишите о настоящем или вымышленном дне на природе. Укажите место и погоду, сравните два места и опишите одно действие наречием, например slowly или carefully. Объясните, почему день запомнился.', '## Қолданатын тілдік үлгі
+Ask a partner three questions about food and drink with How much …? and How many …? Answer with a lot, not much, not many or a number.', '## Warm-up
 
-- Екі затты салыстыруда салыстырмалы шырай + than қолданылады: colder than. Көптеген қысқа сын есімге -er жалғанады: big → bigger, busy → busier. Ұзын сын есімнің алдына more қойылады: more beautiful than. Ерекше формалар: good → better, bad → worse. More bigger демеңіз: bigger деңіз.
-- Бір топтан ерекшелеу үшін the + ең жоғарғы шырай формасын қолданыңыз: the coldest day, the most beautiful place. Қысқа сын есімдерге көбіне -est, ұзындарына most қолданылады. Good → the best, bad → the worst. Екі затқа colder than, үш не одан көптің ішінен таңдауға the coldest қолданыңыз. Әрекетті үстеумен сипаттаңыз: walk slowly, drive carefully. Good → well: she swims well.
-- Want, need, plan етістіктерінен кейін to + негізгі етістік қолданыңыз: We need to take water. Set off — сапарға шығу, pick up — алып кету не жинап алу. Есімдікпен pick it up деңіз. Шақыру: Would you like to join us? Келісу: I’d love to. Сыпайы бас тарту: I’d love to, but I have to work. Мүмкіндікті can арқылы айтыңыз: We can visit the lake.
+Answer the questions with a partner or think about them.
+
+- What do you usually have for breakfast?
+- Do you eat a lot of bread?
+- How many cups of tea do you drink a day?
+
+## Breakfast around the world
+
+Read the article. Find two things people eat or drink in each country.
+
+> **Japan.** A lot of people eat rice, fish and miso soup for breakfast. They don''t eat much bread, and they don''t drink much coffee in the morning. Green tea is more popular.
+
+> **Mexico.** Breakfast is often big. Many families eat eggs with beans, tortillas and a lot of spicy sauce.
+
+> **Turkey.** A typical breakfast has many small plates: cheese, olives, tomatoes, cucumbers, honey and a jar of jam. People drink a lot of black tea from small glasses.
+
+> **Kazakhstan.** Many people start the day with tea with milk, bread, butter and sometimes baursaks. How many cups of tea do you drink in the morning?
 
 ## Үлгіні оқыңыз
 
-Last Sunday we visited a lake near Almaty. It was colder than the city, but the sky was clear. We walked slowly along the shore and looked at the mountains. The quietest place was behind the trees. I remember the day because I saw an eagle.
+- How many eggs do you eat a week? — Not many. About two.
+- How much water do you drink? — A lot! Two bottles a day.
+- We need a carton of milk, a jar of honey and two tins of tomatoes.
+
+## Қолданатын тілдік үлгі
+
+Use many with plural countable nouns: How many eggs? We don''t eat many sweets. Use much with uncountable nouns: How much rice? I don''t drink much coffee. Use a lot of with both: a lot of eggs, a lot of rice. In positive sentences, a lot of is more natural than much: I drink a lot of tea, not I drink much tea. To count uncountable food, use a container: a bottle of water, a carton of milk, a jar of honey, a packet of rice, a tin of tomatoes, a box of chocolates.
 
 ## Өзіңіз қолданып көріңіз
 
-Табиғатта өткен нақты не ойдан шығарылған күн туралы жазыңыз. Қайда барғаныңызды, ауа райының қандай болғанын айтыңыз. Екі орынды салыстырып, бір әрекетті slowly не carefully сияқты үстеумен сипаттаңыз. Күннің неге есте қалғанын жазыңыз.', '## Language to use
+Ask a partner three questions about food and drink with How much …? and How many …? Answer with a lot, not much, not many or a number.', '## Warm-up
 
-- Use a comparative + than to compare two things: quieter than, colder than. For many short adjectives add -er; double the final consonant in big → bigger; change y in busy → busier. For longer adjectives use more: more beautiful than. Learn good → better and bad → worse. Do not combine more with -er: bigger, not more bigger.
-- Use the + superlative to choose one from a group: the coldest day, the most beautiful place. Add -est to many short adjectives; use most with longer ones. Good → the best; bad → the worst. Compare two with colder than; choose one from three or more with the coldest. Describe an action with an adverb: walk slowly, drive carefully. Good changes to well: she swims well.
-- After want, need and plan, use to + base verb: We plan to walk. We need to take water. Some verbs have a particle: set off means start a journey; pick up means collect. With a pronoun, say pick it up. Invite someone with Would you like to join us? Accept with I’d love to, or decline politely: I’d love to, but I have to work. These patterns use can for possibility: We can visit the lake.
+Answer the questions with a partner or think about them.
+
+- What do you usually have for breakfast?
+- Do you eat a lot of bread?
+- How many cups of tea do you drink a day?
+
+## Breakfast around the world
+
+Read the article. Find two things people eat or drink in each country.
+
+> **Japan.** A lot of people eat rice, fish and miso soup for breakfast. They don''t eat much bread, and they don''t drink much coffee in the morning. Green tea is more popular.
+
+> **Mexico.** Breakfast is often big. Many families eat eggs with beans, tortillas and a lot of spicy sauce.
+
+> **Turkey.** A typical breakfast has many small plates: cheese, olives, tomatoes, cucumbers, honey and a jar of jam. People drink a lot of black tea from small glasses.
+
+> **Kazakhstan.** Many people start the day with tea with milk, bread, butter and sometimes baursaks. How many cups of tea do you drink in the morning?
 
 ## Read the example
 
-Last Sunday we visited a lake near Almaty. It was colder than the city, but the sky was clear. We walked slowly along the shore and looked at the mountains. The quietest place was behind the trees. I remember the day because I saw an eagle.
+- How many eggs do you eat a week? — Not many. About two.
+- How much water do you drink? — A lot! Two bottles a day.
+- We need a carton of milk, a jar of honey and two tins of tomatoes.
+
+## Language to use
+
+Use many with plural countable nouns: How many eggs? We don''t eat many sweets. Use much with uncountable nouns: How much rice? I don''t drink much coffee. Use a lot of with both: a lot of eggs, a lot of rice. In positive sentences, a lot of is more natural than much: I drink a lot of tea, not I drink much tea. To count uncountable food, use a container: a bottle of water, a carton of milk, a jar of honey, a packet of rice, a tin of tomatoes, a box of chocolates.
 
 ## Try it yourself
 
-Write about a real or imaginary day outdoors. Say where you went and what the weather was like. Compare two places, describe one action with an adverb such as slowly or carefully, and say why the day was memorable.') on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Тест по разделу', 'Бөлім бойынша тест', 'Unit check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"The mountain path is ___ than the city road.","options":["narrower","narrowest","most narrow"],"correct":0},{"question":"Of these three places, the lake is the ___.","options":["quiet","quietest","quieter"],"correct":1},{"question":"We need ___ warm clothes.","options":["take","taking","to take"],"correct":2},{"question":"Choose a correct invitation.","options":["Would you like to join us?","Would you like join us?","Would you liking to join us?"],"correct":0},{"question":"They crossed the wet path ___.","options":["careful","carefully","more careful"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300321', '00000000-0000-4000-8000-000000003032', 1) on conflict do nothing;
-insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Напишите о настоящем или вымышленном дне на природе. Укажите место и погоду, сравните два места и опишите одно действие наречием, например slowly или carefully. Объясните, почему день запомнился.', 'Табиғатта өткен нақты не ойдан шығарылған күн туралы жазыңыз. Қайда барғаныңызды, ауа райының қандай болғанын айтыңыз. Екі орынды салыстырып, бір әрекетті slowly не carefully сияқты үстеумен сипаттаңыз. Күннің неге есте қалғанын жазыңыз.', 'Write about a real or imaginary day outdoors. Say where you went and what the weather was like. Compare two places, describe one action with an adverb such as slowly or carefully, and say why the day was memorable.', '{"min_words":20,"max_words":60,"checklist":["Describe the place and weather.","Compare two places and use an adverb of manner.","Explain why the day was memorable."]}'::jsonb, '00000000-0000-4000-8000-000000300322', '00000000-0000-4000-8000-000000003032', 2) on conflict do nothing;
+Ask a partner three questions about food and drink with How much …? and How many …? Answer with a lot, not much, not many or a number.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"bottle","kk":"бөтелке","ru":"бутылка","example":"I drink a bottle of water every day."},{"term":"carton","kk":"қорап (сүт, шырын)","ru":"пакет (молока, сока)","example":"Can you buy a carton of milk?"},{"term":"jar","kk":"шыны банка","ru":"банка (стеклянная)","example":"There''s a jar of honey on the table."},{"term":"packet","kk":"пакет, пачка","ru":"пачка, пакет","example":"We need a packet of rice."},{"term":"tin","kk":"консерві банкасы","ru":"консервная банка","example":"Open a tin of tomatoes."},{"term":"box","kk":"қорап","ru":"коробка","example":"She bought a box of chocolates."},{"term":"bag","kk":"пакет, қап","ru":"пакет, мешок","example":"Put the apples in a bag."}]}'::jsonb, '00000000-0000-4000-8000-000000300301', '00000000-0000-4000-8000-000000003030', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Проверка понимания', 'Мәтінді түсіну', 'Reading check', 'Ответьте на вопросы по статье.', 'Мақала бойынша сұрақтарға жауап беріңіз.', 'Answer the questions about the article.', '{"questions":[{"question":"What do many people in Japan drink in the morning?","options":["Coffee","Green tea","Orange juice"],"correct":1},{"question":"Which breakfast has a lot of small plates?","options":["Turkish","Mexican","Japanese"],"correct":0},{"question":"What do many Mexican families eat for breakfast?","options":["Rice and fish","Eggs, beans and tortillas","Cheese and olives"],"correct":1},{"question":"Which sentence about Japan is true?","options":["People eat a lot of bread.","People don''t eat much bread.","People drink a lot of coffee."],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300302', '00000000-0000-4000-8000-000000003030', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"How ___ eggs do you need?","options":["much","many","a lot"],"correct":1},{"question":"I don''t drink ___ coffee.","options":["many","much","a lot"],"correct":1},{"question":"She eats ___ fruit every day.","options":["a lot of","many","much of"],"correct":0},{"question":"Can you buy a ___ of milk?","options":["carton","tin","box"],"correct":0},{"question":"Choose the correct sentence.","options":["How much bananas do you want?","How many bananas do you want?","How many banana do you want?"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300303', '00000000-0000-4000-8000-000000003030', 3) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"How many eggs do you eat a week?"},{"text":"I don''t drink much coffee."},{"text":"Can you buy a carton of milk?"}]}'::jsonb, '00000000-0000-4000-8000-000000300304', '00000000-0000-4000-8000-000000003030', 4) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Ask a partner or someone in your family about what they eat, or write about yourself. Write 5–6 sentences. Use much, many and a lot of, and at least one container, such as a bottle of water.', 'Ask a partner or someone in your family about what they eat, or write about yourself. Write 5–6 sentences. Use much, many and a lot of, and at least one container, such as a bottle of water.', 'Ask a partner or someone in your family about what they eat, or write about yourself. Write 5–6 sentences. Use much, many and a lot of, and at least one container, such as a bottle of water.', '{"min_words":30,"max_words":90,"checklist":["Use many with plural nouns and much with uncountable nouns.","Use a lot of in a positive sentence.","Include one container, such as a bottle of water."]}'::jsonb, '00000000-0000-4000-8000-000000300305', '00000000-0000-4000-8000-000000003030', 5) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003031', '00000000-0000-4000-8000-000000000500', 31, 25, '8.3 Yes, chef!', '8.3 Yes, chef!', '8.3 Yes, chef!', 'Talk about ingredients and give a recipe with a/an, the and no article.', 'Talk about ingredients and give a recipe with a/an, the and no article.', 'Talk about ingredients and give a recipe with a/an, the and no article.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003031', '', '## Прочитайте пример
+
+- Take an onion and a carrot. Peel the onion and chop the carrot.
+- Fry the vegetables in a pan for five minutes. Beat two eggs and add them.
+- Grate some cheese on top and serve. — I love omelettes! Eggs are cheap and healthy.
+
+## Языковая подсказка
+
+Use a/an the first time you mention one thing: I''ve got an onion and a carrot. Use the when the listener knows which one, often because you mentioned it before: Peel the onion. Use the for things there is only one of in a place: Put it in the oven. Use no article for things in general: I love pasta. Vegetables are good for you.
+
+## Попробуйте сами
+
+Choose a simple dish you can make. Give four steps with the verbs from this lesson. Use a/an, the and no article.', '## Үлгіні оқыңыз
+
+- Take an onion and a carrot. Peel the onion and chop the carrot.
+- Fry the vegetables in a pan for five minutes. Beat two eggs and add them.
+- Grate some cheese on top and serve. — I love omelettes! Eggs are cheap and healthy.
+
+## Қолданатын тілдік үлгі
+
+Use a/an the first time you mention one thing: I''ve got an onion and a carrot. Use the when the listener knows which one, often because you mentioned it before: Peel the onion. Use the for things there is only one of in a place: Put it in the oven. Use no article for things in general: I love pasta. Vegetables are good for you.
+
+## Өзіңіз қолданып көріңіз
+
+Choose a simple dish you can make. Give four steps with the verbs from this lesson. Use a/an, the and no article.', '## Read the example
+
+- Take an onion and a carrot. Peel the onion and chop the carrot.
+- Fry the vegetables in a pan for five minutes. Beat two eggs and add them.
+- Grate some cheese on top and serve. — I love omelettes! Eggs are cheap and healthy.
+
+## Language to use
+
+Use a/an the first time you mention one thing: I''ve got an onion and a carrot. Use the when the listener knows which one, often because you mentioned it before: Peel the onion. Use the for things there is only one of in a place: Put it in the oven. Use no article for things in general: I love pasta. Vegetables are good for you.
+
+## Try it yourself
+
+Choose a simple dish you can make. Give four steps with the verbs from this lesson. Use a/an, the and no article.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"peel","kk":"аршу","ru":"чистить (от кожуры)","example":"Peel the potatoes."},{"term":"chop","kk":"турау","ru":"нарезать","example":"Chop the onion into small pieces."},{"term":"fry","kk":"қуыру","ru":"жарить","example":"Fry the vegetables in a little oil."},{"term":"beat","kk":"көпірту","ru":"взбивать","example":"Beat the eggs with a fork."},{"term":"grate","kk":"үгу","ru":"натирать (на тёрке)","example":"Grate some cheese on top."},{"term":"mix","kk":"араластыру","ru":"смешивать","example":"Mix the flour and the milk."},{"term":"add","kk":"қосу","ru":"добавлять","example":"Add some salt."},{"term":"serve","kk":"дастарқанға беру","ru":"подавать (к столу)","example":"Serve the soup hot."}]}'::jsonb, '00000000-0000-4000-8000-000000300311', '00000000-0000-4000-8000-000000003031', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"Peel the onion and chop the carrot."},{"text":"Beat two eggs and add them."},{"text":"Grate some cheese on top and serve."}]}'::jsonb, '00000000-0000-4000-8000-000000300312', '00000000-0000-4000-8000-000000003031', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"I''ve got ___ onion and a carrot.","options":["a","an","the"],"correct":1},{"question":"I''ve got an onion. Peel ___ onion first.","options":["a","an","the"],"correct":2},{"question":"___ vegetables are good for you.","options":["The","A","(no article)"],"correct":2},{"question":"Cut the carrot into small pieces. Which verb means this?","options":["chop","fry","serve"],"correct":0},{"question":"Put the cake in ___ oven for forty minutes.","options":["a","the","an"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300313', '00000000-0000-4000-8000-000000003031', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003032', '00000000-0000-4000-8000-000000000500', 32, 25, '8.4 Ordering in a restaurant', '8.4 Ordering in a restaurant', '8.4 Ordering in a restaurant', 'Order food and drink in a restaurant and ask about the menu.', 'Order food and drink in a restaurant and ask about the menu.', 'Order food and drink in a restaurant and ask about the menu.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003032', '', '## Прочитайте пример
+
+- Waiter: Are you ready to order? — Guest: Yes. I''d like the vegetable soup, please.
+- Guest: What''s in the chicken salad? — Waiter: Chicken, lettuce, tomatoes and a little cheese.
+- Guest: I''ll have that, and a bottle of water. … Could we have the bill, please?
+
+## Языковая подсказка
+
+To order, say: I''d like the soup, please. I''ll have the chicken. Could I have a glass of water? The waiter asks: Are you ready to order? What would you like to drink? Anything else? To ask about food: What''s in the salad? Is it spicy? At the end: Could we have the bill, please?
+
+## Попробуйте сами
+
+Act out ordering a meal for two people. Order a main course and a drink, ask one question about the food, and ask for the bill.', '## Үлгіні оқыңыз
+
+- Waiter: Are you ready to order? — Guest: Yes. I''d like the vegetable soup, please.
+- Guest: What''s in the chicken salad? — Waiter: Chicken, lettuce, tomatoes and a little cheese.
+- Guest: I''ll have that, and a bottle of water. … Could we have the bill, please?
+
+## Қолданатын тілдік үлгі
+
+To order, say: I''d like the soup, please. I''ll have the chicken. Could I have a glass of water? The waiter asks: Are you ready to order? What would you like to drink? Anything else? To ask about food: What''s in the salad? Is it spicy? At the end: Could we have the bill, please?
+
+## Өзіңіз қолданып көріңіз
+
+Act out ordering a meal for two people. Order a main course and a drink, ask one question about the food, and ask for the bill.', '## Read the example
+
+- Waiter: Are you ready to order? — Guest: Yes. I''d like the vegetable soup, please.
+- Guest: What''s in the chicken salad? — Waiter: Chicken, lettuce, tomatoes and a little cheese.
+- Guest: I''ll have that, and a bottle of water. … Could we have the bill, please?
+
+## Language to use
+
+To order, say: I''d like the soup, please. I''ll have the chicken. Could I have a glass of water? The waiter asks: Are you ready to order? What would you like to drink? Anything else? To ask about food: What''s in the salad? Is it spicy? At the end: Could we have the bill, please?
+
+## Try it yourself
+
+Act out ordering a meal for two people. Order a main course and a drink, ask one question about the food, and ask for the bill.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"menu","kk":"мәзір","ru":"меню","example":"Can I see the menu, please?"},{"term":"waiter","kk":"даяшы","ru":"официант","example":"The waiter was very friendly."},{"term":"starter","kk":"тіскебасар","ru":"закуска","example":"I''d like the soup as a starter."},{"term":"main course","kk":"негізгі тағам","ru":"основное блюдо","example":"For the main course, I''ll have the fish."},{"term":"dessert","kk":"десерт","ru":"десерт","example":"Would you like a dessert?"},{"term":"spicy","kk":"ащы","ru":"острый","example":"Is the chicken spicy?"},{"term":"bill","kk":"есеп-шот","ru":"счёт","example":"Could we have the bill, please?"}]}'::jsonb, '00000000-0000-4000-8000-000000300321', '00000000-0000-4000-8000-000000003032', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"I''d like the vegetable soup, please."},{"text":"What''s in the chicken salad?"},{"text":"Could we have the bill, please?"}]}'::jsonb, '00000000-0000-4000-8000-000000300322', '00000000-0000-4000-8000-000000003032', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Which sentence does the waiter say?","options":["Are you ready to order?","I''d like the soup.","Could we have the bill?"],"correct":0},{"question":"You want to pay. What do you say?","options":["Could we have the menu?","Could we have the bill, please?","Is it spicy?"],"correct":1},{"question":"___ like the fish, please.","options":["I''d","I''m","I have"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300323', '00000000-0000-4000-8000-000000003032', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003033', '00000000-0000-4000-8000-000000000500', 33, 30, '8.5 Повторение и практика', '8.5 Қайталау және қолдану', '8.5 Review and use it', 'Talk about the food you eat, say how much and how many, give a recipe, and order food in a restaurant.', 'Talk about the food you eat, say how much and how many, give a recipe, and order food in a restaurant.', 'Talk about the food you eat, say how much and how many, give a recipe, and order food in a restaurant.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003033', '', '## Языковая подсказка
+
+- Countable nouns have a singular and a plural: an egg, two eggs, a tomato, some tomatoes. Uncountable nouns have no plural and no a/an: rice, cheese, butter, pasta, tea. Use some in positive sentences: There are some eggs. There''s some cheese. Use any in negatives and most questions: We haven''t got any rice. Are there any mushrooms? To offer or ask for something, use some: Would you like some tea? Can I have some water?
+- Use many with plural countable nouns: How many eggs? We don''t eat many sweets. Use much with uncountable nouns: How much rice? I don''t drink much coffee. Use a lot of with both: a lot of eggs, a lot of rice. In positive sentences, a lot of is more natural than much: I drink a lot of tea, not I drink much tea. To count uncountable food, use a container: a bottle of water, a carton of milk, a jar of honey, a packet of rice, a tin of tomatoes, a box of chocolates.
+- Use a/an the first time you mention one thing: I''ve got an onion and a carrot. Use the when the listener knows which one, often because you mentioned it before: Peel the onion. Use the for things there is only one of in a place: Put it in the oven. Use no article for things in general: I love pasta. Vegetables are good for you.
+- To order, say: I''d like the soup, please. I''ll have the chicken. Could I have a glass of water? The waiter asks: Are you ready to order? What would you like to drink? Anything else? To ask about food: What''s in the salad? Is it spicy? At the end: Could we have the bill, please?
+
+## Прочитайте пример
+
+Green Garden Café, Almaty ★★★★☆ We went to Green Garden on Saturday. I had the vegetable soup and some fresh bread, and my friend had the chicken salad. The soup was hot and delicious, but there wasn''t any salt on the table. There are a lot of desserts on the menu, so we shared a piece of honey cake. The waiters were friendly. Good food and good prices!
+
+## Попробуйте сами
+
+Write an online review of a real or imaginary restaurant or café. Say where it is and what you ordered. Say one thing that was good and one thing that wasn''t. Use some, any, much or many at least twice, and give the restaurant a score out of five.', '## Қолданатын тілдік үлгі
+
+- Countable nouns have a singular and a plural: an egg, two eggs, a tomato, some tomatoes. Uncountable nouns have no plural and no a/an: rice, cheese, butter, pasta, tea. Use some in positive sentences: There are some eggs. There''s some cheese. Use any in negatives and most questions: We haven''t got any rice. Are there any mushrooms? To offer or ask for something, use some: Would you like some tea? Can I have some water?
+- Use many with plural countable nouns: How many eggs? We don''t eat many sweets. Use much with uncountable nouns: How much rice? I don''t drink much coffee. Use a lot of with both: a lot of eggs, a lot of rice. In positive sentences, a lot of is more natural than much: I drink a lot of tea, not I drink much tea. To count uncountable food, use a container: a bottle of water, a carton of milk, a jar of honey, a packet of rice, a tin of tomatoes, a box of chocolates.
+- Use a/an the first time you mention one thing: I''ve got an onion and a carrot. Use the when the listener knows which one, often because you mentioned it before: Peel the onion. Use the for things there is only one of in a place: Put it in the oven. Use no article for things in general: I love pasta. Vegetables are good for you.
+- To order, say: I''d like the soup, please. I''ll have the chicken. Could I have a glass of water? The waiter asks: Are you ready to order? What would you like to drink? Anything else? To ask about food: What''s in the salad? Is it spicy? At the end: Could we have the bill, please?
+
+## Үлгіні оқыңыз
+
+Green Garden Café, Almaty ★★★★☆ We went to Green Garden on Saturday. I had the vegetable soup and some fresh bread, and my friend had the chicken salad. The soup was hot and delicious, but there wasn''t any salt on the table. There are a lot of desserts on the menu, so we shared a piece of honey cake. The waiters were friendly. Good food and good prices!
+
+## Өзіңіз қолданып көріңіз
+
+Write an online review of a real or imaginary restaurant or café. Say where it is and what you ordered. Say one thing that was good and one thing that wasn''t. Use some, any, much or many at least twice, and give the restaurant a score out of five.', '## Language to use
+
+- Countable nouns have a singular and a plural: an egg, two eggs, a tomato, some tomatoes. Uncountable nouns have no plural and no a/an: rice, cheese, butter, pasta, tea. Use some in positive sentences: There are some eggs. There''s some cheese. Use any in negatives and most questions: We haven''t got any rice. Are there any mushrooms? To offer or ask for something, use some: Would you like some tea? Can I have some water?
+- Use many with plural countable nouns: How many eggs? We don''t eat many sweets. Use much with uncountable nouns: How much rice? I don''t drink much coffee. Use a lot of with both: a lot of eggs, a lot of rice. In positive sentences, a lot of is more natural than much: I drink a lot of tea, not I drink much tea. To count uncountable food, use a container: a bottle of water, a carton of milk, a jar of honey, a packet of rice, a tin of tomatoes, a box of chocolates.
+- Use a/an the first time you mention one thing: I''ve got an onion and a carrot. Use the when the listener knows which one, often because you mentioned it before: Peel the onion. Use the for things there is only one of in a place: Put it in the oven. Use no article for things in general: I love pasta. Vegetables are good for you.
+- To order, say: I''d like the soup, please. I''ll have the chicken. Could I have a glass of water? The waiter asks: Are you ready to order? What would you like to drink? Anything else? To ask about food: What''s in the salad? Is it spicy? At the end: Could we have the bill, please?
+
+## Read the example
+
+Green Garden Café, Almaty ★★★★☆ We went to Green Garden on Saturday. I had the vegetable soup and some fresh bread, and my friend had the chicken salad. The soup was hot and delicious, but there wasn''t any salt on the table. There are a lot of desserts on the menu, so we shared a piece of honey cake. The waiters were friendly. Good food and good prices!
+
+## Try it yourself
+
+Write an online review of a real or imaginary restaurant or café. Say where it is and what you ordered. Say one thing that was good and one thing that wasn''t. Use some, any, much or many at least twice, and give the restaurant a score out of five.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Тест по разделу', 'Бөлім бойынша тест', 'Unit check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"There isn''t ___ milk in the fridge.","options":["some","any","many"],"correct":1},{"question":"How ___ bottles of water do we need?","options":["much","many","a lot"],"correct":1},{"question":"I''ve got ___ apple and a banana.","options":["a","an","the"],"correct":1},{"question":"Can you buy a ___ of tomatoes?","options":["tin","carton","bottle"],"correct":0},{"question":"Fry ___ onions for five minutes.","options":["the","a","an"],"correct":0},{"question":"You want to order. What do you say?","options":["I''d like the chicken, please.","Could we have the bill?","Anything else?"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300331', '00000000-0000-4000-8000-000000003033', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Write an online review of a real or imaginary restaurant or café. Say where it is and what you ordered. Say one thing that was good and one thing that wasn''t. Use some, any, much or many at least twice, and give the restaurant a score out of five.', 'Write an online review of a real or imaginary restaurant or café. Say where it is and what you ordered. Say one thing that was good and one thing that wasn''t. Use some, any, much or many at least twice, and give the restaurant a score out of five.', 'Write an online review of a real or imaginary restaurant or café. Say where it is and what you ordered. Say one thing that was good and one thing that wasn''t. Use some, any, much or many at least twice, and give the restaurant a score out of five.', '{"min_words":20,"max_words":60,"checklist":["Say where the restaurant is and what you ordered.","Use some/any and much/many at least twice.","Give one good point, one bad point and a score."]}'::jsonb, '00000000-0000-4000-8000-000000300332', '00000000-0000-4000-8000-000000003033', 2) on conflict do nothing;
 
 -- American English · A2
-insert into public.courses (id, slug, title, title_kk, title_en, subtitle, subtitle_kk, subtitle_en, description, description_kk, description_en, level, category, glyph, cover_url, is_published, sort) values ('00000000-0000-4000-8000-000000000600', 'american-english-a2', 'American English', 'American English', 'American English', 'Американский вариант · Раздел 7: одежда и покупки', 'Американдық нұсқа · 7-бөлім: киім және сауда', 'American edition · Unit 7: Clothes and shopping', 'Уроки по американскому варианту программы Elementary: опишите, во что одеты люди и что они делают сейчас, сравните привычки с сегодняшним днём и купите одежду в магазине.', 'Elementary бағдарламасының американдық нұсқасы бойынша сабақтар: адамдардың не киіп жүргенін және қазір не істеп жатқанын сипаттаңыз, әдеттерді бүгінгі күнмен салыстырыңыз және дүкеннен киім сатып алыңыз.', 'Lessons from the American edition of the Elementary syllabus: describe what people are wearing and doing now, compare habits with today, and buy clothes in a store.', 'A2', 'general', 'general', '/images/english-city/elementary-a2.webp', true, 26) on conflict do nothing;
+insert into public.courses (id, slug, title, title_kk, title_en, subtitle, subtitle_kk, subtitle_en, description, description_kk, description_en, level, category, glyph, cover_url, is_published, sort) values ('00000000-0000-4000-8000-000000000600', 'american-english-a2', 'American English', 'American English', 'American English', 'Американский вариант · Разделы 7–8', 'Американдық нұсқа · 7–8-бөлім', 'American edition · Units 7–8: Clothes and shopping, Outdoor places and plans', 'Уроки по американскому варианту программы Elementary: опишите, во что одеты люди и что они делают сейчас, сравните привычки с сегодняшним днём и купите одежду в магазине.', 'Elementary бағдарламасының американдық нұсқасы бойынша сабақтар: адамдардың не киіп жүргенін және қазір не істеп жатқанын сипаттаңыз, әдеттерді бүгінгі күнмен салыстырыңыз және дүкеннен киім сатып алыңыз.', 'Lessons from the American edition of the Elementary syllabus: describe what people are wearing and doing now, buy clothes in a store, compare outdoor places, and invite a friend for a day outside.', 'A2', 'general', 'general', '/images/english-city/elementary-a2.webp', true, 26) on conflict do nothing;
 insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003601', '00000000-0000-4000-8000-000000000600', 1, 25, '7.1 Во что они одеты?', '7.1 Олар не киіп жүр?', '7.1 What are they wearing?', 'Опишите одежду и действия, происходящие сейчас.', 'Киім мен қазір болып жатқан әрекеттерді сипаттаңыз.', 'Describe clothes and actions happening now.', true, true) on conflict do nothing;
 insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003601', '', '## Прочитайте пример
 
@@ -2730,4 +2836,167 @@ We are shopping in the city today. Aida is wearing a blue jacket and trying on s
 Write a caption for a real or imaginary photo in a shopping street. Describe two people and their clothes, say what they are doing now, and contrast one action with a usual habit. Check your spelling and forms of be.') on conflict do nothing;
 insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Тест по разделу', 'Бөлім бойынша тест', 'Unit check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Right now, she ___ a blue coat.","options":["is wearing","wears","wear"],"correct":0},{"question":"I usually ___ clothes online.","options":["am buying","buy","buys"],"correct":1},{"question":"Do you like these boots? — Yes, I like ___.","options":["they","it","them"],"correct":2},{"question":"This week, he ___ in a different store.","options":["is working","work","working"],"correct":0},{"question":"Which sentence is correct?","options":["Can I try on them?","Can I try them on?","Can I them try on?"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000360041', '00000000-0000-4000-8000-000000003604', 1) on conflict do nothing;
 insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Напишите подпись к настоящему или вымышленному фото на торговой улице. Опишите двух людей, их одежду и действия сейчас. Сравните одно действие с привычкой. Проверьте орфографию и формы be.', 'Сауда көшесіндегі нақты немесе ойдан шығарылған суретке мәтін жазыңыз. Екі адам мен олардың киімін, қазір не істеп жатқанын сипаттаңыз. Бір әрекетті әдеттегі іспен салыстырыңыз. Емле мен be формаларын тексеріңіз.', 'Write a caption for a real or imaginary photo in a shopping street. Describe two people and their clothes, say what they are doing now, and contrast one action with a usual habit. Check your spelling and forms of be.', '{"min_words":20,"max_words":60,"checklist":["Describe two people and their clothes.","Use am/is/are + verb-ing for actions now.","Contrast a habit with today and check your work."]}'::jsonb, '00000000-0000-4000-8000-000000360042', '00000000-0000-4000-8000-000000003604', 2) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003605', '00000000-0000-4000-8000-000000000600', 5, 25, '8.1 Где тише?', '8.1 Қай жер тынышырақ?', '8.1 Which place is quieter?', 'Сравните два места или природных ландшафта.', 'Табиғаттағы екі орынды салыстырыңыз.', 'Compare two landscapes or outdoor places.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003605', '', '## Прочитайте пример
+
+- The lake is quieter than the city park.
+- The mountain trail is longer than the riverside path.
+- For me, the valley is more beautiful than the beach.
+
+## Языковая подсказка
+
+Для сравнения двух предметов используйте сравнительную степень + than: colder than. К коротким прилагательным часто добавляют -er: big → bigger, busy → busier. С длинными используйте more: more beautiful than. Исключения: good → better, bad → worse. Не соединяйте more и -er: bigger, не more bigger.
+
+## Попробуйте сами
+
+Сравните знакомый парк и горную тропу. Составьте три сравнения о шуме, размере или красоте. Выберите место для спокойного отдыха.', '## Үлгіні оқыңыз
+
+- The lake is quieter than the city park.
+- The mountain trail is longer than the riverside path.
+- For me, the valley is more beautiful than the beach.
+
+## Қолданатын тілдік үлгі
+
+Екі затты салыстыруда салыстырмалы шырай + than қолданылады: colder than. Көптеген қысқа сын есімге -er жалғанады: big → bigger, busy → busier. Ұзын сын есімнің алдына more қойылады: more beautiful than. Ерекше формалар: good → better, bad → worse. More bigger демеңіз: bigger деңіз.
+
+## Өзіңіз қолданып көріңіз
+
+Өзіңіз білетін саябақ пен тау соқпағын салыстырыңыз. Шу, көлем немесе әсемдік туралы үш салыстыру жасаңыз. Тыныш демалысқа бір орынды таңдаңыз.', '## Read the example
+
+- The lake is quieter than the city park.
+- The mountain trail is longer than the riverside path.
+- For me, the valley is more beautiful than the beach.
+
+## Language to use
+
+Use a comparative + than to compare two things: quieter than, colder than. For many short adjectives add -er; double the final consonant in big → bigger; change y in busy → busier. For longer adjectives use more: more beautiful than. Learn good → better and bad → worse. Do not combine more with -er: bigger, not more bigger.
+
+## Try it yourself
+
+Compare a park and a mountain trail you know. Make three comparisons about noise, size or beauty. Choose a place for a relaxing afternoon.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"lake","kk":"көл","ru":"озеро","example":"The lake is quieter than the park."},{"term":"valley","kk":"аңғар","ru":"долина","example":"The valley is wide and green."},{"term":"trail","kk":"соқпақ","ru":"тропа","example":"This trail is longer than that one."},{"term":"river","kk":"өзен","ru":"река","example":"The river is wider here."}]}'::jsonb, '00000000-0000-4000-8000-000000360051', '00000000-0000-4000-8000-000000003605', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"The lake is quieter than the park."},{"text":"This trail is longer than that one."},{"text":"The valley is more beautiful than the beach."}]}'::jsonb, '00000000-0000-4000-8000-000000360052', '00000000-0000-4000-8000-000000003605', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"This trail is ___ than the road.","options":["quiet","quieter","quietest"],"correct":1},{"question":"The valley is more beautiful ___ the car park.","options":["that","then","than"],"correct":2},{"question":"Which comparison is correct?","options":["This lake is bigger than that lake.","This lake is more bigger than that lake.","This lake is biggest than that lake."],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000360053', '00000000-0000-4000-8000-000000003605', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003606', '00000000-0000-4000-8000-000000000600', 6, 25, '8.2 Лучший день для прогулки', '8.2 Баруға ең қолайлы күн', '8.2 The best day to go', 'Используйте превосходную степень и расскажите о временах года и погоде.', 'Күшейтпелі салыстыру формаларын қолданып, жыл мезгілі мен ауа райы туралы айтыңыз.', 'Use superlatives and talk about seasons and weather.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003606', '', '## Прочитайте пример
+
+- Of these three months, July is the hottest. October is the coldest.
+- For our group, spring is the best season for a picnic.
+- Yesterday it was windy. We walked carefully on the wet path.
+
+## Языковая подсказка
+
+Чтобы выделить один предмет из группы, используйте the + превосходную степень: the coldest day, the most beautiful place. Для коротких прилагательных часто используют -est, для длинных — most. Good → the best, bad → the worst. Два предмета: colder than; выбор из трёх и более: the coldest. Действие описывают наречием: walk slowly, drive carefully. Good → well: she swims well.
+
+## Попробуйте сами
+
+Выберите лучший сезон для отдыха на природе в вашем регионе. Назовите самый жаркий и самый холодный сезон, затем дайте один совет со словом carefully или slowly.', '## Үлгіні оқыңыз
+
+- Of these three months, July is the hottest. October is the coldest.
+- For our group, spring is the best season for a picnic.
+- Yesterday it was windy. We walked carefully on the wet path.
+
+## Қолданатын тілдік үлгі
+
+Бір топтан ерекшелеу үшін the + ең жоғарғы шырай формасын қолданыңыз: the coldest day, the most beautiful place. Қысқа сын есімдерге көбіне -est, ұзындарына most қолданылады. Good → the best, bad → the worst. Екі затқа colder than, үш не одан көптің ішінен таңдауға the coldest қолданыңыз. Әрекетті үстеумен сипаттаңыз: walk slowly, drive carefully. Good → well: she swims well.
+
+## Өзіңіз қолданып көріңіз
+
+Өз өңіріңізде табиғатта демалуға ең жақсы мезгілді таңдаңыз. Ең ыстық және ең суық мезгілді атап, carefully не slowly сөзімен қауіпсіздікке қатысты бір нұсқау айтыңыз.', '## Read the example
+
+- Of these three months, July is the hottest. October is the coldest.
+- For our group, spring is the best season for a picnic.
+- Yesterday it was windy. We walked carefully on the wet path.
+
+## Language to use
+
+Use the + superlative to choose one from a group: the coldest day, the most beautiful place. Add -est to many short adjectives; use most with longer ones. Good → the best; bad → the worst. Compare two with colder than; choose one from three or more with the coldest. Describe an action with an adverb: walk slowly, drive carefully. Good changes to well: she swims well.
+
+## Try it yourself
+
+Choose the best season for an outdoor activity in your area. Say which season is the hottest and the coldest, then give one safety instruction with carefully or slowly.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"sunny","kk":"күн ашық","ru":"солнечный","example":"It is sunny today."},{"term":"windy","kk":"желді","ru":"ветреный","example":"It was windy near the lake."},{"term":"season","kk":"жыл мезгілі","ru":"время года","example":"Spring is my favorite season."},{"term":"carefully","kk":"абайлап","ru":"осторожно","example":"Walk carefully on the wet path."}]}'::jsonb, '00000000-0000-4000-8000-000000360061', '00000000-0000-4000-8000-000000003606', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"Spring is the best season for a picnic."},{"text":"It was windy near the lake."},{"text":"We walked carefully on the wet path."}]}'::jsonb, '00000000-0000-4000-8000-000000360062', '00000000-0000-4000-8000-000000003606', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Of these three days, Monday is ___ coldest.","options":["the","a","than"],"correct":0},{"question":"This is the ___ beautiful place in the park.","options":["more","most","much"],"correct":1},{"question":"Choose the sentence with an adverb describing an action.","options":["The path is careful.","It is a slowly day.","We walked slowly."],"correct":2}]}'::jsonb, '00000000-0000-4000-8000-000000360063', '00000000-0000-4000-8000-000000003606', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003607', '00000000-0000-4000-8000-000000000600', 7, 25, '8.3 Пойдём на природу?', '8.3 Табиғатқа шығайық па?', '8.3 Shall we go outdoors?', 'Спланируйте день на природе, пригласите друга и ответьте на приглашение.', 'Табиғаттағы демалысты жоспарлап, шақыру жасаңыз және оған жауап беріңіз.', 'Plan an outdoor day and make or respond to an invitation.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003607', '', '## Прочитайте пример
+
+- We plan to walk around the lake. We need to take water and a warm jacket.
+- Let’s set off at nine. Can you pick me up near the station?
+- Would you like to join us? — I’d love to. / I’d love to, but I have to work.
+
+## Языковая подсказка
+
+После want, need, plan используйте to + начальную форму глагола: We need to take water. Set off означает отправиться в путь, pick up — забрать или поднять. С местоимением: pick it up. Приглашение: Would you like to join us? Согласие: I’d love to. Вежливый отказ: I’d love to, but I have to work. Возможность выражает can: We can visit the lake.
+
+## Попробуйте сами
+
+Спланируйте короткую прогулку в знакомом парке. Назовите две нужные вещи, договоритесь о времени встречи и пригласите друга. Потренируйте согласие и отказ.', '## Үлгіні оқыңыз
+
+- We plan to walk around the lake. We need to take water and a warm jacket.
+- Let’s set off at nine. Can you pick me up near the station?
+- Would you like to join us? — I’d love to. / I’d love to, but I have to work.
+
+## Қолданатын тілдік үлгі
+
+Want, need, plan етістіктерінен кейін to + негізгі етістік қолданыңыз: We need to take water. Set off — сапарға шығу, pick up — алып кету не жинап алу. Есімдікпен pick it up деңіз. Шақыру: Would you like to join us? Келісу: I’d love to. Сыпайы бас тарту: I’d love to, but I have to work. Мүмкіндікті can арқылы айтыңыз: We can visit the lake.
+
+## Өзіңіз қолданып көріңіз
+
+Таныс саябақта қысқа серуен жоспарлаңыз. Алатын екі затыңызды атап, кездесу уақытын келісіңіз және досыңызды шақырыңыз. Келісу мен бас тартуды жаттықтырыңыз.', '## Read the example
+
+- We plan to walk around the lake. We need to take water and a warm jacket.
+- Let’s set off at nine. Can you pick me up near the station?
+- Would you like to join us? — I’d love to. / I’d love to, but I have to work.
+
+## Language to use
+
+After want, need and plan, use to + base verb: We plan to walk. We need to take water. Some verbs have a particle: set off means start a journey; pick up means collect. With a pronoun, say pick it up. Invite someone with Would you like to join us? Accept with I’d love to, or decline politely: I’d love to, but I have to work. These patterns use can for possibility: We can visit the lake.
+
+## Try it yourself
+
+Plan a short walk in a familiar park. Name two things you need to take, agree on a meeting time, and invite a friend. Practice accepting and declining.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"set off","kk":"жолға шығу","ru":"отправляться в путь","example":"We set off at nine."},{"term":"pick up","kk":"алып кету","ru":"забирать","example":"Can you pick me up?"},{"term":"join","kk":"қосылу","ru":"присоединяться","example":"Would you like to join us?"},{"term":"warm jacket","kk":"жылы күрте","ru":"тёплая куртка","example":"I need to take a warm jacket."}]}'::jsonb, '00000000-0000-4000-8000-000000360071', '00000000-0000-4000-8000-000000003607', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"We need to take water and a warm jacket."},{"text":"Can you pick me up near the station?"},{"text":"I’d love to, but I have to work."}]}'::jsonb, '00000000-0000-4000-8000-000000360072', '00000000-0000-4000-8000-000000003607', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"We plan ___ around the lake.","options":["walk","walking","to walk"],"correct":2},{"question":"Which reply politely declines an invitation?","options":["I’d love to, but I have to work.","Yes, I’d love to.","That sounds great!"],"correct":0},{"question":"Which sentence is correct?","options":["Can you pick up me?","Can you pick me up?","Can you me pick up?"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000360073', '00000000-0000-4000-8000-000000003607', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003608', '00000000-0000-4000-8000-000000000600', 8, 30, '8.4 Повторение и практика', '8.4 Қайталау және қолдану', '8.4 Review and use it', 'Сравните места на природе, спланируйте отдых, пригласите друга и опишите памятный день.', 'Табиғаттағы орындарды салыстырып, демалыс жоспарын құрыңыз, досыңызды шақырыңыз және есте қалған күнді сипаттаңыз.', 'Compare outdoor places, plan a day outside, invite a friend, and describe a memorable day.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003608', '', '## Языковая подсказка
+
+- Для сравнения двух предметов используйте сравнительную степень + than: colder than. К коротким прилагательным часто добавляют -er: big → bigger, busy → busier. С длинными используйте more: more beautiful than. Исключения: good → better, bad → worse. Не соединяйте more и -er: bigger, не more bigger.
+- Чтобы выделить один предмет из группы, используйте the + превосходную степень: the coldest day, the most beautiful place. Для коротких прилагательных часто используют -est, для длинных — most. Good → the best, bad → the worst. Два предмета: colder than; выбор из трёх и более: the coldest. Действие описывают наречием: walk slowly, drive carefully. Good → well: she swims well.
+- После want, need, plan используйте to + начальную форму глагола: We need to take water. Set off означает отправиться в путь, pick up — забрать или поднять. С местоимением: pick it up. Приглашение: Would you like to join us? Согласие: I’d love to. Вежливый отказ: I’d love to, but I have to work. Возможность выражает can: We can visit the lake.
+
+## Прочитайте пример
+
+Last Sunday we visited a lake near Almaty. It was colder than the city, but the sky was clear. We walked slowly along the shore and looked at the mountains. The quietest place was behind the trees. I remember the day because I saw an eagle.
+
+## Попробуйте сами
+
+Напишите о настоящем или вымышленном дне на природе. Укажите место и погоду, сравните два места и опишите одно действие наречием, например slowly или carefully. Объясните, почему день запомнился.', '## Қолданатын тілдік үлгі
+
+- Екі затты салыстыруда салыстырмалы шырай + than қолданылады: colder than. Көптеген қысқа сын есімге -er жалғанады: big → bigger, busy → busier. Ұзын сын есімнің алдына more қойылады: more beautiful than. Ерекше формалар: good → better, bad → worse. More bigger демеңіз: bigger деңіз.
+- Бір топтан ерекшелеу үшін the + ең жоғарғы шырай формасын қолданыңыз: the coldest day, the most beautiful place. Қысқа сын есімдерге көбіне -est, ұзындарына most қолданылады. Good → the best, bad → the worst. Екі затқа colder than, үш не одан көптің ішінен таңдауға the coldest қолданыңыз. Әрекетті үстеумен сипаттаңыз: walk slowly, drive carefully. Good → well: she swims well.
+- Want, need, plan етістіктерінен кейін to + негізгі етістік қолданыңыз: We need to take water. Set off — сапарға шығу, pick up — алып кету не жинап алу. Есімдікпен pick it up деңіз. Шақыру: Would you like to join us? Келісу: I’d love to. Сыпайы бас тарту: I’d love to, but I have to work. Мүмкіндікті can арқылы айтыңыз: We can visit the lake.
+
+## Үлгіні оқыңыз
+
+Last Sunday we visited a lake near Almaty. It was colder than the city, but the sky was clear. We walked slowly along the shore and looked at the mountains. The quietest place was behind the trees. I remember the day because I saw an eagle.
+
+## Өзіңіз қолданып көріңіз
+
+Табиғатта өткен нақты не ойдан шығарылған күн туралы жазыңыз. Қайда барғаныңызды, ауа райының қандай болғанын айтыңыз. Екі орынды салыстырып, бір әрекетті slowly не carefully сияқты үстеумен сипаттаңыз. Күннің неге есте қалғанын жазыңыз.', '## Language to use
+
+- Use a comparative + than to compare two things: quieter than, colder than. For many short adjectives add -er; double the final consonant in big → bigger; change y in busy → busier. For longer adjectives use more: more beautiful than. Learn good → better and bad → worse. Do not combine more with -er: bigger, not more bigger.
+- Use the + superlative to choose one from a group: the coldest day, the most beautiful place. Add -est to many short adjectives; use most with longer ones. Good → the best; bad → the worst. Compare two with colder than; choose one from three or more with the coldest. Describe an action with an adverb: walk slowly, drive carefully. Good changes to well: she swims well.
+- After want, need and plan, use to + base verb: We plan to walk. We need to take water. Some verbs have a particle: set off means start a journey; pick up means collect. With a pronoun, say pick it up. Invite someone with Would you like to join us? Accept with I’d love to, or decline politely: I’d love to, but I have to work. These patterns use can for possibility: We can visit the lake.
+
+## Read the example
+
+Last Sunday we visited a lake near Almaty. It was colder than the city, but the sky was clear. We walked slowly along the shore and looked at the mountains. The quietest place was behind the trees. I remember the day because I saw an eagle.
+
+## Try it yourself
+
+Write about a real or imaginary day outdoors. Say where you went and what the weather was like. Compare two places, describe one action with an adverb such as slowly or carefully, and say why the day was memorable.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Тест по разделу', 'Бөлім бойынша тест', 'Unit check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"The mountain path is ___ than the city road.","options":["narrower","narrowest","most narrow"],"correct":0},{"question":"Of these three places, the lake is the ___.","options":["quiet","quietest","quieter"],"correct":1},{"question":"We need ___ warm clothes.","options":["take","taking","to take"],"correct":2},{"question":"Choose a correct invitation.","options":["Would you like to join us?","Would you like join us?","Would you liking to join us?"],"correct":0},{"question":"They crossed the wet path ___.","options":["careful","carefully","more careful"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000360081', '00000000-0000-4000-8000-000000003608', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Напишите о настоящем или вымышленном дне на природе. Укажите место и погоду, сравните два места и опишите одно действие наречием, например slowly или carefully. Объясните, почему день запомнился.', 'Табиғатта өткен нақты не ойдан шығарылған күн туралы жазыңыз. Қайда барғаныңызды, ауа райының қандай болғанын айтыңыз. Екі орынды салыстырып, бір әрекетті slowly не carefully сияқты үстеумен сипаттаңыз. Күннің неге есте қалғанын жазыңыз.', 'Write about a real or imaginary day outdoors. Say where you went and what the weather was like. Compare two places, describe one action with an adverb such as slowly or carefully, and say why the day was memorable.', '{"min_words":20,"max_words":60,"checklist":["Describe the place and weather.","Compare two places and use an adverb of manner.","Explain why the day was memorable."]}'::jsonb, '00000000-0000-4000-8000-000000360082', '00000000-0000-4000-8000-000000003608', 2) on conflict do nothing;
 commit;

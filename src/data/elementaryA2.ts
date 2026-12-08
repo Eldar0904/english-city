@@ -1,7 +1,7 @@
 import type { SeedCourse, SeedLesson } from "./seed.ts";
 import type { Locale, QuizQuestion, Task, VocabWord } from "../lib/types.ts";
 import { elementaryA2Units, type LocalText, type Unit } from "./elementaryA2Units.ts";
-import { clothesAndShoppingUnit } from "./elementaryA2Units7to8.ts";
+import { clothesAndShoppingUnit, outdoorsUnit } from "./elementaryA2Units7to8.ts";
 
 const id = (number: number) => `00000000-0000-4000-8000-${String(number).padStart(12, "0")}`;
 export const ELEMENTARY_A2_SLUG = "elementary-a2";
@@ -64,9 +64,12 @@ function buildUnitLessons(units: Unit[], ids: IdPlan, firstUnitNumber = 1): Seed
     };
   };
 
+  let next = 1;
   return units.flatMap((unit, unitIndex) => {
     const number = firstUnitNumber + unitIndex;
-    const first = 4 * unitIndex + 1;
+    const first = next;
+    const review = unit.lessons.length + 1;
+    next += review;
     return [
       ...unit.lessons.map((item, index) => {
         const vocabulary = task("vocabulary", labels.vocabulary, labels.vocabularyPrompt, { words: words(item.words) });
@@ -92,7 +95,7 @@ function buildUnitLessons(units: Unit[], ids: IdPlan, firstUnitNumber = 1): Seed
           activities,
         );
       }),
-      makeLesson(first + 3, numberedTitle(`${number}.4`, labels.review), unit.outcome, 30,
+      makeLesson(first + review - 1, numberedTitle(`${number}.${review}`, labels.review), unit.outcome, 30,
         (locale) => [
           `## ${labels.language[locale]}`,
           cases(unit.lessons.map((item) => item.rule[locale])),
@@ -109,11 +112,15 @@ function buildUnitLessons(units: Unit[], ids: IdPlan, firstUnitNumber = 1): Seed
 }
 
 function unitSections(units: Unit[], lessons: SeedLesson[], firstUnitNumber = 1) {
+  let start = 0;
   return units.map((unit, index) => {
     const number = firstUnitNumber + index;
+    const count = unit.lessons.length + 1;
+    const lessonIds = new Set(lessons.slice(start, start + count).map((lesson) => lesson.id));
+    start += count;
     return {
       title: localized(`Unit ${number} · ${unit.title.en}`, `${number}-бөлім · ${unit.title.kk}`, `Раздел ${number} · ${unit.title.ru}`),
-      lessonIds: new Set(lessons.slice(index * 4, index * 4 + 4).map((lesson) => lesson.id)),
+      lessonIds,
     };
   });
 }
@@ -138,9 +145,9 @@ export const elementaryA2Course: SeedCourse = {
 
 export const elementaryA2Sections = unitSections(elementaryA2Units, lessons);
 
-// The American edition's Unit 7 (clothes and shopping), moved out of Elementary English when it switched to the British Unit 7.
+// The American edition's Units 7 and 8, moved out of Elementary English when it switched to the British Units 7 and 8.
 export const AMERICAN_SLUG = "american-english-a2";
-const americanUnits = [clothesAndShoppingUnit];
+const americanUnits = [clothesAndShoppingUnit, outdoorsUnit];
 const americanLessons = buildUnitLessons(americanUnits, { course: 600, lessonBase: 3600, taskBase: 360000 }, 7);
 
 export const americanCourse: SeedCourse = {
@@ -149,12 +156,12 @@ export const americanCourse: SeedCourse = {
   title: "American English",
   title_kk: "American English",
   title_en: "American English",
-  subtitle: "Американский вариант · Раздел 7: одежда и покупки",
-  subtitle_kk: "Американдық нұсқа · 7-бөлім: киім және сауда",
-  subtitle_en: "American edition · Unit 7: Clothes and shopping",
+  subtitle: "Американский вариант · Разделы 7–8",
+  subtitle_kk: "Американдық нұсқа · 7–8-бөлім",
+  subtitle_en: "American edition · Units 7–8: Clothes and shopping, Outdoor places and plans",
   description: "Уроки по американскому варианту программы Elementary: опишите, во что одеты люди и что они делают сейчас, сравните привычки с сегодняшним днём и купите одежду в магазине.",
   description_kk: "Elementary бағдарламасының американдық нұсқасы бойынша сабақтар: адамдардың не киіп жүргенін және қазір не істеп жатқанын сипаттаңыз, әдеттерді бүгінгі күнмен салыстырыңыз және дүкеннен киім сатып алыңыз.",
-  description_en: "Lessons from the American edition of the Elementary syllabus: describe what people are wearing and doing now, compare habits with today, and buy clothes in a store.",
+  description_en: "Lessons from the American edition of the Elementary syllabus: describe what people are wearing and doing now, buy clothes in a store, compare outdoor places, and invite a friend for a day outside.",
   level: "A2", category: "general", glyph: "general",
   cover_url: "/images/english-city/elementary-a2.webp", is_published: true, sort: 26, lessons: americanLessons,
 };
