@@ -15,7 +15,7 @@ const sampleCourse = "everyday-english-b1";
 const otherSampleCourses = ["first-steps-a1", ELEMENTARY_A2_SLUG, "clear-pronunciation-a2", "business-english-b2"];
 
 export default function Launch() {
-  const { locale, setLocale, price, lessonText } = useI18n();
+  const { locale, setLocale, price, courseText } = useI18n();
   const copy = launchCopy[locale];
   const { query } = useLocation();
   const invite = query.get("ref");
@@ -103,7 +103,7 @@ export default function Launch() {
               return (
                 <Link className="launch-trial" to={`/lessons/${lesson.id}`} key={lesson.id} onClick={continueInCurrentLanguage}>
                   {cover && <img src={cover} alt="" width={1440} height={960} loading="lazy" decoding="async" />}
-                  <span className="launch-trial-caption"><span className="launch-trial-level">{trialCourse.level}</span><strong>{lessonText(lesson, "title")}</strong></span>
+                  <span className="launch-trial-caption"><span className="launch-trial-level">{trialCourse.level}</span><strong>{courseText(lesson, "title")}</strong></span>
                 </Link>
               );
             })}

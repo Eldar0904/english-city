@@ -15,7 +15,7 @@ import { Badge, Button, Empty, ErrorState, Loading, Notice, useToast } from "../
 import { errorText } from "../lib/util";
 
 export default function LessonPage({ id }: { id: string }) {
-  const { t, pick, lessonText } = useI18n();
+  const { t, courseText } = useI18n();
   const { profile, hasAccess } = useAuth();
   const toast = useToast();
   const view = useAsync(() => backend.getLesson(id), [id, profile?.id, hasAccess]);
@@ -40,7 +40,7 @@ export default function LessonPage({ id }: { id: string }) {
   const next = lessons[index + 1];
   const done = completed.has(lesson.id);
   const video = materials?.video_url ? embedUrl(materials.video_url) : null;
-  const body = materials ? lessonText(materials, "body") : "";
+  const body = materials ? courseText(materials, "body") : "";
   const cover = materials ? lessonCoverUrl(course, lesson) : undefined;
 
   const markDone = async () => {
@@ -64,10 +64,10 @@ export default function LessonPage({ id }: { id: string }) {
           <Link to="/courses">{t("nav.courses")}</Link>
           <ChevronRight strokeWidth={1.75} />
           <Link to={`/courses/${course.slug}`} lang="en">
-            {pick(course, "title")}
+            {courseText(course, "title")}
           </Link>
           <ChevronRight strokeWidth={1.75} />
-          <span>{lessonText(lesson, "title")}</span>
+          <span>{courseText(lesson, "title")}</span>
         </nav>
         <div className="lesson-layout">
           <div className="lesson-main">
@@ -83,8 +83,8 @@ export default function LessonPage({ id }: { id: string }) {
                   </Badge>
                 )}
               </div>
-              <h1 className="h1">{lessonText(lesson, "title")}</h1>
-              {lessonText(lesson, "summary") && <p className="lead">{lessonText(lesson, "summary")}</p>}
+              <h1 className="h1">{courseText(lesson, "title")}</h1>
+              {courseText(lesson, "summary") && <p className="lead">{courseText(lesson, "summary")}</p>}
             </header>
 
             {!materials ? (
@@ -96,7 +96,7 @@ export default function LessonPage({ id }: { id: string }) {
                   <div className="video">
                     <iframe
                       src={video}
-                      title={lessonText(lesson, "title")}
+                      title={courseText(lesson, "title")}
                       loading="lazy"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
@@ -154,7 +154,7 @@ export default function LessonPage({ id }: { id: string }) {
               <span className="caption">
                 {course.level} · {t("lesson.contents")}
               </span>
-              <b lang="en">{pick(course, "title")}</b>
+              <b lang="en">{courseText(course, "title")}</b>
             </div>
             {lessons.map((item) => {
               const open = hasAccess || item.is_free;
@@ -168,7 +168,7 @@ export default function LessonPage({ id }: { id: string }) {
                   aria-current={item.id === lesson.id ? "page" : undefined}
                 >
                   <Icon strokeWidth={1.75} />
-                  <span>{lessonText(item, "title")}</span>
+                  <span>{courseText(item, "title")}</span>
                   <span className="caption num">{item.minutes}′</span>
                 </Link>
               );
