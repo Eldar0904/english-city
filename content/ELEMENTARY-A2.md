@@ -80,6 +80,8 @@ Elementary Unit 8 follows the British edition's **Food and drink**, with four le
 
 The unit is written in English only, because course content is shown in English in every interface language. The earlier American-edition Unit 8, **Outdoor places and plans**, moved unchanged to the American English course as its Unit 8. Demo stores upgrade to version 10. On a hosted database, apply `20261208120000_british_unit_8_and_american_unit_8.sql`.
 
+**Listening (added later):** lessons 8.1, 8.3 and 8.4 end with a **Listen and answer** task: an original recorded conversation (two flatmates checking the fridge, two friends cooking potato soup, two friends ordering in a restaurant) with 5–6 questions and a transcript after checking. Each lesson can take a `listening` field; it becomes the last task, so earlier task ids stay the same. The recordings are `public/audio/tests/lesson-8-*.mp3`, made by `npm run audio`. Demo stores upgrade to version 19. On a hosted database, apply `20261209100000_unit_8_listening.sql`.
+
 ## Unit 9: British edition
 
 Elementary Unit 9 follows the British edition's **Shopping**, with four lessons and a review (lessons 34–38). It is a new unit, so nothing moved and no existing lessons changed. The grammar and vocabulary match the book's Unit 9 wordlist and Progress Test, but every sentence and question is original.

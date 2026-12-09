@@ -1,5 +1,5 @@
 // Records natural-voice MP3s for the site: every vocabulary word and pronunciation phrase in the courses
-// (public/audio/clips) and the listening recordings of the tests (public/audio/tests).
+// (public/audio/clips) and the listening recordings of the tests and lessons (public/audio/tests).
 // Usage: node scripts/build-audio.ts   (needs Python with edge-tts installed, and ffmpeg on PATH)
 // Set TTS_PYTHON to the Python that has edge-tts. Clips that already exist are kept; a test recording is
 // made again when its script changes. Then src/data/audioClips.json lists the clips the site can play.
@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { seedCourses } from "../src/data/seed.ts";
 import { testRecordings } from "../src/data/elementaryTests.ts";
+import { lessonRecordings } from "../src/data/elementaryA2Units.ts";
 import { clipKey } from "../src/lib/clipKey.ts";
 
 const BRITISH = "en-GB-SoniaNeural";
@@ -25,7 +26,7 @@ for (const course of seedCourses) {
     }
 }
 
-const recordings = testRecordings.map((recording) => {
+const recordings = [...testRecordings, ...lessonRecordings].map((recording) => {
   const used = { f: 0, m: 0 };
   const voiceOf = Object.fromEntries(Object.entries(recording.voices).map(([name, kind]) => [name, VOICES[kind][used[kind]++ % 2]]));
   const turns = recording.script.split("\n").map((line) => {
