@@ -22,6 +22,8 @@ const labels = {
   speaking: localized("Listen and speak", "Тыңдаңыз және айтыңыз", "Послушайте и произнесите"),
   speakingPrompt: localized("Listen, repeat each phrase, and record yourself.", "Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.", "Послушайте, повторите каждую фразу и запишите свой голос."),
   writing: localized("Put it into writing", "Жазып көріңіз", "Письменное задание"),
+  listening: localized("Listen and answer", "Тыңдап, жауап беріңіз", "Послушайте и ответьте"),
+  listeningPrompt: localized("Listen to the conversation and choose the correct answers. You can play it more than once.", "Әңгімені тыңдап, дұрыс жауапты таңдаңыз. Бірнеше рет тыңдауға болады.", "Послушайте разговор и выберите правильные ответы. Можно слушать несколько раз."),
   review: localized("Review and use it", "Қайталау және қолдану", "Повторение и практика"),
 };
 
@@ -120,6 +122,9 @@ function buildUnitLessons(units: Unit[], ids: IdPlan, firstUnitNumber = 1, tests
               ...(item.writing ? [task("writing", labels.writing, item.writing.prompt, { min_words: 30, max_words: 90, checklist: item.writing.checklist })] : []),
             ]
           : [vocabulary, speaking, quiz];
+        if (item.listening) activities.push(task("quiz", labels.listening, labels.listeningPrompt, {
+          ...questions(item.listening.questions), audio: `/audio/tests/${item.listening.audio.file}.mp3`, script: item.listening.audio.script,
+        }));
         return makeLesson(keyOf(index), numberedTitle(`${number}.${index + 1}`, item.title), item.goal, item.intro ? 45 : 25,
           (locale) => [
             ...(item.intro ?? []).flatMap((section) => [`## ${section.heading[locale]}`, section.text[locale]]),

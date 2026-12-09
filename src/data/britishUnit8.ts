@@ -21,6 +21,53 @@ const breakfastArticle = [
   "> **Kazakhstan.** Many people start the day with tea with milk, bread, butter and sometimes baursaks. How many cups of tea do you drink in the morning?",
 ].join("\n\n");
 
+// Original conversations for the listening tasks, recorded by scripts/build-audio.ts. One line per turn: "Name: words".
+const fridgeTalk = [
+  "Mira: Ali, I want to make pasta for dinner tonight. Is there any pasta in the cupboard?",
+  "Ali: Let me look. Yes, there's a big packet.",
+  "Mira: Great. And are there any tomatoes?",
+  "Ali: There are some tomatoes, but only two. Oh, and there's a tin of tomatoes, too.",
+  "Mira: Perfect. Is there any cheese in the fridge?",
+  "Ali: No, there isn't any cheese. I ate it yesterday. Sorry!",
+  "Mira: Ali! OK, I can buy some cheese after work. What about mushrooms?",
+  "Ali: There aren't any mushrooms, but there are some eggs.",
+  "Mira: We don't need eggs for pasta. Can you buy some mushrooms on your way home?",
+  "Ali: Sure. And some crisps?",
+  "Mira: No crisps! We have dinner at seven.",
+].join("\n");
+
+const soupTalk = [
+  "Arman: Dana, can you help me? I want to make my grandmother's potato soup.",
+  "Dana: Sure. What do I do first?",
+  "Arman: Take four potatoes and an onion. Peel the potatoes and chop them into small pieces.",
+  "Dana: OK. And the onion?",
+  "Arman: Chop the onion, too, and fry it in a little butter for five minutes.",
+  "Dana: Mmm, it smells good! What's next?",
+  "Arman: Put the potatoes and the onion in a big pot. Add some water and a little salt.",
+  "Dana: How long does it cook?",
+  "Arman: About twenty minutes. Then we mix it, and at the end we grate some cheese on top.",
+  "Dana: Do we serve it with bread?",
+  "Arman: Yes, with hot bread. My grandmother always says: soup without bread isn't dinner!",
+].join("\n");
+
+const restaurantTalk = [
+  "Waiter: Good evening. Are you ready to order?",
+  "Aliya: Yes, I think so. What's in the chicken salad?",
+  "Waiter: Chicken, lettuce, tomatoes and a little cheese.",
+  "Aliya: Lovely. I'd like the chicken salad, please.",
+  "Saule: And is the vegetable soup spicy?",
+  "Waiter: Just a little. It comes with some fresh bread.",
+  "Saule: OK, I'll have the soup, then. Could I have a glass of water, too?",
+  "Waiter: Of course. And for you? Anything to drink?",
+  "Aliya: An orange juice, please.",
+  "Waiter: Anything else? Our honey cake is very popular.",
+  "Saule: Not now, thanks. Maybe later!",
+  "Aliya: Excuse me! Could we have the bill, please?",
+  "Waiter: Of course. That's eight thousand four hundred tenge.",
+  "Saule: Can we pay by card?",
+  "Waiter: Yes, no problem.",
+].join("\n");
+
 /** Unit 8 of the British edition syllabus: food and drink. Original English City lessons. */
 export const britishUnit8: Unit = {
   title: en("Food and drink"),
@@ -58,6 +105,16 @@ export const britishUnit8: Unit = {
         q("Would you like ___ tea?", ["any", "some", "a"], 1),
         q("Are there ___ mushrooms on the pizza?", ["any", "a", "much"], 0),
       ],
+      listening: {
+        audio: { file: "lesson-8-1", voices: { Mira: "f", Ali: "m" }, script: fridgeTalk },
+        questions: [
+          q("What does Mira want to make for dinner?", ["Pasta", "An omelette", "Soup"], 0),
+          q("How many fresh tomatoes are there?", ["None", "Two", "Six"], 1),
+          q("Why isn't there any cheese?", ["Mira forgot to buy it.", "It was bad.", "Ali ate it yesterday."], 2),
+          q("What does Ali have to buy on his way home?", ["Eggs", "Mushrooms", "Crisps"], 1),
+          q("What does Mira say about crisps?", ["No crisps!", "Buy two packets.", "Buy a big bag."], 0),
+        ],
+      },
     },
     {
       title: en("What we eat"),
@@ -129,6 +186,16 @@ export const britishUnit8: Unit = {
         q("Cut the carrot into small pieces. Which verb means this?", ["chop", "fry", "serve"], 0),
         q("Put the cake in ___ oven for forty minutes.", ["a", "the", "an"], 1),
       ],
+      listening: {
+        audio: { file: "lesson-8-3", voices: { Arman: "m", Dana: "f" }, script: soupTalk },
+        questions: [
+          q("Whose recipe is it?", ["Dana's", "His mother's", "His grandmother's"], 2),
+          q("How many potatoes do they need?", ["Four", "Two", "Five"], 0),
+          q("What do they fry the onion in?", ["Oil", "Butter", "Water"], 1),
+          q("How long does the soup cook?", ["Five minutes", "About twenty minutes", "An hour"], 1),
+          q("What do they put on top at the end?", ["Bread", "Salt", "Cheese"], 2),
+        ],
+      },
     },
     {
       title: en("Ordering in a restaurant"),
@@ -155,6 +222,17 @@ export const britishUnit8: Unit = {
         q("You want to pay. What do you say?", ["Could we have the menu?", "Could we have the bill, please?", "Is it spicy?"], 1),
         q("___ like the fish, please.", ["I'd", "I'm", "I have"], 0),
       ],
+      listening: {
+        audio: { file: "lesson-8-4", voices: { Waiter: "m", Aliya: "f", Saule: "f" }, script: restaurantTalk },
+        questions: [
+          q("What's in the chicken salad?", ["Chicken, lettuce, tomatoes and cheese", "Chicken, rice and mushrooms", "Chicken and potatoes"], 0),
+          q("Is the vegetable soup spicy?", ["Very spicy", "A little", "Not at all"], 1),
+          q("What does Aliya drink?", ["Water", "Tea", "Orange juice"], 2),
+          q("Do they order the honey cake?", ["Yes, two pieces.", "No, not now.", "Yes, one piece."], 1),
+          q("How much is the bill?", ["8,400 tenge", "4,800 tenge", "8,000 tenge"], 0),
+          q("How do they pay?", ["In cash", "By card", "They don't pay."], 1),
+        ],
+      },
     },
   ],
   checkpoint: [

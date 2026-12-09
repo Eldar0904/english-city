@@ -1,4 +1,5 @@
 import type { QuizQuestion } from "../lib/types.ts";
+import type { TestAudio } from "./elementaryTests.ts";
 import { britishUnit4 } from "./britishUnit4.ts";
 import { britishUnit5 } from "./britishUnit5.ts";
 import { britishUnit6 } from "./britishUnit6.ts";
@@ -26,6 +27,8 @@ type Lesson = {
   reading?: QuizQuestion[];
   /** A writing task inside the lesson, sent to the teacher. */
   writing?: { prompt: LocalText; checklist: string[] };
+  /** A recorded conversation with questions, added as the last task so earlier task ids stay the same. */
+  listening?: { audio: TestAudio; questions: QuizQuestion[] };
 };
 export type Unit = {
   title: LocalText;
@@ -186,3 +189,6 @@ export const elementaryA2Units: Unit[] = [
   britishUnit11,
   britishUnit12,
 ];
+
+/** The recorded conversations in the unit lessons, for scripts/build-audio.ts. */
+export const lessonRecordings: TestAudio[] = elementaryA2Units.flatMap((unit) => unit.lessons.flatMap((lesson) => (lesson.listening ? [lesson.listening.audio] : [])));
