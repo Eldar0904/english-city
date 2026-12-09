@@ -41,6 +41,19 @@ const checkpoints = [
     ['Advice about forgotten deadlines:', ['You should use a calendar.','You should to use a calendar.','You has to calendar.'],0,'Should + base verb gives a suggestion.'],
   ],
 ];
+// Instructions stay in English for every language. Only the support notes change:
+// Russian meanings and notes for ru, Kazakh for kk, none for en.
+const supportLabel = { ru: 'Russian support: ', kk: 'Kazakh support: ', en: null };
+const localBody = (body, locale) => body
+  .split(/\r?\n\r?\n/)
+  .filter(paragraph => !/^(Russian|Kazakh) support: /.test(paragraph) || paragraph.startsWith(supportLabel[locale] ?? '\0'))
+  .join('\n\n')
+  // The lesson renderer supports lists, not Markdown tables.
+  .replace(/^\| Phrase \| Russian support \| Kazakh support \| Example \|\r?\n\|[-| ]+\|\r?\n/gm, '')
+  .replace(/^\| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$/gm, (_, phrase, ru, kk, example) =>
+    locale === 'en'
+      ? `- **${phrase.trim()}** — ${example.trim()}`
+      : `- **${phrase.trim()}** — ${(locale === 'kk' ? kk : ru).trim()}. ${example.trim()}`);
 const sections = [...source.matchAll(/^### ([123])\.([1-6]) (.+?) · (\d+) minutes\r?\n([\s\S]*?)(?=^### |^## |$(?![\s\S]))/gm)];
 if (sections.length !== 18) throw new Error(`Expected 18 lessons, found ${sections.length}`);
 const lessons = sections.map((m, index) => {
@@ -52,7 +65,7 @@ const lessons = sections.map((m, index) => {
   const tasks = [];
   const task = (kind, title, prompt, data) => tasks.push({id: uuid(200000 + index * 10 + tasks.length),lesson_id:lessonId,sort:tasks.length+1,kind,title,title_kk:title,title_en:title,prompt,prompt_kk:prompt,prompt_en:prompt,data});
   if (number === 1) {
-    const words = [...body.matchAll(/^\| ([^|]+) \| ([^|]+) \| ([^|]+) \|$/gm)].slice(1).map(row => ({term:row[1].trim(),ru:row[2].trim(),kk:'',example:row[3].trim()}));
+    const words = [...body.matchAll(/^\| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$/gm)].slice(1).map(row => ({term:row[1].trim(),ru:row[2].trim(),kk:row[3].trim(),example:row[4].trim()}));
     task('vocabulary','Useful phrases','Recall the phrase, check its meaning and say your own example.',{words});
     task('pronunciation','Say it clearly','Listen to each example, repeat it, then record yourself.',{phrases:words.slice(0,6).map(w=>({text:w.example}))});
   }
@@ -64,9 +77,8 @@ const lessons = sections.map((m, index) => {
   // Free speech is submitted as a written script with an explicit recording activity
   // in the materials; fixed-phrase pronunciation must not pretend to grade free speech.
   task('writing', written ? 'Your writing' : 'Your response', written ?? `${spoken ?? summary}\nWrite your response or the script for your conversation. Complete the speaking activity aloud as well.`,{min_words:number===6?80:30,max_words:number===6?100:120,checklist:['I completed the task.','I checked the target grammar.','I used phrases from this unit.']});
-  // The lesson renderer supports lists, not Markdown tables.
-  body = body.replace(/^\| Phrase \| Russian support \| Example \|\r?\n\|[-| ]+\|\r?\n/gm,'').replace(/^\| ([^|]+) \| ([^|]+) \| ([^|]+) \|$/gm,(_,phrase,meaning,example)=>`- **${phrase.trim()}** — ${meaning.trim()}. ${example.trim()}`);
-  return {id:lessonId,course_id:courseId,sort:index+1,title,title_kk:title,title_en:title,summary,summary_kk:summary,summary_en:summary,minutes:Number(m[4]),is_free:index===0,is_published:true,materials:{lesson_id:lessonId,video_url:'',body,body_kk:body,body_en:body},tasks};
+  const materials = {lesson_id:lessonId,video_url:'',body:localBody(body,'ru'),body_kk:localBody(body,'kk'),body_en:localBody(body,'en')};
+  return {id:lessonId,course_id:courseId,sort:index+1,title,title_kk:title,title_en:title,summary,summary_kk:summary,summary_en:summary,minutes:Number(m[4]),is_free:index===0,is_published:true,materials,tasks};
 });
 writeFileSync(new URL('../src/data/preIntermediate.ts',import.meta.url),`// Generated from content/pre-intermediate-units-1-3.md.\nimport type { SeedLesson } from './seed';\nexport const preIntermediateLessons: SeedLesson[] = ${JSON.stringify(lessons,null,2)};\n`);
 console.log(`Generated ${lessons.length} lessons and ${lessons.reduce((n,l)=>n+l.tasks.length,0)} tasks.`);

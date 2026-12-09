@@ -623,3 +623,22 @@ describe("Unit 8 listening", () => {
     expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(19);
   });
 });
+
+describe("pre-intermediate support notes", () => {
+  it("gives each language its own support notes", () => {
+    const lessons = seedCourses.find(c => c.slug === "everyday-english-b1")!.lessons.filter(l => l.is_published);
+    for (const { materials: m, tasks } of lessons) {
+      expect(m.body_en).not.toMatch(/\p{Script=Cyrillic}/u);
+      expect(m.body_kk).not.toContain("Russian support:");
+      expect(m.body).not.toContain("Kazakh support:");
+      for (const word of tasks.flatMap(t => t.data.words ?? [])) {
+        expect(word.ru).not.toBe("");
+        expect(word.kk).not.toBe("");
+      }
+    }
+    const first = lessons[0].materials;
+    expect(first.body).toContain("ходить на прогулку");
+    expect(first.body_kk).toContain("серуенге шығу");
+    expect(first.body_kk).not.toContain("ходить на прогулку");
+  });
+});

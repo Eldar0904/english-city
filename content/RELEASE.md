@@ -2,7 +2,7 @@
 
 The course formerly displayed as Everyday English is now Pre-Intermediate Course. Its ID and `everyday-english-b1` URL remain stable for existing links and references. The database level remains B1 because the current application only supports single CEFR levels; the visible subtitle explains the A2 → B1 progression.
 
-The first three units follow Cutting Edge third edition's sequence, with original English City content. There are 18 published lessons, vocabulary and pronunciation activities, three ten-question checkpoints, and teacher-reviewed written responses. Free-speaking activities are in the lesson text; learners can submit scripts through writing tasks. Dialogues are clearly labelled as transcript practice because recordings are not yet available. English is the instructional language with Russian support; complete Kazakh localization remains outstanding.
+The first three units follow Cutting Edge third edition's sequence, with original English City content. There are 18 published lessons, vocabulary and pronunciation activities, three ten-question checkpoints, and teacher-reviewed written responses. Free-speaking activities are in the lesson text; learners can submit scripts through writing tasks. Dialogues are clearly labelled as transcript practice because recordings are not yet available. English is the instructional language for every interface language. Russian pages show Russian vocabulary meanings and grammar notes, Kazakh pages show Kazakh ones, and English pages show neither. Instructions are not translated.
 
 The editorial source is `pre-intermediate-units-1-3.md`. Rebuild the native lessons with `node scripts/build-pre-intermediate.mjs`, then run `npm run seed:sql`. The answer key stays in this editorial file; it is not included in the lesson material. Checkpoint answers are provided by the quiz feedback.
 
@@ -19,3 +19,7 @@ Production prerequisites: enable Email/password signup in Supabase Auth; set the
 ## Checks
 
 Run `npm test`, `npm run lint`, `npm run build`, and `npm run seed:sql`. Test live signup and apply the SQL migration on the intended project before confirming the production release. Pushing Git does not itself run a Supabase migration.
+
+## Kazakh support notes
+
+Apply the `pre_intermediate_kazakh_support` migration to an existing Supabase project after the earlier migrations. It changes only the Kazakh and English lesson texts of six lessons (1.1, 1.2, 2.1, 2.3, 3.1, 3.3) and the three vocabulary flashcard sets. Each row is updated only while it still holds the original generated text, so content edited in the admin panel is left unchanged. Russian text, progress and submissions are not touched. A native speaker should check the Kazakh wording in `pre-intermediate-units-1-3.md` before release.
