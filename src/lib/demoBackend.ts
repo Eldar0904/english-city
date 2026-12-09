@@ -423,7 +423,7 @@ export function createDemoBackend({ classMode = false, onSubmit }: DemoOptions =
       setSession(user.id);
     },
     async signUp({ email, password, full_name, phone }) {
-      if (!signupPasswordIsValid(password)) throw new Error("Password must contain 4–8 characters.");
+      if (!signupPasswordIsValid(password)) throw new Error("Password must be at least 8 characters.");
       if (db.users.some((u) => u.email.toLowerCase() === email.trim().toLowerCase())) {
         throw new Error("User already registered");
       }

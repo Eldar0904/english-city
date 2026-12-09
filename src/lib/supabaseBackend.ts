@@ -46,7 +46,7 @@ export function createSupabaseBackend(): Backend {
       check(await db.auth.signInWithPassword({ email, password }));
     },
     async signUp({ email, password, full_name, phone }) {
-      if (!signupPasswordIsValid(password)) throw new Error("Password must contain 4–8 characters.");
+      if (!signupPasswordIsValid(password)) throw new Error("Password must be at least 8 characters.");
       const data = check(
         await db.auth.signUp({
           email,

@@ -35,13 +35,13 @@ describe("pre-intermediate content", () => {
     expect(lessons.filter(l=>l.tasks.some(t=>t.kind==='quiz'))).toHaveLength(3);
     expect(seedPlans[0].price).toBe(7700);
   });
-  it.each([['123',false],['1234',true],['abcdefgh',true],['abcdefghi',false],['!!!!',true]])("validates length without complexity: %s",(password,valid)=>{
+  it.each([['1234',false],['abcdefg',false],['abcdefgh',true],['!!!!!!!!',true],['correct horse battery staple',true],['a'.repeat(72),true],['a'.repeat(73),false],['ж'.repeat(36),true],['ж'.repeat(37),false]])("validates length without complexity: %s",(password,valid)=>{
     expect(signupPasswordIsValid(password)).toBe(valid);
   });
   it("registers with email/password and preserves the account through the demo upgrade", async () => {
     localStorage.clear();
     const api = createDemoBackend();
-    await api.signUp({email:'learner@example.com',password:'1234',full_name:'',phone:''});
+    await api.signUp({email:'learner@example.com',password:'12345678',full_name:'',phone:''});
     const user = await api.currentUserId();
     const stored = JSON.parse(localStorage.getItem('ec-demo-db')!);
     stored.version = 5;
@@ -57,7 +57,7 @@ describe("pre-intermediate content", () => {
     expect(await upgraded.currentUserId()).toBe(user);
     expect((await upgraded.getCourse('everyday-english-b1'))!.lessons).toHaveLength(18);
     await upgraded.signOut();
-    await upgraded.signIn('learner@example.com','1234');
+    await upgraded.signIn('learner@example.com','12345678');
     expect(await upgraded.currentUserId()).toBe(user);
     const updated = JSON.parse(localStorage.getItem('ec-demo-db')!);
     expect(updated.payments).toEqual(stored.payments);
@@ -70,7 +70,7 @@ describe("Elementary A2", () => {
   it("extends v7 stores without changing existing lessons, submissions, or progress", async () => {
     localStorage.clear();
     const api = createDemoBackend();
-    await api.signUp({ email: "units7@example.com", password: "abcd12", full_name: "Learner", phone: "" });
+    await api.signUp({ email: "units7@example.com", password: "abcd1234", full_name: "Learner", phone: "" });
     const user = (await api.currentUserId())!;
     await api.completeLesson(user, elementaryA2Course.lessons[0].id);
     const stored = JSON.parse(localStorage.getItem("ec-demo-db")!);
@@ -117,7 +117,7 @@ describe("Elementary A2", () => {
   it("upgrades a v6 demo account without resetting its previously saved work", async () => {
     localStorage.clear();
     const existing = createDemoBackend();
-    await existing.signUp({ email: "existing@example.com", password: "p6xr", full_name: "", phone: "" });
+    await existing.signUp({ email: "existing@example.com", password: "p6xr-safe", full_name: "", phone: "" });
     const user = (await existing.currentUserId())!;
     const course = (await existing.getCourse("first-steps-a1"))!;
     await existing.completeLesson(user, course.lessons[0].id);
