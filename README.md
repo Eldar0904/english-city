@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Сайт откроется на http://localhost:5173. Без ключей Supabase он работает в демо-режиме: данные хранятся в браузере, а на странице входа можно зайти как студент или как администратор. Как подключить настоящую базу, описано в [supabase/README.md](supabase/README.md).
+Сайт откроется на http://localhost:5173. Без ключей Supabase он работает в режиме класса: без регистрации и оплаты, все уроки открыты. С переменной `VITE_DEMO_MODE=true` включается демо, где можно зайти как студент или как администратор. Как подключить настоящую базу, описано в [supabase/README.md](supabase/README.md).
 
 ## Команды
 
@@ -22,6 +22,7 @@ npm run dev
 | `npm run lint` | ESLint |
 | `npm run build` | проверка типов и сборка в `dist/` |
 | `npm run seed:sql` | пересобрать `supabase/seed.sql` из `src/data/seed.ts` |
+| `npm run setup:sql` | пересобрать файлы для новой базы в `supabase/setup/` |
 
 ## Структура
 

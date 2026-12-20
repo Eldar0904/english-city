@@ -12,7 +12,7 @@ import { useAsync } from "../lib/useAsync";
 import "../styles/launch.css";
 
 const sampleCourse = "everyday-english-b1";
-const otherSampleCourses = ["first-steps-a1", ELEMENTARY_A2_SLUG, "clear-pronunciation-a2", "business-english-b2"];
+const otherSampleCourses = [ELEMENTARY_A2_SLUG];
 
 export default function Launch() {
   const { locale, setLocale, price, courseText } = useI18n();

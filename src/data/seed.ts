@@ -53,9 +53,9 @@ export const seedPlans: Plan[] = [
     title: "12 месяцев",
     title_kk: "12 ай",
     title_en: "12 months",
-    description: "Весь путь от A1 до B2 в своём темпе.",
-    description_kk: "A1-ден B2-ге дейінгі бүкіл жол өз қарқыныңызбен.",
-    description_en: "The whole path from A1 to B2 at your own pace.",
+    description: "Целый год занятий в своём темпе.",
+    description_kk: "Бір жыл бойы өз қарқыныңызбен оқыңыз.",
+    description_en: "A full year of lessons at your own pace.",
     days: 365,
     price: 56900,
     old_price: 84000,
@@ -129,7 +129,7 @@ const originalCourses: SeedCourse[] = [
     category: "general",
     glyph: "Hi!",
     cover_url: "",
-    is_published: true,
+    is_published: false, // only one or two lessons so far; publish again in the admin when it has enough
     sort: 1,
     lessons: [
       lesson(
@@ -301,7 +301,7 @@ const originalCourses: SeedCourse[] = [
     category: "speaking",
     glyph: "/θ/",
     cover_url: "",
-    is_published: true,
+    is_published: false, // only one or two lessons so far; publish again in the admin when it has enough
     sort: 2,
     lessons: [
       lesson(
@@ -878,7 +878,7 @@ const originalCourses: SeedCourse[] = [
     category: "business",
     glyph: "Re:",
     cover_url: "",
-    is_published: true,
+    is_published: false, // only one or two lessons so far; publish again in the admin when it has enough
     sort: 4,
     lessons: [
       lesson(

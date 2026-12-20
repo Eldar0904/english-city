@@ -13,7 +13,9 @@ describe("English City", () => {
     expect(await screen.findByRole("heading", { name: "Ағылшын тілі курстары" })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("kk");
     expect(await screen.findByText("Pre-Intermediate Course")).toBeInTheDocument();
-    expect(screen.getByText("First Steps")).toBeInTheDocument();
+    expect(screen.getByText("Elementary English")).toBeInTheDocument();
+    // Courses with only one or two lessons stay hidden.
+    for (const title of ["First Steps", "Clear Pronunciation", "Business English"]) expect(screen.queryByText(title)).not.toBeInTheDocument();
   });
 
   it("switches the interface to Russian on request", async () => {
