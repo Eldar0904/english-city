@@ -39,7 +39,7 @@ type DB = {
 
 const DB_KEY = "ec-demo-db";
 const SESSION_KEY = "ec-demo-session";
-const VERSION = 19;
+const VERSION = 20;
 /** An Elementary lesson's id key (id minus 3000): unit lessons are 1, 2, 3 …, tests 300 and up. */
 const lessonKey = (lesson: { id: string }) => Number(lesson.id.slice(-12)) - 3000;
 export const DEMO_ADMIN_ID = "demo-admin";
@@ -264,6 +264,12 @@ function load(): DB {
           parsed.materials.push(materials);
           parsed.tasks.push(...tasks);
         }
+        parsed.version = 19;
+      }
+      if (parsed.version === 19) {
+        // v20 hides the courses that have only one or two lessons.
+        const hidden = new Set(seedCourses.filter((course) => !course.is_published).map((course) => course.id));
+        parsed.courses = parsed.courses.map((course) => hidden.has(course.id) ? { ...course, is_published: false } : course);
         parsed.version = VERSION;
         localStorage.setItem(DB_KEY, JSON.stringify(parsed));
         return parsed;
@@ -423,7 +429,7 @@ export function createDemoBackend({ classMode = false, onSubmit }: DemoOptions =
       setSession(user.id);
     },
     async signUp({ email, password, full_name, phone }) {
-      if (!signupPasswordIsValid(password)) throw new Error("Password must contain 4–8 characters.");
+      if (!signupPasswordIsValid(password)) throw new Error("Password must contain at least 6 characters.");
       if (db.users.some((u) => u.email.toLowerCase() === email.trim().toLowerCase())) {
         throw new Error("User already registered");
       }

@@ -24,9 +24,9 @@ describe("WhatsApp launch page", () => {
   it("carries the landing language into the free beginner lesson, with the lesson itself in English", async () => {
     localStorage.removeItem("ec-locale");
     render(<App />);
-    fireEvent.click(await screen.findByRole("link", { name: /Hello! Let's meet/ }));
-    expect(await screen.findByRole("heading", { name: "Hello! Let's meet" })).toBeInTheDocument();
-    expect(screen.queryByText("Hello! Танысамыз")).not.toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("link", { name: /1\.1 / }));
+    expect(await screen.findByRole("heading", { name: "1.1 The first hello" })).toBeInTheDocument();
+    expect(screen.queryByText("1.1 Алғашқы танысу")).not.toBeInTheDocument();
     expect(screen.getAllByText("Курстар").length).toBeGreaterThan(0);
   });
 

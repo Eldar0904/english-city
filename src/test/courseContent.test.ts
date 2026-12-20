@@ -35,13 +35,13 @@ describe("pre-intermediate content", () => {
     expect(lessons.filter(l=>l.tasks.some(t=>t.kind==='quiz'))).toHaveLength(3);
     expect(seedPlans[0].price).toBe(7700);
   });
-  it.each([['123',false],['1234',true],['abcdefgh',true],['abcdefghi',false],['!!!!',true]])("validates length without complexity: %s",(password,valid)=>{
+  it.each([['12345',false],['123456',true],['abcdefghijkl',true],['a'.repeat(73),false],['!!!!!!',true]])("validates length without complexity: %s",(password,valid)=>{
     expect(signupPasswordIsValid(password)).toBe(valid);
   });
   it("registers with email/password and preserves the account through the demo upgrade", async () => {
     localStorage.clear();
     const api = createDemoBackend();
-    await api.signUp({email:'learner@example.com',password:'1234',full_name:'',phone:''});
+    await api.signUp({email:'learner@example.com',password:'123456',full_name:'',phone:''});
     const user = await api.currentUserId();
     const stored = JSON.parse(localStorage.getItem('ec-demo-db')!);
     stored.version = 5;
@@ -57,12 +57,12 @@ describe("pre-intermediate content", () => {
     expect(await upgraded.currentUserId()).toBe(user);
     expect((await upgraded.getCourse('everyday-english-b1'))!.lessons).toHaveLength(18);
     await upgraded.signOut();
-    await upgraded.signIn('learner@example.com','1234');
+    await upgraded.signIn('learner@example.com','123456');
     expect(await upgraded.currentUserId()).toBe(user);
     const updated = JSON.parse(localStorage.getItem('ec-demo-db')!);
     expect(updated.payments).toEqual(stored.payments);
     expect(updated.submissions).toEqual(stored.submissions);
-    expect(updated.version).toBe(19);
+    expect(updated.version).toBe(20);
   });
 });
 
@@ -92,7 +92,7 @@ describe("Elementary A2", () => {
     expect(result.submissions).toEqual(stored.submissions);
     expect(result.payments).toEqual(stored.payments);
     expect(result.results).toEqual(stored.results);
-    expect(result.version).toBe(19);
+    expect(result.version).toBe(20);
     createDemoBackend();
     expect((await upgraded.getCourse("elementary-a2"))!.lessons).toHaveLength(74);
   });
@@ -117,9 +117,9 @@ describe("Elementary A2", () => {
   it("upgrades a v6 demo account without resetting its previously saved work", async () => {
     localStorage.clear();
     const existing = createDemoBackend();
-    await existing.signUp({ email: "existing@example.com", password: "p6xr", full_name: "", phone: "" });
+    await existing.signUp({ email: "existing@example.com", password: "p6xrab", full_name: "", phone: "" });
     const user = (await existing.currentUserId())!;
-    const course = (await existing.getCourse("first-steps-a1"))!;
+    const course = (await existing.getCourse("everyday-english-b1"))!;
     await existing.completeLesson(user, course.lessons[0].id);
 
     const stored = JSON.parse(localStorage.getItem("ec-demo-db")!);
@@ -189,7 +189,7 @@ describe("British Unit 7 and the American course", () => {
     expect((await upgraded.getLesson(unit7[1].id))!.tasks).toHaveLength(5);
     expect((await upgraded.getCourse(AMERICAN_SLUG))!.lessons).toHaveLength(8);
     expect((await upgraded.getProgress(user)).completed).toContain(unit7[0].id);
-    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(19);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(20);
   });
 
   it("renders https links in lesson text and leaves other links as text", () => {
@@ -234,7 +234,7 @@ describe("British Unit 8", () => {
     expect(lessons[unit8[0].sort - 1].title_en).toBe("8.1 I'm hungry!");
     expect((await upgraded.getCourse(AMERICAN_SLUG))!.lessons).toHaveLength(8);
     expect((await upgraded.getProgress(user)).completed).toContain(unit8[0].id);
-    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(19);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(20);
   });
 });
 
@@ -269,7 +269,7 @@ describe("British Unit 9", () => {
     expect(course.lessons).toHaveLength(74);
     expect(course.course.subtitle_en).toContain("Units 1–12");
     expect((await upgraded.getProgress(user)).completed).toContain(elementaryA2Course.lessons[0].id);
-    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(19);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(20);
   });
 });
 
@@ -303,7 +303,7 @@ describe("British Unit 10", () => {
     expect(course.lessons).toHaveLength(74);
     expect(course.lessons[unit10[0].sort - 1].title_en).toBe("10.1 The right location");
     expect((await upgraded.getProgress(user)).completed).toContain(elementaryA2Course.lessons[33].id);
-    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(19);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(20);
   });
 });
 
@@ -400,7 +400,7 @@ describe("Elementary tests", () => {
     expect((await upgraded.getProgress(user)).completed).toContain(unit5[0].id);
     const midCourse = (await upgraded.getLesson(tests.find((lesson) => lesson.title_en.startsWith("Mid-course"))!.id))!;
     expect(midCourse.tasks.map((task) => task.title_en)).toEqual(["Grammar", "Vocabulary", "Reading", "Listening 1", "Listening 2", "Writing"]);
-    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(19);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(20);
   });
 });
 
@@ -437,7 +437,7 @@ describe("British Unit 11", () => {
     expect(course.lessons.map((lesson) => lesson.title_en)).toEqual(elementaryA2Course.lessons.map((lesson) => lesson.title_en));
     expect(course.course.subtitle_en).toContain("Units 1–12");
     expect((await upgraded.getProgress(user)).completed).toContain(unitLessons(10)[0].id);
-    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(19);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(20);
   });
 });
 
@@ -476,7 +476,7 @@ describe("British Unit 12", () => {
     expect(course.lessons.map((lesson) => lesson.title_en)).toEqual(elementaryA2Course.lessons.map((lesson) => lesson.title_en));
     expect(course.course.subtitle_en).toContain("Units 1–12");
     expect((await upgraded.getProgress(user)).completed).toContain(unitLessons(11)[0].id);
-    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(19);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(20);
   });
 });
 
@@ -513,7 +513,7 @@ describe("British Unit 6", () => {
     expect(course.lessons.map((lesson) => lesson.title_en)).toEqual(elementaryA2Course.lessons.map((lesson) => lesson.title_en));
     expect((await upgraded.getLesson(unit6[2].id))?.tasks).toHaveLength(5);
     expect((await upgraded.getProgress(user)).completed).toContain(unit6[0].id);
-    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(19);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(20);
   });
 });
 
@@ -550,7 +550,7 @@ describe("British Unit 5", () => {
     expect(course.lessons.map((lesson) => lesson.title_en)).toEqual(elementaryA2Course.lessons.map((lesson) => lesson.title_en));
     expect((await upgraded.getLesson(unit5[2].id))?.tasks).toHaveLength(5);
     expect((await upgraded.getProgress(user)).completed).toContain(unit5[0].id);
-    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(19);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(20);
   });
 });
 
@@ -587,7 +587,7 @@ describe("British Unit 4", () => {
     expect(course.lessons.map((lesson) => lesson.title_en)).toEqual(elementaryA2Course.lessons.map((lesson) => lesson.title_en));
     expect((await upgraded.getLesson(unit4[2].id))?.tasks).toHaveLength(5);
     expect((await upgraded.getProgress(user)).completed).toContain(unit4[0].id);
-    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(19);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(20);
   });
 });
 
@@ -620,6 +620,6 @@ describe("Unit 8 listening", () => {
     const upgraded = createDemoBackend({ classMode: true });
     expect((await upgraded.getLesson(unit8[3].id))?.tasks.at(-1)?.title_en).toBe("Listen and answer");
     expect((await upgraded.getProgress(user)).completed).toContain(unit8[0].id);
-    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(19);
+    expect(JSON.parse(localStorage.getItem("ec-demo-db")!).version).toBe(20);
   });
 });

@@ -6,9 +6,12 @@ import { useAuth } from "../lib/auth";
 import { useI18n } from "../lib/i18n";
 import { navigate, useLocation } from "../lib/router";
 import { errorText } from "../lib/util";
-import { signupPasswordIsValid } from "../lib/password";
+import { MAX_PASSWORD, MIN_PASSWORD, signupPasswordIsValid } from "../lib/password";
 import { DemoBar, LocaleSwitch } from "../layout";
 import { Button, Field, Logo, Notice, SPARK } from "../ui";
+
+/** Until the Google provider is set up in Supabase, its button would open an error page. */
+const GOOGLE_SIGN_IN = import.meta.env.VITE_GOOGLE_SIGN_IN === "true";
 
 function GoogleMark() {
   return (
@@ -134,8 +137,8 @@ export default function AuthPage({ mode }: { mode: "login" | "signup" }) {
                     className="input"
                     type="password"
                     required
-                    minLength={mode === "signup" ? 4 : undefined}
-                    maxLength={mode === "signup" ? 8 : undefined}
+                    minLength={mode === "signup" ? MIN_PASSWORD : undefined}
+                    maxLength={mode === "signup" ? MAX_PASSWORD : undefined}
                     autoComplete={mode === "login" ? "current-password" : "new-password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -149,11 +152,15 @@ export default function AuthPage({ mode }: { mode: "login" | "signup" }) {
               </Button>
             </form>
 
-            <div className="or-line">{t("auth.or")}</div>
-            <Button variant="secondary" size="lg" block onClick={() => void google()} type="button">
-              <GoogleMark />
-              {t("auth.google")}
-            </Button>
+            {GOOGLE_SIGN_IN && (
+              <>
+                <div className="or-line">{t("auth.or")}</div>
+                <Button variant="secondary" size="lg" block onClick={() => void google()} type="button">
+                  <GoogleMark />
+                  {t("auth.google")}
+                </Button>
+              </>
+            )}
 
             <p className="auth-switch">
               {mode === "login" ? t("auth.noAccount") : t("auth.haveAccount")}{" "}

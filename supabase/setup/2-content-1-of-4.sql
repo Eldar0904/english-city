@@ -1,0 +1,1480 @@
+-- Step 2. Plans, payment details and courses, part 1 of 4.
+begin;
+insert into public.plans (id, title, title_kk, title_en, description, description_kk, description_en, days, price, old_price, featured, is_active, sort) values ('00000000-0000-4000-8000-000000000001', '1 месяц', '1 ай', '1 month', 'Попробовать формат и пройти первый курс.', 'Форматты байқап, алғашқы курсты өту үшін.', 'Try the format and complete your first course.', 30, 7700, null, false, true, 1) on conflict do nothing;
+insert into public.plans (id, title, title_kk, title_en, description, description_kk, description_en, days, price, old_price, featured, is_active, sort) values ('00000000-0000-4000-8000-000000000002', '3 месяца', '3 ай', '3 months', 'Оптимально, чтобы подняться на один уровень.', 'Бір деңгейге көтерілу үшін оңтайлы.', 'The best option to move up one level.', 90, 17900, 21000, true, true, 2) on conflict do nothing;
+insert into public.plans (id, title, title_kk, title_en, description, description_kk, description_en, days, price, old_price, featured, is_active, sort) values ('00000000-0000-4000-8000-000000000003', '12 месяцев', '12 ай', '12 months', 'Целый год занятий в своём темпе.', 'Бір жыл бойы өз қарқыныңызбен оқыңыз.', 'A full year of lessons at your own pace.', 365, 56900, 84000, false, true, 3) on conflict do nothing;
+update public.payment_settings set qr_url = '/kaspi-qr.png', pay_url = 'https://pay.kaspi.kz/pay/fnxqvpzh', recipient = 'English City (ИП НУРАХМЕТ)', instructions = 'Откройте приложение Kaspi.kz, нажмите «Kaspi QR» и отсканируйте код. Проверьте сумму и подтвердите платёж. После оплаты вернитесь на эту страницу и укажите имя плательщика и номер телефона, с которого платили.', instructions_kk = 'Kaspi.kz қосымшасын ашып, «Kaspi QR» батырмасын басыңыз да, кодты сканерлеңіз. Соманы тексеріп, төлемді растаңыз. Төлегеннен кейін осы бетке оралып, төлеушінің атын және төлем жасалған телефон нөмірін көрсетіңіз.', instructions_en = 'Open the Kaspi.kz app, tap “Kaspi QR” and scan the code. Check the amount and confirm the payment. After paying, come back to this page and enter the payer''s name and the phone number you paid from.' where id = 1;
+insert into public.courses (id, slug, title, title_kk, title_en, subtitle, subtitle_kk, subtitle_en, description, description_kk, description_en, level, category, glyph, cover_url, is_published, sort) values ('00000000-0000-4000-8000-000000000200', 'first-steps-a1', 'First Steps', 'First Steps', 'First Steps', 'Английский с нуля: знакомство, числа, первые фразы', 'Ағылшын тілі нөлден: танысу, сандар, алғашқы сөйлемдер', 'English from scratch: introductions, numbers, first phrases', 'Курс для тех, кто начинает с самого начала. Учимся здороваться, рассказывать о себе и понимать простые вопросы. Каждое слово можно прослушать и повторить за диктором.', 'Ең басынан бастайтындарға арналған курс. Сәлемдесуді, өзіңіз туралы айтуды және қарапайым сұрақтарды түсінуді үйренеміз. Әр сөзді тыңдап, дикторға қайталауға болады.', 'A course for complete beginners. Learn to say hello, talk about yourself and understand simple questions. You can listen to every word and repeat after the speaker.', 'A1', 'general', 'Hi!', '', false, 1) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, summary, summary_kk, summary_en, minutes, is_free, is_published, title, title_kk, title_en) values ('00000000-0000-4000-8000-000000000201', '00000000-0000-4000-8000-000000000200', 1, 'Приветствия и рассказ о себе в трёх фразах.', 'Сәлемдесу және өзіңіз туралы үш сөйлем.', 'Greetings and introducing yourself in three phrases.', 12, true, true, 'Hello! Знакомимся', 'Hello! Танысамыз', 'Hello! Let''s meet') on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000000201', '', '## Как представиться
+В английском знакомство строится из трёх коротких фраз:
+- **Hello! My name is Aruzhan.** — Привет! Меня зовут Аружан.
+- **I''m from Almaty.** — Я из Алматы.
+- **Nice to meet you!** — Приятно познакомиться!
+
+Прослушайте каждую фразу, повторите вслух и запишите себя в задании ниже.', '## Қалай таныстыру керек
+Ағылшын тілінде танысу үш қысқа сөйлемнен тұрады:
+- **Hello! My name is Aruzhan.** — Сәлем! Менің атым Аружан.
+- **I''m from Almaty.** — Мен Алматыданмын.
+- **Nice to meet you!** — Танысқаныма қуаныштымын!
+
+Әр сөйлемді тыңдап, дауыстап қайталаңыз да, төмендегі тапсырмада өзіңізді жазып алыңыз.', '## How to introduce yourself
+In English, an introduction is built from three short phrases:
+- **Hello! My name is Aruzhan.**
+- **I''m from Almaty.**
+- **Nice to meet you!**
+
+Listen to each phrase, repeat it out loud and record yourself in the task below.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Слова для знакомства', 'Танысу сөздері', 'Words for introductions', 'Переверните карточку, прослушайте слово и отметьте, знаете ли вы его.', 'Карточканы аударып, сөзді тыңдаңыз да, білетініңізді белгілеңіз.', 'Flip the card, listen to the word and mark whether you know it.', '{"words":[{"term":"hello","ru":"привет, здравствуйте","kk":"сәлем, сәлеметсіз бе","example":"Hello! How are you?"},{"term":"my name is","ru":"меня зовут","kk":"менің атым","example":"My name is Dana."},{"term":"nice to meet you","ru":"приятно познакомиться","kk":"танысқаныма қуаныштымын","example":"Nice to meet you, Dana!"},{"term":"where are you from?","ru":"откуда вы?","kk":"қай жерденсіз?","example":"Where are you from? — I''m from Astana."},{"term":"goodbye","ru":"до свидания","kk":"сау болыңыз","example":"Goodbye! See you tomorrow."}]}'::jsonb, '00000000-0000-4000-8000-000000020101', '00000000-0000-4000-8000-000000000201', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Скажите о себе', 'Өзіңіз туралы айтыңыз', 'Talk about yourself', 'Прослушайте фразу, запишите себя и посмотрите, какие слова распознались.', 'Сөйлемді тыңдап, өзіңізді жазып алыңыз да, қай сөздер танылғанын қараңыз.', 'Listen to the phrase, record yourself and see which words were recognised.', '{"phrases":[{"text":"Hello! My name is Aruzhan.","hint":"Подставьте своё имя — система проверит остальные слова.","hint_kk":"Өз атыңызды қойыңыз — жүйе қалған сөздерді тексереді.","hint_en":"Use your own name — the system will check the other words."},{"text":"I''m from Almaty.","hint":"Звук /m/ в I''m не проглатываем.","hint_kk":"I''m сөзіндегі /m/ дыбысын жұтып қоймаңыз.","hint_en":"Don''t swallow the /m/ sound in I''m."},{"text":"Nice to meet you!","hint":"Ударение на meet.","hint_kk":"Екпін meet сөзіне түседі.","hint_en":"The stress falls on meet."}]}'::jsonb, '00000000-0000-4000-8000-000000020102', '00000000-0000-4000-8000-000000000201', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Проверьте себя', 'Өзіңізді тексеріңіз', 'Check yourself', 'Выберите правильный вариант.', 'Дұрыс нұсқаны таңдаңыз.', 'Choose the correct option.', '{"questions":[{"question":"— Nice to meet you! — …","options":["Nice to meet you too!","Goodbye, too!","My name is too."],"correct":0,"explanation":"На «Nice to meet you» отвечают «Nice to meet you too».","explanation_kk":"«Nice to meet you» дегенге «Nice to meet you too» деп жауап береді.","explanation_en":"The reply to “Nice to meet you” is “Nice to meet you too”."},{"question":"Where ___ you from?","options":["is","are","am"],"correct":1,"explanation":"С you всегда используется are.","explanation_kk":"you сөзімен әрқашан are қолданылады.","explanation_en":"With you we always use are."},{"question":"I ___ from Shymkent.","options":["is","are","am"],"correct":2,"explanation":"С I используется am: I am = I''m.","explanation_kk":"I сөзімен am қолданылады: I am = I''m.","explanation_en":"With I we use am: I am = I''m."}]}'::jsonb, '00000000-0000-4000-8000-000000020103', '00000000-0000-4000-8000-000000000201', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, summary, summary_kk, summary_en, minutes, is_free, is_published, title, title_kk, title_en) values ('00000000-0000-4000-8000-000000000202', '00000000-0000-4000-8000-000000000200', 2, 'Числа от 0 до 20 и как продиктовать номер телефона.', '0-ден 20-ға дейінгі сандар және телефон нөмірін айту.', 'Numbers from 0 to 20 and how to say a phone number.', 10, false, true, 'Numbers & phone numbers', 'Сандар және телефон нөмірі', 'Numbers & phone numbers') on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000000202', '', '## Номер телефона по-английски
+Цифры называют по одной: **seven, seven, zero, one…** Ноль часто читают как **oh**. Две одинаковые цифры подряд можно сказать как **double**: 77 — **double seven**.', '## Телефон нөмірі ағылшынша
+Цифрларды бір-бірден атайды: **seven, seven, zero, one…** Нөлді көбіне **oh** деп оқиды. Қатар тұрған екі бірдей цифрды **double** деп айтуға болады: 77 — **double seven**.', '## Phone numbers in English
+Say the digits one by one: **seven, seven, zero, one…** Zero is often read as **oh**. Two identical digits in a row can be said with **double**: 77 — **double seven**.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Числа', 'Сандар', 'Numbers', 'Повторите числа вслух вместе с диктором.', 'Сандарды дикторға ілесіп дауыстап қайталаңыз.', 'Repeat the numbers out loud with the speaker.', '{"words":[{"term":"three","ru":"три","kk":"үш","example":"I have three sisters."},{"term":"eight","ru":"восемь","kk":"сегіз","example":"The lesson starts at eight."},{"term":"thirteen","ru":"тринадцать","kk":"он үш","example":"She is thirteen."},{"term":"thirty","ru":"тридцать","kk":"отыз","example":"Thirty minutes a day."},{"term":"double seven","ru":"две семёрки (77)","kk":"екі жеті (77)","example":"My number starts with double seven."}]}'::jsonb, '00000000-0000-4000-8000-000000020201', '00000000-0000-4000-8000-000000000202', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Продиктуйте номер', 'Нөміріңізді айтыңыз', 'Say your number', 'Скажите номер так, как его произносят носители.', 'Нөмірді тілді меңгергендер айтатындай айтыңыз.', 'Say the number the way native speakers do.', '{"phrases":[{"text":"My number is double seven oh one.","hint":"oh — так часто читают ноль.","hint_kk":"oh — нөлді көбіне осылай оқиды.","hint_en":"oh — this is how zero is often read."},{"text":"Thirteen, not thirty.","hint":"В thirteen ударение на -teen, в thirty — на thir-.","hint_kk":"thirteen сөзінде екпін -teen-ге, thirty сөзінде thir-ге түседі.","hint_en":"In thirteen the stress is on -teen, in thirty it''s on thir-."}]}'::jsonb, '00000000-0000-4000-8000-000000020202', '00000000-0000-4000-8000-000000000202', 2) on conflict do nothing;
+insert into public.courses (id, slug, title, title_kk, title_en, subtitle, subtitle_kk, subtitle_en, description, description_kk, description_en, level, category, glyph, cover_url, is_published, sort) values ('00000000-0000-4000-8000-000000000300', 'clear-pronunciation-a2', 'Clear Pronunciation', 'Clear Pronunciation', 'Clear Pronunciation', 'Звуки, которых нет в русском и казахском', 'Қазақ және орыс тілдерінде жоқ дыбыстар', 'Sounds that don''t exist in Russian or Kazakh', 'Тренажёр произношения: слушаете эталон, записываете себя, сразу видите, какие слова прозвучали неразборчиво, а преподаватель даёт обратную связь голосом.', 'Айтылым тренажері: эталонды тыңдайсыз, өзіңізді жазасыз, қай сөздер анық естілмегенін бірден көресіз, ал оқытушы дауыспен кері байланыс береді.', 'A pronunciation trainer: listen to the model, record yourself, instantly see which words were unclear, and get voice feedback from a teacher.', 'A2', 'speaking', '/θ/', '', false, 2) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, summary, summary_kk, summary_en, minutes, is_free, is_published, title, title_kk, title_en) values ('00000000-0000-4000-8000-000000000301', '00000000-0000-4000-8000-000000000300', 1, 'Межзубные /θ/ и /ð/: think, this, three.', 'Тіс аралық /θ/ және /ð/: think, this, three.', 'The dental sounds /θ/ and /ð/: think, this, three.', 15, true, true, 'The TH sound', 'TH дыбысы', 'The TH sound') on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000000301', '', '## Как поставить звук TH
+Кончик языка слегка выглядывает между зубами, воздух проходит над ним.
+- **/θ/** — глухой: think, three, thank you
+- **/ð/** — звонкий: this, that, mother
+
+Не заменяйте TH на «с», «з» или «ф» — так слово может превратиться в другое: **think → sink**.', '## TH дыбысын қалай қою керек
+Тілдің ұшы тістің арасынан сәл көрініп тұрады, ауа оның үстінен өтеді.
+- **/θ/** — қатаң: think, three, thank you
+- **/ð/** — ұяң: this, that, mother
+
+TH дыбысын «с», «з» немесе «ф» дыбысымен алмастырмаңыз — сөз басқа сөзге айналуы мүмкін: **think → sink**.', '## How to make the TH sound
+The tip of your tongue peeks out slightly between your teeth, and air flows over it.
+- **/θ/** — voiceless: think, three, thank you
+- **/ð/** — voiced: this, that, mother
+
+Don''t replace TH with “s”, “z” or “f” — the word can turn into a different one: **think → sink**.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Скороговорки с TH', 'TH дыбысы бар жаңылтпаштар', 'TH tongue twisters', 'Сначала прослушайте медленно, затем запишите себя.', 'Алдымен баяу тыңдап, содан кейін өзіңізді жазыңыз.', 'Listen at slow speed first, then record yourself.', '{"phrases":[{"text":"I think three is enough.","hint":"think и three — глухой /θ/.","hint_kk":"think пен three — қатаң /θ/.","hint_en":"think and three — voiceless /θ/."},{"text":"This is my mother.","hint":"this и mother — звонкий /ð/.","hint_kk":"this пен mother — ұяң /ð/.","hint_en":"this and mother — voiced /ð/."},{"text":"Thank you for the thoughtful gift.","hint":"Три TH подряд — не торопитесь.","hint_kk":"Қатарынан үш TH — асықпаңыз.","hint_en":"Three THs in a row — take your time."}]}'::jsonb, '00000000-0000-4000-8000-000000030101', '00000000-0000-4000-8000-000000000301', 1) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, summary, summary_kk, summary_en, minutes, is_free, is_published, title, title_kk, title_en) values ('00000000-0000-4000-8000-000000000302', '00000000-0000-4000-8000-000000000300', 2, 'Где ставить ударение в длинных словах.', 'Ұзын сөздерде екпінді қайда қою керек.', 'Where to put the stress in long words.', 12, false, true, 'Word stress', 'Сөздегі екпін', 'Word stress') on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000000302', '', '## Ударение меняет смысл
+В английском ударный слог длиннее и громче, а безударные звучат коротко и нечётко.
+- **PREsent** — подарок, **preSENT** — представлять
+- **PHOtograph**, **phoTOgrapher**, **photoGRAPHic** — ударение «переезжает» вместе с суффиксом.', '## Екпін мағынаны өзгертеді
+Ағылшын тілінде екпінді буын ұзақ әрі қатты айтылады, ал екпінсіз буындар қысқа әрі анық емес естіледі.
+- **PREsent** — сыйлық, **preSENT** — ұсыну
+- **PHOtograph**, **phoTOgrapher**, **photoGRAPHic** — екпін жұрнақпен бірге «көшеді».', '## Stress changes meaning
+In English, the stressed syllable is longer and louder, while unstressed ones sound short and unclear.
+- **PREsent** — a gift, **preSENT** — to show or introduce
+- **PHOtograph**, **phoTOgrapher**, **photoGRAPHic** — the stress “moves” along with the suffix.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Ударение в словах', 'Сөздердегі екпін', 'Stress in words', 'Выделяйте ударный слог голосом.', 'Екпінді буынды дауыспен ерекшелеңіз.', 'Stress the key syllable with your voice.', '{"phrases":[{"text":"The photographer took a beautiful photograph.","hint":"phoTOgrapher, PHOtograph","hint_kk":"phoTOgrapher, PHOtograph","hint_en":"phoTOgrapher, PHOtograph"},{"text":"I want to present my present.","hint":"preSENT (глагол), PREsent (существительное)","hint_kk":"preSENT (етістік), PREsent (зат есім)","hint_en":"preSENT (verb), PREsent (noun)"}]}'::jsonb, '00000000-0000-4000-8000-000000030201', '00000000-0000-4000-8000-000000000302', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Где ударение?', 'Екпін қайда?', 'Where''s the stress?', 'Выберите вариант с правильным ударением.', 'Екпіні дұрыс қойылған нұсқаны таңдаңыз.', 'Choose the option with the correct stress.', '{"questions":[{"question":"comfortable","options":["COMfortable","comFORtable","comforTAble"],"correct":0,"explanation":"COM-fta-ble: ударение на первый слог, середина почти не звучит.","explanation_kk":"COM-fta-ble: екпін бірінші буынға түседі, ортасы дерлік естілмейді.","explanation_en":"COM-fta-ble: the stress is on the first syllable, the middle is almost silent."},{"question":"important","options":["IMportant","imPORtant","importANT"],"correct":1,"explanation":"imPORtant — ударение на второй слог.","explanation_kk":"imPORtant — екпін екінші буынға түседі.","explanation_en":"imPORtant — the stress is on the second syllable."}]}'::jsonb, '00000000-0000-4000-8000-000000030202', '00000000-0000-4000-8000-000000000302', 2) on conflict do nothing;
+insert into public.courses (id, slug, title, title_kk, title_en, subtitle, subtitle_kk, subtitle_en, description, description_kk, description_en, level, category, glyph, cover_url, is_published, sort) values ('00000000-0000-4000-8000-000000000100', 'everyday-english-b1', 'Pre-Intermediate Course', 'Pre-Intermediate Course', 'Pre-Intermediate Course', 'Досуг и спорт, первый опыт, работа и отдых · A2 → B1', 'Бос уақыт пен спорт, алғашқы тәжірибе, жұмыс пен демалыс · A2 → B1', 'Leisure and sport, first experiences, work and rest · A2 → B1', '18 уроков в трёх разделах по последовательности Cutting Edge Third Edition: оригинальные тексты, словарь, грамматика, произношение, тесты и письменные задания. Основной материал на английском с русскими подсказками. Диалоги пока доступны как тексты без аудио.', 'Cutting Edge Third Edition ретіне негізделген үш бөлімдегі 18 сабақ: түпнұсқа мәтіндер, сөздік, грамматика, айтылым, тесттер және жазба тапсырмалар. Негізгі материал ағылшынша, орысша көмекпен. Диалогтар әзірге аудиосыз мәтін түрінде берілген.', '18 original lessons in three units following the Cutting Edge Third Edition sequence. Practise vocabulary, grammar, pronunciation, reading and writing, with unit quizzes and teacher-reviewed responses. Dialogues currently have transcripts only. Core material is English with Russian support.', 'B1', 'general', 'New', '', true, 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001001', '00000000-0000-4000-8000-000000000100', 1, '1.1 What do you do for fun?', '1.1 What do you do for fun?', '1.1 What do you do for fun?', 'use twelve useful phrases to describe your interests.', 'use twelve useful phrases to describe your interests.', 'use twelve useful phrases to describe your interests.', 30, true, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001001', '', 'Goal: use twelve useful phrases to describe your interests.
+
+Warm-up: Name one activity you enjoy, one you dislike and one you want to try. You can answer with a phrase first.
+
+- **go for a walk** — ходить на прогулку. I go for a walk after dinner.
+- **go swimming** — заниматься плаванием. We go swimming on Saturdays.
+- **go cycling** — кататься на велосипеде. I go cycling with my cousin.
+- **play football** — играть в футбол. They play football after work.
+- **play board games** — играть в настольные игры. We play board games at home.
+- **do yoga** — заниматься йогой. She does yoga in the morning.
+- **do exercise** — заниматься физическими упражнениями. I do exercise three times a week.
+- **take photos** — фотографировать. He takes photos of the city.
+- **listen to podcasts** — слушать подкасты. I listen to podcasts on the bus.
+- **meet friends** — встречаться с друзьями. I meet friends at the weekend.
+- **stay in** — оставаться дома. We stay in on Friday evenings.
+- **try something new** — пробовать новое. I try something new every month.
+
+Notice: **play** + many games/sports; **go** + many -ing activities; **do** + yoga/exercise. Learn complete phrases rather than treating these as rules without exceptions.
+
+Practice A: Complete with play, go or do: 1 ___ football; 2 ___ cycling; 3 ___ yoga; 4 ___ swimming; 5 ___ board games; 6 ___ exercise.
+
+Practice B: Complete personally: “After work/classes, I usually …”; “At the weekend, I like to …”; “I want to try … because …”.
+
+Speaking: Record 30–45 seconds about three free-time activities. Include who you do them with and where.', 'Goal: use twelve useful phrases to describe your interests.
+
+Warm-up: Name one activity you enjoy, one you dislike and one you want to try. You can answer with a phrase first.
+
+- **go for a walk** — ходить на прогулку. I go for a walk after dinner.
+- **go swimming** — заниматься плаванием. We go swimming on Saturdays.
+- **go cycling** — кататься на велосипеде. I go cycling with my cousin.
+- **play football** — играть в футбол. They play football after work.
+- **play board games** — играть в настольные игры. We play board games at home.
+- **do yoga** — заниматься йогой. She does yoga in the morning.
+- **do exercise** — заниматься физическими упражнениями. I do exercise three times a week.
+- **take photos** — фотографировать. He takes photos of the city.
+- **listen to podcasts** — слушать подкасты. I listen to podcasts on the bus.
+- **meet friends** — встречаться с друзьями. I meet friends at the weekend.
+- **stay in** — оставаться дома. We stay in on Friday evenings.
+- **try something new** — пробовать новое. I try something new every month.
+
+Notice: **play** + many games/sports; **go** + many -ing activities; **do** + yoga/exercise. Learn complete phrases rather than treating these as rules without exceptions.
+
+Practice A: Complete with play, go or do: 1 ___ football; 2 ___ cycling; 3 ___ yoga; 4 ___ swimming; 5 ___ board games; 6 ___ exercise.
+
+Practice B: Complete personally: “After work/classes, I usually …”; “At the weekend, I like to …”; “I want to try … because …”.
+
+Speaking: Record 30–45 seconds about three free-time activities. Include who you do them with and where.', 'Goal: use twelve useful phrases to describe your interests.
+
+Warm-up: Name one activity you enjoy, one you dislike and one you want to try. You can answer with a phrase first.
+
+- **go for a walk** — ходить на прогулку. I go for a walk after dinner.
+- **go swimming** — заниматься плаванием. We go swimming on Saturdays.
+- **go cycling** — кататься на велосипеде. I go cycling with my cousin.
+- **play football** — играть в футбол. They play football after work.
+- **play board games** — играть в настольные игры. We play board games at home.
+- **do yoga** — заниматься йогой. She does yoga in the morning.
+- **do exercise** — заниматься физическими упражнениями. I do exercise three times a week.
+- **take photos** — фотографировать. He takes photos of the city.
+- **listen to podcasts** — слушать подкасты. I listen to podcasts on the bus.
+- **meet friends** — встречаться с друзьями. I meet friends at the weekend.
+- **stay in** — оставаться дома. We stay in on Friday evenings.
+- **try something new** — пробовать новое. I try something new every month.
+
+Notice: **play** + many games/sports; **go** + many -ing activities; **do** + yoga/exercise. Learn complete phrases rather than treating these as rules without exceptions.
+
+Practice A: Complete with play, go or do: 1 ___ football; 2 ___ cycling; 3 ___ yoga; 4 ___ swimming; 5 ___ board games; 6 ___ exercise.
+
+Practice B: Complete personally: “After work/classes, I usually …”; “At the weekend, I like to …”; “I want to try … because …”.
+
+Speaking: Record 30–45 seconds about three free-time activities. Include who you do them with and where.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200000', '00000000-0000-4000-8000-000000001001', 1, 'vocabulary', 'Useful phrases', 'Useful phrases', 'Useful phrases', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', '{"words":[{"term":"go for a walk","ru":"ходить на прогулку","kk":"","example":"I go for a walk after dinner."},{"term":"go swimming","ru":"заниматься плаванием","kk":"","example":"We go swimming on Saturdays."},{"term":"go cycling","ru":"кататься на велосипеде","kk":"","example":"I go cycling with my cousin."},{"term":"play football","ru":"играть в футбол","kk":"","example":"They play football after work."},{"term":"play board games","ru":"играть в настольные игры","kk":"","example":"We play board games at home."},{"term":"do yoga","ru":"заниматься йогой","kk":"","example":"She does yoga in the morning."},{"term":"do exercise","ru":"заниматься физическими упражнениями","kk":"","example":"I do exercise three times a week."},{"term":"take photos","ru":"фотографировать","kk":"","example":"He takes photos of the city."},{"term":"listen to podcasts","ru":"слушать подкасты","kk":"","example":"I listen to podcasts on the bus."},{"term":"meet friends","ru":"встречаться с друзьями","kk":"","example":"I meet friends at the weekend."},{"term":"stay in","ru":"оставаться дома","kk":"","example":"We stay in on Friday evenings."},{"term":"try something new","ru":"пробовать новое","kk":"","example":"I try something new every month."}]}'::jsonb) on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200001', '00000000-0000-4000-8000-000000001001', 2, 'pronunciation', 'Say it clearly', 'Say it clearly', 'Say it clearly', 'Listen to each example, repeat it, then record yourself.', 'Listen to each example, repeat it, then record yourself.', 'Listen to each example, repeat it, then record yourself.', '{"phrases":[{"text":"I go for a walk after dinner."},{"text":"We go swimming on Saturdays."},{"text":"I go cycling with my cousin."},{"text":"They play football after work."},{"text":"We play board games at home."},{"text":"She does yoga in the morning."}]}'::jsonb) on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200002', '00000000-0000-4000-8000-000000001001', 3, 'writing', 'Your response', 'Your response', 'Your response', 'Record 30–45 seconds about three free-time activities. Include who you do them with and where.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Record 30–45 seconds about three free-time activities. Include who you do them with and where.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Record 30–45 seconds about three free-time activities. Include who you do them with and where.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001002', '00000000-0000-4000-8000-000000000100', 2, '1.2 A week that works', '1.2 A week that works', '1.2 A week that works', 'describe routines with the present simple and frequency expressions.', 'describe routines with the present simple and frequency expressions.', 'describe routines with the present simple and frequency expressions.', 35, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001002', '', 'Goal: describe routines with the present simple and frequency expressions.
+
+Read:
+
+> My name is Dana. I work in a bookshop, so I spend a lot of time indoors. On Tuesdays, I go swimming before work. My friend Ayan comes with me, but he doesn''t swim for long. He prefers the café! We usually meet friends on Friday evenings. I sometimes stay in and play board games with my sister. She studies at university and doesn''t have much free time. On Sundays, we both put our phones away and go for a walk. We don''t do anything expensive, but we always have something to talk about.
+
+Check: 1 Where does Dana work? 2 When does she swim? 3 Does Ayan swim for a long time? 4 Who plays board games with Dana? 5 What do the sisters do on Sundays?
+
+Language:
+- I/you/we/they **play**. He/she **plays**.
+- I **don''t play**. She **doesn''t play**. Not “doesn''t plays”.
+- **Do** you play? **Does** she play?
+- I **usually walk**. She **is often busy**. Frequency adverbs normally go before the main verb, but after be.
+- once a week; twice a month; three times a week; every day.
+
+Russian support: Present simple описывает привычки и регулярные действия. После does/doesn''t основной глагол используется без -s.
+
+Practice: 1 Dana ___ (work) in a bookshop. 2 Her sister ___ (not/have) much free time. 3 ___ Ayan ___ (prefer) the café? 4 They ___ (not/do) expensive activities. 5 Put in order: often / is / tired / he. 6 Correct: “She goes swimming twice week.”
+
+Write: Describe your real week in 60–80 words. Use four activity phrases and three different frequency expressions.', 'Goal: describe routines with the present simple and frequency expressions.
+
+Read:
+
+> My name is Dana. I work in a bookshop, so I spend a lot of time indoors. On Tuesdays, I go swimming before work. My friend Ayan comes with me, but he doesn''t swim for long. He prefers the café! We usually meet friends on Friday evenings. I sometimes stay in and play board games with my sister. She studies at university and doesn''t have much free time. On Sundays, we both put our phones away and go for a walk. We don''t do anything expensive, but we always have something to talk about.
+
+Check: 1 Where does Dana work? 2 When does she swim? 3 Does Ayan swim for a long time? 4 Who plays board games with Dana? 5 What do the sisters do on Sundays?
+
+Language:
+- I/you/we/they **play**. He/she **plays**.
+- I **don''t play**. She **doesn''t play**. Not “doesn''t plays”.
+- **Do** you play? **Does** she play?
+- I **usually walk**. She **is often busy**. Frequency adverbs normally go before the main verb, but after be.
+- once a week; twice a month; three times a week; every day.
+
+Russian support: Present simple описывает привычки и регулярные действия. После does/doesn''t основной глагол используется без -s.
+
+Practice: 1 Dana ___ (work) in a bookshop. 2 Her sister ___ (not/have) much free time. 3 ___ Ayan ___ (prefer) the café? 4 They ___ (not/do) expensive activities. 5 Put in order: often / is / tired / he. 6 Correct: “She goes swimming twice week.”
+
+Write: Describe your real week in 60–80 words. Use four activity phrases and three different frequency expressions.', 'Goal: describe routines with the present simple and frequency expressions.
+
+Read:
+
+> My name is Dana. I work in a bookshop, so I spend a lot of time indoors. On Tuesdays, I go swimming before work. My friend Ayan comes with me, but he doesn''t swim for long. He prefers the café! We usually meet friends on Friday evenings. I sometimes stay in and play board games with my sister. She studies at university and doesn''t have much free time. On Sundays, we both put our phones away and go for a walk. We don''t do anything expensive, but we always have something to talk about.
+
+Check: 1 Where does Dana work? 2 When does she swim? 3 Does Ayan swim for a long time? 4 Who plays board games with Dana? 5 What do the sisters do on Sundays?
+
+Language:
+- I/you/we/they **play**. He/she **plays**.
+- I **don''t play**. She **doesn''t play**. Not “doesn''t plays”.
+- **Do** you play? **Does** she play?
+- I **usually walk**. She **is often busy**. Frequency adverbs normally go before the main verb, but after be.
+- once a week; twice a month; three times a week; every day.
+
+Russian support: Present simple описывает привычки и регулярные действия. После does/doesn''t основной глагол используется без -s.
+
+Practice: 1 Dana ___ (work) in a bookshop. 2 Her sister ___ (not/have) much free time. 3 ___ Ayan ___ (prefer) the café? 4 They ___ (not/do) expensive activities. 5 Put in order: often / is / tired / he. 6 Correct: “She goes swimming twice week.”
+
+Write: Describe your real week in 60–80 words. Use four activity phrases and three different frequency expressions.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200010', '00000000-0000-4000-8000-000000001002', 1, 'writing', 'Your writing', 'Your writing', 'Your writing', 'Describe your real week in 60–80 words. Use four activity phrases and three different frequency expressions.', 'Describe your real week in 60–80 words. Use four activity phrases and three different frequency expressions.', 'Describe your real week in 60–80 words. Use four activity phrases and three different frequency expressions.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001003', '00000000-0000-4000-8000-000000000100', 3, '1.3 Ask one more question', '1.3 Ask one more question', '1.3 Ask one more question', 'ask accurate questions and keep a short conversation going.', 'ask accurate questions and keep a short conversation going.', 'ask accurate questions and keep a short conversation going.', 30, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001003', '', 'Goal: ask accurate questions and keep a short conversation going.
+
+Models:
+- What do you do in your free time?
+- How often do you go cycling?
+- Where does your friend play football?
+- Who do you go with?
+- Are you interested in photography?
+- Can you swim?
+
+Pattern: question word + do/does + subject + main verb. With **be** and **can**, invert directly: “Are you …?” / “Can you …?”
+
+Repair: 1 What you do after work? 2 How often does she plays tennis? 3 Do you are tired after exercise? 4 Does he can swim?
+
+Build: 5 where / your friends / play football? 6 what / you / do / on Sundays?
+
+Conversation:
+> A: What do you do in your free time?
+> B: I take photos.
+> A: Oh, really? What do you usually photograph?
+> B: Buildings and street markets.
+> A: Who do you go with?
+
+Pronunciation: Stress the key information: “How OFTEN do you go SWIMMING?” Listen for unstressed do/you. Practise clearly before increasing speed; accent imitation is not the goal.
+
+Task: Prepare six questions for a 60-second interview. Use at least two follow-up questions. With a partner, record the conversation; alone, record questions and your own answers in two roles.', 'Goal: ask accurate questions and keep a short conversation going.
+
+Models:
+- What do you do in your free time?
+- How often do you go cycling?
+- Where does your friend play football?
+- Who do you go with?
+- Are you interested in photography?
+- Can you swim?
+
+Pattern: question word + do/does + subject + main verb. With **be** and **can**, invert directly: “Are you …?” / “Can you …?”
+
+Repair: 1 What you do after work? 2 How often does she plays tennis? 3 Do you are tired after exercise? 4 Does he can swim?
+
+Build: 5 where / your friends / play football? 6 what / you / do / on Sundays?
+
+Conversation:
+> A: What do you do in your free time?
+> B: I take photos.
+> A: Oh, really? What do you usually photograph?
+> B: Buildings and street markets.
+> A: Who do you go with?
+
+Pronunciation: Stress the key information: “How OFTEN do you go SWIMMING?” Listen for unstressed do/you. Practise clearly before increasing speed; accent imitation is not the goal.
+
+Task: Prepare six questions for a 60-second interview. Use at least two follow-up questions. With a partner, record the conversation; alone, record questions and your own answers in two roles.', 'Goal: ask accurate questions and keep a short conversation going.
+
+Models:
+- What do you do in your free time?
+- How often do you go cycling?
+- Where does your friend play football?
+- Who do you go with?
+- Are you interested in photography?
+- Can you swim?
+
+Pattern: question word + do/does + subject + main verb. With **be** and **can**, invert directly: “Are you …?” / “Can you …?”
+
+Repair: 1 What you do after work? 2 How often does she plays tennis? 3 Do you are tired after exercise? 4 Does he can swim?
+
+Build: 5 where / your friends / play football? 6 what / you / do / on Sundays?
+
+Conversation:
+> A: What do you do in your free time?
+> B: I take photos.
+> A: Oh, really? What do you usually photograph?
+> B: Buildings and street markets.
+> A: Who do you go with?
+
+Pronunciation: Stress the key information: “How OFTEN do you go SWIMMING?” Listen for unstressed do/you. Practise clearly before increasing speed; accent imitation is not the goal.
+
+Task: Prepare six questions for a 60-second interview. Use at least two follow-up questions. With a partner, record the conversation; alone, record questions and your own answers in two roles.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200020', '00000000-0000-4000-8000-000000001003', 1, 'writing', 'Your response', 'Your response', 'Your response', 'Prepare six questions for a 60-second interview. Use at least two follow-up questions. With a partner, record the conversation; alone, record questions and your own answers in two roles.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Prepare six questions for a 60-second interview. Use at least two follow-up questions. With a partner, record the conversation; alone, record questions and your own answers in two roles.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Prepare six questions for a 60-second interview. Use at least two follow-up questions. With a partner, record the conversation; alone, record questions and your own answers in two roles.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001004', '00000000-0000-4000-8000-000000000100', 4, '1.4 Find your weekend activity', '1.4 Find your weekend activity', '1.4 Find your weekend activity', 'understand short activity advertisements and choose a suitable option.', 'understand short activity advertisements and choose a suitable option.', 'understand short activity advertisements and choose a suitable option.', 35, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001004', '', 'Goal: understand short activity advertisements and choose a suitable option.
+
+Read:
+> **A · Saturday photo walk.** Meet outside Central Library at 10 a.m. Walk for 90 minutes and take photos of interesting buildings. Beginners are welcome. A phone camera is enough. Free. Bring comfortable shoes.
+>
+> **B · Evening board-game club.** Fridays, 7–9 p.m., at Riverside Café. Come alone or bring a friend. We explain the games before we start. Entry is free, but please buy a drink. No booking needed.
+>
+> **C · Beginner badminton.** Sundays, 8–9 a.m., at West Sports Centre. The session costs 2,000 tenge. Equipment is included. Book by Saturday afternoon. You don''t need experience.
+
+Match: 1 A person who is only free on Friday evening. 2 A person with no sports equipment who wants exercise. 3 A person who wants a free outdoor activity. 4 A person who cannot book in advance and prefers an indoor activity.
+
+Details: 5 Which activity starts earliest? 6 Where must you buy something? 7 What should you bring to the photo walk?
+
+Task: Recommend an option to a friend: “I think … is good for you because … . It starts … . You need … .” These advertisements are fictional learning material, not real local listings.', 'Goal: understand short activity advertisements and choose a suitable option.
+
+Read:
+> **A · Saturday photo walk.** Meet outside Central Library at 10 a.m. Walk for 90 minutes and take photos of interesting buildings. Beginners are welcome. A phone camera is enough. Free. Bring comfortable shoes.
+>
+> **B · Evening board-game club.** Fridays, 7–9 p.m., at Riverside Café. Come alone or bring a friend. We explain the games before we start. Entry is free, but please buy a drink. No booking needed.
+>
+> **C · Beginner badminton.** Sundays, 8–9 a.m., at West Sports Centre. The session costs 2,000 tenge. Equipment is included. Book by Saturday afternoon. You don''t need experience.
+
+Match: 1 A person who is only free on Friday evening. 2 A person with no sports equipment who wants exercise. 3 A person who wants a free outdoor activity. 4 A person who cannot book in advance and prefers an indoor activity.
+
+Details: 5 Which activity starts earliest? 6 Where must you buy something? 7 What should you bring to the photo walk?
+
+Task: Recommend an option to a friend: “I think … is good for you because … . It starts … . You need … .” These advertisements are fictional learning material, not real local listings.', 'Goal: understand short activity advertisements and choose a suitable option.
+
+Read:
+> **A · Saturday photo walk.** Meet outside Central Library at 10 a.m. Walk for 90 minutes and take photos of interesting buildings. Beginners are welcome. A phone camera is enough. Free. Bring comfortable shoes.
+>
+> **B · Evening board-game club.** Fridays, 7–9 p.m., at Riverside Café. Come alone or bring a friend. We explain the games before we start. Entry is free, but please buy a drink. No booking needed.
+>
+> **C · Beginner badminton.** Sundays, 8–9 a.m., at West Sports Centre. The session costs 2,000 tenge. Equipment is included. Book by Saturday afternoon. You don''t need experience.
+
+Match: 1 A person who is only free on Friday evening. 2 A person with no sports equipment who wants exercise. 3 A person who wants a free outdoor activity. 4 A person who cannot book in advance and prefers an indoor activity.
+
+Details: 5 Which activity starts earliest? 6 Where must you buy something? 7 What should you bring to the photo walk?
+
+Task: Recommend an option to a friend: “I think … is good for you because … . It starts … . You need … .” These advertisements are fictional learning material, not real local listings.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200030', '00000000-0000-4000-8000-000000001004', 1, 'writing', 'Your response', 'Your response', 'Your response', 'Recommend an option to a friend: “I think … is good for you because … . It starts … . You need … .” These advertisements are fictional learning material, not real local listings.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Recommend an option to a friend: “I think … is good for you because … . It starts … . You need … .” These advertisements are fictional learning material, not real local listings.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Recommend an option to a friend: “I think … is good for you because … . It starts … . You need … .” These advertisements are fictional learning material, not real local listings.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001005', '00000000-0000-4000-8000-000000000100', 5, '1.5 Two friends, one plan', '1.5 Two friends, one plan', '1.5 Two friends, one plan', 'identify preferences and practical details in a conversation.', 'identify preferences and practical details in a conversation.', 'identify preferences and practical details in a conversation.', 30, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001005', '', '**Transcript practice:** Audio is not yet available. Read the dialogue, then answer the questions. A teacher may read it aloud with this transcript hidden.
+
+Goal: identify preferences and practical details in a conversation.
+
+Before reading: Which matters most when you choose an activity: price, time, place or company?
+
+First reading: What do the friends choose?
+Second reading: 1 Is Mira free on Saturday morning? 2 Why doesn''t she want badminton? 3 Where is the chosen activity? 4 What time do they agree to meet? 5 What does Mira bring?
+
+Recording script:
+> **Ayan:** Do you want to try something new this weekend?
+> **Mira:** Yes, but I work on Saturday morning.
+> **Ayan:** What about badminton on Sunday? It starts at eight.
+> **Mira:** Eight is too early for me. I usually get up at nine on Sundays!
+> **Ayan:** Fair enough. There''s a board-game club on Friday evening at Riverside Café.
+> **Mira:** That sounds good. Do we need to book?
+> **Ayan:** No. It starts at seven. Let''s meet outside at quarter to seven.
+> **Mira:** Great. I have a new game at home. I''ll bring it.
+> **Ayan:** Nice! I don''t know many games, so you can teach me.
+
+Useful responses: “That sounds good”; “What about …?”; “Fair enough”; “How about you?” Treat “I''ll bring it” as a useful phrase here; a full future-forms lesson comes later.
+
+Speaking: Make a different plan together. Agree on an activity, day, time and place.', '**Transcript practice:** Audio is not yet available. Read the dialogue, then answer the questions. A teacher may read it aloud with this transcript hidden.
+
+Goal: identify preferences and practical details in a conversation.
+
+Before reading: Which matters most when you choose an activity: price, time, place or company?
+
+First reading: What do the friends choose?
+Second reading: 1 Is Mira free on Saturday morning? 2 Why doesn''t she want badminton? 3 Where is the chosen activity? 4 What time do they agree to meet? 5 What does Mira bring?
+
+Recording script:
+> **Ayan:** Do you want to try something new this weekend?
+> **Mira:** Yes, but I work on Saturday morning.
+> **Ayan:** What about badminton on Sunday? It starts at eight.
+> **Mira:** Eight is too early for me. I usually get up at nine on Sundays!
+> **Ayan:** Fair enough. There''s a board-game club on Friday evening at Riverside Café.
+> **Mira:** That sounds good. Do we need to book?
+> **Ayan:** No. It starts at seven. Let''s meet outside at quarter to seven.
+> **Mira:** Great. I have a new game at home. I''ll bring it.
+> **Ayan:** Nice! I don''t know many games, so you can teach me.
+
+Useful responses: “That sounds good”; “What about …?”; “Fair enough”; “How about you?” Treat “I''ll bring it” as a useful phrase here; a full future-forms lesson comes later.
+
+Speaking: Make a different plan together. Agree on an activity, day, time and place.', '**Transcript practice:** Audio is not yet available. Read the dialogue, then answer the questions. A teacher may read it aloud with this transcript hidden.
+
+Goal: identify preferences and practical details in a conversation.
+
+Before reading: Which matters most when you choose an activity: price, time, place or company?
+
+First reading: What do the friends choose?
+Second reading: 1 Is Mira free on Saturday morning? 2 Why doesn''t she want badminton? 3 Where is the chosen activity? 4 What time do they agree to meet? 5 What does Mira bring?
+
+Recording script:
+> **Ayan:** Do you want to try something new this weekend?
+> **Mira:** Yes, but I work on Saturday morning.
+> **Ayan:** What about badminton on Sunday? It starts at eight.
+> **Mira:** Eight is too early for me. I usually get up at nine on Sundays!
+> **Ayan:** Fair enough. There''s a board-game club on Friday evening at Riverside Café.
+> **Mira:** That sounds good. Do we need to book?
+> **Ayan:** No. It starts at seven. Let''s meet outside at quarter to seven.
+> **Mira:** Great. I have a new game at home. I''ll bring it.
+> **Ayan:** Nice! I don''t know many games, so you can teach me.
+
+Useful responses: “That sounds good”; “What about …?”; “Fair enough”; “How about you?” Treat “I''ll bring it” as a useful phrase here; a full future-forms lesson comes later.
+
+Speaking: Make a different plan together. Agree on an activity, day, time and place.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200040', '00000000-0000-4000-8000-000000001005', 1, 'writing', 'Your response', 'Your response', 'Your response', 'Make a different plan together. Agree on an activity, day, time and place.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Make a different plan together. Agree on an activity, day, time and place.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Make a different plan together. Agree on an activity, day, time and place.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001006', '00000000-0000-4000-8000-000000000100', 6, '1.6 Your free-time profile', '1.6 Your free-time profile', '1.6 Your free-time profile', 'Unit 1 checkpoint and project.', 'Unit 1 checkpoint and project.', 'Unit 1 checkpoint and project.', 40, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001006', '', 'Quiz, one point each:
+1 She ___ yoga every morning. (do / does / goes)
+2 ___ you play any sports? (Do / Does / Are)
+3 How often ___ your brother go swimming? (do / does / is)
+4 We ___ watch sport on TV. (don''t / doesn''t / aren''t)
+5 Put in order: usually / I / in / stay / on Mondays.
+6 Correct: “He doesn''t likes football.”
+7 Make a question: you / interested / in music?
+8 “Twice a week” means: two times each week / every two weeks.
+9 Complete: I ___ photos of buildings. (take / do / play)
+10 Write a follow-up question to: “I go cycling at the weekend.”
+
+Final speaking: Record a 60–90 second interview or profile. Include interests, frequency, company and one recommended new activity.
+
+Final writing: Send a friend an 80–100 word message suggesting a free-time activity. Include when, where, why it suits them and one question.
+
+Self-check: I can talk about habits; ask questions; understand an activity advertisement; agree on a plan.', 'Quiz, one point each:
+1 She ___ yoga every morning. (do / does / goes)
+2 ___ you play any sports? (Do / Does / Are)
+3 How often ___ your brother go swimming? (do / does / is)
+4 We ___ watch sport on TV. (don''t / doesn''t / aren''t)
+5 Put in order: usually / I / in / stay / on Mondays.
+6 Correct: “He doesn''t likes football.”
+7 Make a question: you / interested / in music?
+8 “Twice a week” means: two times each week / every two weeks.
+9 Complete: I ___ photos of buildings. (take / do / play)
+10 Write a follow-up question to: “I go cycling at the weekend.”
+
+Final speaking: Record a 60–90 second interview or profile. Include interests, frequency, company and one recommended new activity.
+
+Final writing: Send a friend an 80–100 word message suggesting a free-time activity. Include when, where, why it suits them and one question.
+
+Self-check: I can talk about habits; ask questions; understand an activity advertisement; agree on a plan.', 'Quiz, one point each:
+1 She ___ yoga every morning. (do / does / goes)
+2 ___ you play any sports? (Do / Does / Are)
+3 How often ___ your brother go swimming? (do / does / is)
+4 We ___ watch sport on TV. (don''t / doesn''t / aren''t)
+5 Put in order: usually / I / in / stay / on Mondays.
+6 Correct: “He doesn''t likes football.”
+7 Make a question: you / interested / in music?
+8 “Twice a week” means: two times each week / every two weeks.
+9 Complete: I ___ photos of buildings. (take / do / play)
+10 Write a follow-up question to: “I go cycling at the weekend.”
+
+Final speaking: Record a 60–90 second interview or profile. Include interests, frequency, company and one recommended new activity.
+
+Final writing: Send a friend an 80–100 word message suggesting a free-time activity. Include when, where, why it suits them and one question.
+
+Self-check: I can talk about habits; ask questions; understand an activity advertisement; agree on a plan.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200050', '00000000-0000-4000-8000-000000001006', 1, 'quiz', 'Unit 1 checkpoint', 'Unit 1 checkpoint', 'Unit 1 checkpoint', 'Choose the best answer. Review each explanation after submitting.', 'Choose the best answer. Review each explanation after submitting.', 'Choose the best answer. Review each explanation after submitting.', '{"questions":[{"question":"She ___ yoga every morning.","options":["do","does","goes"],"correct":1,"explanation":"She takes does with the activity yoga.","explanation_en":"She takes does with the activity yoga."},{"question":"___ you play any sports?","options":["Do","Does","Are"],"correct":0,"explanation":"Use do with you and a main verb.","explanation_en":"Use do with you and a main verb."},{"question":"How often ___ your brother go swimming?","options":["do","does","is"],"correct":1,"explanation":"Use does with a singular third-person subject.","explanation_en":"Use does with a singular third-person subject."},{"question":"We ___ watch sport on TV.","options":["don’t","doesn’t","aren’t"],"correct":0,"explanation":"Use do not with we.","explanation_en":"Use do not with we."},{"question":"Choose the correct sentence.","options":["I usually stay in on Mondays.","I stay usually in on Mondays.","I usually stays in on Mondays."],"correct":0,"explanation":"Usually comes before the main verb.","explanation_en":"Usually comes before the main verb."},{"question":"Choose the correct negative.","options":["He doesn’t likes football.","He doesn’t like football.","He don’t like football."],"correct":1,"explanation":"After does not, use the base verb.","explanation_en":"After does not, use the base verb."},{"question":"Choose the correct question.","options":["Do you interested in music?","Are you interested in music?","Does you interested in music?"],"correct":1,"explanation":"Interested takes be.","explanation_en":"Interested takes be."},{"question":"Twice a week means …","options":["every two weeks","two times each week","every day"],"correct":1,"explanation":"Twice means two times.","explanation_en":"Twice means two times."},{"question":"I ___ photos of buildings.","options":["take","do","play"],"correct":0,"explanation":"The phrase is take photos.","explanation_en":"The phrase is take photos."},{"question":"A useful follow-up to “I go cycling” is …","options":["Where do you go cycling?","Where you cycling?","Where does you go?"],"correct":0,"explanation":"Ask for more detail with a correctly formed question.","explanation_en":"Ask for more detail with a correctly formed question."}]}'::jsonb) on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200051', '00000000-0000-4000-8000-000000001006', 2, 'writing', 'Your writing', 'Your writing', 'Your writing', 'Send a friend an 80–100 word message suggesting a free-time activity. Include when, where, why it suits them and one question.', 'Send a friend an 80–100 word message suggesting a free-time activity. Include when, where, why it suits them and one question.', 'Send a friend an 80–100 word message suggesting a free-time activity. Include when, where, why it suits them and one question.', '{"min_words":80,"max_words":100,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001007', '00000000-0000-4000-8000-000000000100', 7, '2.1 First-time feelings', '2.1 First-time feelings', '2.1 First-time feelings', 'describe a past experience and your feelings.', 'describe a past experience and your feelings.', 'describe a past experience and your feelings.', 30, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001007', '', 'Goal: describe a past experience and your feelings.
+
+- **try something for the first time** — попробовать впервые. I tried badminton for the first time.
+- **join a club** — вступить в клуб. I joined a photography club.
+- **sign up for a class** — записаться на занятие. She signed up for a dance class.
+- **meet someone new** — познакомиться с новым человеком. We met someone new.
+- **make a mistake** — ошибиться. I made a small mistake.
+- **ask for help** — попросить помощи. He asked for help.
+- **feel nervous** — нервничать. I felt nervous before the lesson.
+- **feel excited** — испытывать радостное волнение. She felt excited about the trip.
+- **feel embarrassed** — чувствовать неловкость. I felt embarrassed about my mistake.
+- **feel proud** — гордиться. We felt proud after the match.
+- **feel disappointed** — чувствовать разочарование. He felt disappointed with the result.
+- **give it another try** — попробовать ещё раз. I gave it another try on Sunday.
+
+Meaning check: Choose a feeling: 1 You want to speak, but worry about mistakes. 2 You finish a difficult task successfully. 3 An activity is worse than you expected. 4 You look forward to your first trip abroad.
+
+Personal response: “The first time I …, I felt … because …”. You can use a fictional experience if you prefer.', 'Goal: describe a past experience and your feelings.
+
+- **try something for the first time** — попробовать впервые. I tried badminton for the first time.
+- **join a club** — вступить в клуб. I joined a photography club.
+- **sign up for a class** — записаться на занятие. She signed up for a dance class.
+- **meet someone new** — познакомиться с новым человеком. We met someone new.
+- **make a mistake** — ошибиться. I made a small mistake.
+- **ask for help** — попросить помощи. He asked for help.
+- **feel nervous** — нервничать. I felt nervous before the lesson.
+- **feel excited** — испытывать радостное волнение. She felt excited about the trip.
+- **feel embarrassed** — чувствовать неловкость. I felt embarrassed about my mistake.
+- **feel proud** — гордиться. We felt proud after the match.
+- **feel disappointed** — чувствовать разочарование. He felt disappointed with the result.
+- **give it another try** — попробовать ещё раз. I gave it another try on Sunday.
+
+Meaning check: Choose a feeling: 1 You want to speak, but worry about mistakes. 2 You finish a difficult task successfully. 3 An activity is worse than you expected. 4 You look forward to your first trip abroad.
+
+Personal response: “The first time I …, I felt … because …”. You can use a fictional experience if you prefer.', 'Goal: describe a past experience and your feelings.
+
+- **try something for the first time** — попробовать впервые. I tried badminton for the first time.
+- **join a club** — вступить в клуб. I joined a photography club.
+- **sign up for a class** — записаться на занятие. She signed up for a dance class.
+- **meet someone new** — познакомиться с новым человеком. We met someone new.
+- **make a mistake** — ошибиться. I made a small mistake.
+- **ask for help** — попросить помощи. He asked for help.
+- **feel nervous** — нервничать. I felt nervous before the lesson.
+- **feel excited** — испытывать радостное волнение. She felt excited about the trip.
+- **feel embarrassed** — чувствовать неловкость. I felt embarrassed about my mistake.
+- **feel proud** — гордиться. We felt proud after the match.
+- **feel disappointed** — чувствовать разочарование. He felt disappointed with the result.
+- **give it another try** — попробовать ещё раз. I gave it another try on Sunday.
+
+Meaning check: Choose a feeling: 1 You want to speak, but worry about mistakes. 2 You finish a difficult task successfully. 3 An activity is worse than you expected. 4 You look forward to your first trip abroad.
+
+Personal response: “The first time I …, I felt … because …”. You can use a fictional experience if you prefer.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200060', '00000000-0000-4000-8000-000000001007', 1, 'vocabulary', 'Useful phrases', 'Useful phrases', 'Useful phrases', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', '{"words":[{"term":"try something for the first time","ru":"попробовать впервые","kk":"","example":"I tried badminton for the first time."},{"term":"join a club","ru":"вступить в клуб","kk":"","example":"I joined a photography club."},{"term":"sign up for a class","ru":"записаться на занятие","kk":"","example":"She signed up for a dance class."},{"term":"meet someone new","ru":"познакомиться с новым человеком","kk":"","example":"We met someone new."},{"term":"make a mistake","ru":"ошибиться","kk":"","example":"I made a small mistake."},{"term":"ask for help","ru":"попросить помощи","kk":"","example":"He asked for help."},{"term":"feel nervous","ru":"нервничать","kk":"","example":"I felt nervous before the lesson."},{"term":"feel excited","ru":"испытывать радостное волнение","kk":"","example":"She felt excited about the trip."},{"term":"feel embarrassed","ru":"чувствовать неловкость","kk":"","example":"I felt embarrassed about my mistake."},{"term":"feel proud","ru":"гордиться","kk":"","example":"We felt proud after the match."},{"term":"feel disappointed","ru":"чувствовать разочарование","kk":"","example":"He felt disappointed with the result."},{"term":"give it another try","ru":"попробовать ещё раз","kk":"","example":"I gave it another try on Sunday."}]}'::jsonb) on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200061', '00000000-0000-4000-8000-000000001007', 2, 'pronunciation', 'Say it clearly', 'Say it clearly', 'Say it clearly', 'Listen to each example, repeat it, then record yourself.', 'Listen to each example, repeat it, then record yourself.', 'Listen to each example, repeat it, then record yourself.', '{"phrases":[{"text":"I tried badminton for the first time."},{"text":"I joined a photography club."},{"text":"She signed up for a dance class."},{"text":"We met someone new."},{"text":"I made a small mistake."},{"text":"He asked for help."}]}'::jsonb) on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200062', '00000000-0000-4000-8000-000000001007', 3, 'writing', 'Your response', 'Your response', 'Your response', 'describe a past experience and your feelings.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'describe a past experience and your feelings.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'describe a past experience and your feelings.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001008', '00000000-0000-4000-8000-000000000100', 8, '2.2 The day I joined', '2.2 The day I joined', '2.2 The day I joined', 'understand a short narrative and form past simple statements.', 'understand a short narrative and form past simple statements.', 'understand a short narrative and form past simple statements.', 35, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001008', '', 'Goal: understand a short narrative and form past simple statements.
+
+Read:
+> Last September, I moved to a new part of the city. I knew my neighbours, but I didn''t have any close friends nearby. One Saturday, I saw a poster for a photography walk and signed up. I felt nervous when I arrived. Everyone had a camera, and I only had my phone. The organiser smiled and said, “That''s enough!” We walked through a market and took photos of small details. I dropped my phone, but luckily it didn''t break. A woman called Sara helped me pick it up. We talked, laughed and stopped for tea after the walk. I went home with ten photos and a new friend''s number. The next week, I joined the group again.
+
+Comprehension: 1 Why did the narrator want to meet people? 2 How did they find the activity? 3 Why did they feel nervous? 4 Did the phone break? 5 Who helped? 6 What did the narrator do the following week?
+
+Language: Regular verbs: move → moved; sign → signed; stop → stopped; study → studied. Irregular verbs: see → saw; feel → felt; take → took; go → went; have → had. Negative: **didn''t + base verb**. Be: **was/were**, **wasn''t/weren''t**, without did.
+
+Practice: 1 We ___ (join) a club. 2 She ___ (take) six photos. 3 I ___ (not/know) anyone. 4 They ___ (be) friendly. 5 He ___ (not/be) late. 6 Correct: “I didn''t went home early.”
+
+Time expressions: **at** six o''clock; **on** Saturday; **in** September; two days **ago**; last week; yesterday. No “in last week”.
+
+Write: Six true or fictional sentences about last weekend: two regular verbs, two irregular verbs, one negative and one sentence with was/were.', 'Goal: understand a short narrative and form past simple statements.
+
+Read:
+> Last September, I moved to a new part of the city. I knew my neighbours, but I didn''t have any close friends nearby. One Saturday, I saw a poster for a photography walk and signed up. I felt nervous when I arrived. Everyone had a camera, and I only had my phone. The organiser smiled and said, “That''s enough!” We walked through a market and took photos of small details. I dropped my phone, but luckily it didn''t break. A woman called Sara helped me pick it up. We talked, laughed and stopped for tea after the walk. I went home with ten photos and a new friend''s number. The next week, I joined the group again.
+
+Comprehension: 1 Why did the narrator want to meet people? 2 How did they find the activity? 3 Why did they feel nervous? 4 Did the phone break? 5 Who helped? 6 What did the narrator do the following week?
+
+Language: Regular verbs: move → moved; sign → signed; stop → stopped; study → studied. Irregular verbs: see → saw; feel → felt; take → took; go → went; have → had. Negative: **didn''t + base verb**. Be: **was/were**, **wasn''t/weren''t**, without did.
+
+Practice: 1 We ___ (join) a club. 2 She ___ (take) six photos. 3 I ___ (not/know) anyone. 4 They ___ (be) friendly. 5 He ___ (not/be) late. 6 Correct: “I didn''t went home early.”
+
+Time expressions: **at** six o''clock; **on** Saturday; **in** September; two days **ago**; last week; yesterday. No “in last week”.
+
+Write: Six true or fictional sentences about last weekend: two regular verbs, two irregular verbs, one negative and one sentence with was/were.', 'Goal: understand a short narrative and form past simple statements.
+
+Read:
+> Last September, I moved to a new part of the city. I knew my neighbours, but I didn''t have any close friends nearby. One Saturday, I saw a poster for a photography walk and signed up. I felt nervous when I arrived. Everyone had a camera, and I only had my phone. The organiser smiled and said, “That''s enough!” We walked through a market and took photos of small details. I dropped my phone, but luckily it didn''t break. A woman called Sara helped me pick it up. We talked, laughed and stopped for tea after the walk. I went home with ten photos and a new friend''s number. The next week, I joined the group again.
+
+Comprehension: 1 Why did the narrator want to meet people? 2 How did they find the activity? 3 Why did they feel nervous? 4 Did the phone break? 5 Who helped? 6 What did the narrator do the following week?
+
+Language: Regular verbs: move → moved; sign → signed; stop → stopped; study → studied. Irregular verbs: see → saw; feel → felt; take → took; go → went; have → had. Negative: **didn''t + base verb**. Be: **was/were**, **wasn''t/weren''t**, without did.
+
+Practice: 1 We ___ (join) a club. 2 She ___ (take) six photos. 3 I ___ (not/know) anyone. 4 They ___ (be) friendly. 5 He ___ (not/be) late. 6 Correct: “I didn''t went home early.”
+
+Time expressions: **at** six o''clock; **on** Saturday; **in** September; two days **ago**; last week; yesterday. No “in last week”.
+
+Write: Six true or fictional sentences about last weekend: two regular verbs, two irregular verbs, one negative and one sentence with was/were.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200070', '00000000-0000-4000-8000-000000001008', 1, 'writing', 'Your writing', 'Your writing', 'Your writing', 'Six true or fictional sentences about last weekend: two regular verbs, two irregular verbs, one negative and one sentence with was/were.', 'Six true or fictional sentences about last weekend: two regular verbs, two irregular verbs, one negative and one sentence with was/were.', 'Six true or fictional sentences about last weekend: two regular verbs, two irregular verbs, one negative and one sentence with was/were.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001009', '00000000-0000-4000-8000-000000000100', 9, '2.3 What happened next?', '2.3 What happened next?', '2.3 What happened next?', 'ask questions about completed events.', 'ask questions about completed events.', 'ask questions about completed events.', 30, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001009', '', 'Goal: ask questions about completed events.
+
+Models: “When did you join?”; “Who did you meet?”; “Did you enjoy it?”; “Were you nervous?”; “Was the lesson difficult?”
+
+Russian support: После did используйте начальную форму: “Did you go?”, не “Did you went?”. С was/were вспомогательный did не нужен.
+
+Repair: 1 Where did you went? 2 Did she enjoyed it? 3 Did you were tired? 4 When you arrived?
+
+Build: 5 who / you / meet? 6 the people / friendly / be? 7 what / you / do / after the class?
+
+Pronunciation mini-lab: Regular -ed endings have three common pronunciations: /t/ in **walked**, /d/ in **played**, /ɪd/ in **wanted**. The extra syllable is used after /t/ or /d/. Sort: watched, visited, enjoyed, needed, helped, arrived.
+
+Task: Interview a partner about the last time they tried something new. Ask at least five questions; include one question with was/were and one follow-up question. Solo option: make an interview with two voices.', 'Goal: ask questions about completed events.
+
+Models: “When did you join?”; “Who did you meet?”; “Did you enjoy it?”; “Were you nervous?”; “Was the lesson difficult?”
+
+Russian support: После did используйте начальную форму: “Did you go?”, не “Did you went?”. С was/were вспомогательный did не нужен.
+
+Repair: 1 Where did you went? 2 Did she enjoyed it? 3 Did you were tired? 4 When you arrived?
+
+Build: 5 who / you / meet? 6 the people / friendly / be? 7 what / you / do / after the class?
+
+Pronunciation mini-lab: Regular -ed endings have three common pronunciations: /t/ in **walked**, /d/ in **played**, /ɪd/ in **wanted**. The extra syllable is used after /t/ or /d/. Sort: watched, visited, enjoyed, needed, helped, arrived.
+
+Task: Interview a partner about the last time they tried something new. Ask at least five questions; include one question with was/were and one follow-up question. Solo option: make an interview with two voices.', 'Goal: ask questions about completed events.
+
+Models: “When did you join?”; “Who did you meet?”; “Did you enjoy it?”; “Were you nervous?”; “Was the lesson difficult?”
+
+Russian support: После did используйте начальную форму: “Did you go?”, не “Did you went?”. С was/were вспомогательный did не нужен.
+
+Repair: 1 Where did you went? 2 Did she enjoyed it? 3 Did you were tired? 4 When you arrived?
+
+Build: 5 who / you / meet? 6 the people / friendly / be? 7 what / you / do / after the class?
+
+Pronunciation mini-lab: Regular -ed endings have three common pronunciations: /t/ in **walked**, /d/ in **played**, /ɪd/ in **wanted**. The extra syllable is used after /t/ or /d/. Sort: watched, visited, enjoyed, needed, helped, arrived.
+
+Task: Interview a partner about the last time they tried something new. Ask at least five questions; include one question with was/were and one follow-up question. Solo option: make an interview with two voices.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200080', '00000000-0000-4000-8000-000000001009', 1, 'writing', 'Your response', 'Your response', 'Your response', 'Interview a partner about the last time they tried something new. Ask at least five questions; include one question with was/were and one follow-up question. Solo option: make an interview with two voices.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Interview a partner about the last time they tried something new. Ask at least five questions; include one question with was/were and one follow-up question. Solo option: make an interview with two voices.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Interview a partner about the last time they tried something new. Ask at least five questions; include one question with was/were and one follow-up question. Solo option: make an interview with two voices.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001010', '00000000-0000-4000-8000-000000000100', 10, '2.4 My first evening class', '2.4 My first evening class', '2.4 My first evening class', 'understand the order of events and changes in feelings.', 'understand the order of events and changes in feelings.', 'understand the order of events and changes in feelings.', 30, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001010', '', '**Transcript practice:** Audio is not yet available. Read the dialogue, then answer the questions. A teacher may read it aloud with this transcript hidden.
+
+Goal: understand the order of events and changes in feelings.
+
+First reading: Was the experience positive overall?
+Second reading: 1 What class did Lena attend? 2 Why did she arrive late? 3 What mistake did she make? 4 How did the teacher respond? 5 How did she feel at the end?
+
+Recording script:
+> Last month, I went to my first evening cooking class. I left home early, but I took the wrong bus and arrived ten minutes late. I felt embarrassed. The teacher showed me a place next to a student called Timur. We made vegetable soup. I didn''t read the recipe carefully and added too much salt. I wanted to start again, but the teacher said, “Let''s see what we can do.” She added more water and vegetables. The soup tasted good in the end! After the class, Timur and I cleaned the table and talked about our favourite food. I went home feeling proud. I made a mistake, but I also made a friend.
+
+Order: A The teacher improved the soup. B Lena took the wrong bus. C Lena talked with Timur. D Lena added too much salt.
+
+Speaking: Retell the story in five sentences using first, then, after that and finally. Do not add events that are absent from the recording.', '**Transcript practice:** Audio is not yet available. Read the dialogue, then answer the questions. A teacher may read it aloud with this transcript hidden.
+
+Goal: understand the order of events and changes in feelings.
+
+First reading: Was the experience positive overall?
+Second reading: 1 What class did Lena attend? 2 Why did she arrive late? 3 What mistake did she make? 4 How did the teacher respond? 5 How did she feel at the end?
+
+Recording script:
+> Last month, I went to my first evening cooking class. I left home early, but I took the wrong bus and arrived ten minutes late. I felt embarrassed. The teacher showed me a place next to a student called Timur. We made vegetable soup. I didn''t read the recipe carefully and added too much salt. I wanted to start again, but the teacher said, “Let''s see what we can do.” She added more water and vegetables. The soup tasted good in the end! After the class, Timur and I cleaned the table and talked about our favourite food. I went home feeling proud. I made a mistake, but I also made a friend.
+
+Order: A The teacher improved the soup. B Lena took the wrong bus. C Lena talked with Timur. D Lena added too much salt.
+
+Speaking: Retell the story in five sentences using first, then, after that and finally. Do not add events that are absent from the recording.', '**Transcript practice:** Audio is not yet available. Read the dialogue, then answer the questions. A teacher may read it aloud with this transcript hidden.
+
+Goal: understand the order of events and changes in feelings.
+
+First reading: Was the experience positive overall?
+Second reading: 1 What class did Lena attend? 2 Why did she arrive late? 3 What mistake did she make? 4 How did the teacher respond? 5 How did she feel at the end?
+
+Recording script:
+> Last month, I went to my first evening cooking class. I left home early, but I took the wrong bus and arrived ten minutes late. I felt embarrassed. The teacher showed me a place next to a student called Timur. We made vegetable soup. I didn''t read the recipe carefully and added too much salt. I wanted to start again, but the teacher said, “Let''s see what we can do.” She added more water and vegetables. The soup tasted good in the end! After the class, Timur and I cleaned the table and talked about our favourite food. I went home feeling proud. I made a mistake, but I also made a friend.
+
+Order: A The teacher improved the soup. B Lena took the wrong bus. C Lena talked with Timur. D Lena added too much salt.
+
+Speaking: Retell the story in five sentences using first, then, after that and finally. Do not add events that are absent from the recording.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200090', '00000000-0000-4000-8000-000000001010', 1, 'writing', 'Your response', 'Your response', 'Your response', 'Retell the story in five sentences using first, then, after that and finally. Do not add events that are absent from the recording.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Retell the story in five sentences using first, then, after that and finally. Do not add events that are absent from the recording.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Retell the story in five sentences using first, then, after that and finally. Do not add events that are absent from the recording.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001011', '00000000-0000-4000-8000-000000000100', 11, '2.5 Tell a story people can follow', '2.5 Tell a story people can follow', '2.5 Tell a story people can follow', 'connect events and give a reason.', 'connect events and give a reason.', 'connect events and give a reason.', 35, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001011', '', 'Goal: connect events and give a reason.
+
+Story frame:
+1 Setting: When? Where? Who?
+2 Events: What happened first? What happened next?
+3 Result: How did it end? How did you feel?
+
+Connectors: **and** adds information; **but** contrasts; **because** gives a reason; **so** gives a result; **then/after that/finally** order events.
+
+Choose: 1 I felt nervous ___ I didn''t know anyone. 2 I missed the bus, ___ I walked. 3 The game was difficult, ___ I enjoyed it. 4 We finished the class. ___, we went for tea.
+
+Model:
+> Two weeks ago, I joined a board-game evening at a café. I went alone because my friend was busy. At first, I felt nervous, but the organiser introduced me to three people. We played a new game, and I made several mistakes. Everyone helped me. After that, we ordered tea and talked about our weekends. I didn''t win, but I enjoyed the evening. Finally, we exchanged numbers and agreed to meet again. I felt happy because I tried something new.
+
+Writing: Write 80–100 words about a first or last experience. Include a time expression, the setting, four events, a negative sentence, feelings and three connectors. Revise verbs before submitting.', 'Goal: connect events and give a reason.
+
+Story frame:
+1 Setting: When? Where? Who?
+2 Events: What happened first? What happened next?
+3 Result: How did it end? How did you feel?
+
+Connectors: **and** adds information; **but** contrasts; **because** gives a reason; **so** gives a result; **then/after that/finally** order events.
+
+Choose: 1 I felt nervous ___ I didn''t know anyone. 2 I missed the bus, ___ I walked. 3 The game was difficult, ___ I enjoyed it. 4 We finished the class. ___, we went for tea.
+
+Model:
+> Two weeks ago, I joined a board-game evening at a café. I went alone because my friend was busy. At first, I felt nervous, but the organiser introduced me to three people. We played a new game, and I made several mistakes. Everyone helped me. After that, we ordered tea and talked about our weekends. I didn''t win, but I enjoyed the evening. Finally, we exchanged numbers and agreed to meet again. I felt happy because I tried something new.
+
+Writing: Write 80–100 words about a first or last experience. Include a time expression, the setting, four events, a negative sentence, feelings and three connectors. Revise verbs before submitting.', 'Goal: connect events and give a reason.
+
+Story frame:
+1 Setting: When? Where? Who?
+2 Events: What happened first? What happened next?
+3 Result: How did it end? How did you feel?
+
+Connectors: **and** adds information; **but** contrasts; **because** gives a reason; **so** gives a result; **then/after that/finally** order events.
+
+Choose: 1 I felt nervous ___ I didn''t know anyone. 2 I missed the bus, ___ I walked. 3 The game was difficult, ___ I enjoyed it. 4 We finished the class. ___, we went for tea.
+
+Model:
+> Two weeks ago, I joined a board-game evening at a café. I went alone because my friend was busy. At first, I felt nervous, but the organiser introduced me to three people. We played a new game, and I made several mistakes. Everyone helped me. After that, we ordered tea and talked about our weekends. I didn''t win, but I enjoyed the evening. Finally, we exchanged numbers and agreed to meet again. I felt happy because I tried something new.
+
+Writing: Write 80–100 words about a first or last experience. Include a time expression, the setting, four events, a negative sentence, feelings and three connectors. Revise verbs before submitting.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200100', '00000000-0000-4000-8000-000000001011', 1, 'writing', 'Your writing', 'Your writing', 'Your writing', 'Write 80–100 words about a first or last experience. Include a time expression, the setting, four events, a negative sentence, feelings and three connectors. Revise verbs before submitting.', 'Write 80–100 words about a first or last experience. Include a time expression, the setting, four events, a negative sentence, feelings and three connectors. Revise verbs before submitting.', 'Write 80–100 words about a first or last experience. Include a time expression, the setting, four events, a negative sentence, feelings and three connectors. Revise verbs before submitting.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001012', '00000000-0000-4000-8000-000000000100', 12, '2.6 Firsts and lasts: checkpoint', '2.6 Firsts and lasts: checkpoint', '2.6 Firsts and lasts: checkpoint', 'Unit 2 checkpoint and project.', 'Unit 2 checkpoint and project.', 'Unit 2 checkpoint and project.', 40, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001012', '', 'Quiz, one point each:
+1 Yesterday I ___ a new club. (join / joined / joining)
+2 We ___ home early. (didn''t went / didn''t go / don''t went)
+3 ___ you enjoy the class? (Did / Were / Do)
+4 She ___ nervous before the lesson. (were / was / did)
+5 Correct: “Did he took the bus?”
+6 Complete: I met Sara ___ September. (at / on / in)
+7 Complete: We played football two days ___.
+8 Past simple of feel: ___.
+9 Which -ed ending adds a syllable? (walked / played / wanted)
+10 Join with because: “I stayed at home. I felt tired.”
+
+Final speaking: Record a 60–90 second first/last experience story. Use at least five past simple verbs, including a negative. Explain a feeling and give a clear ending.
+
+Final writing: Revise the 80–100 word story from 2.5 after feedback. Submit the original and revised versions together.
+
+Self-check: I can describe completed events; ask past questions; explain feelings; connect a short story.', 'Quiz, one point each:
+1 Yesterday I ___ a new club. (join / joined / joining)
+2 We ___ home early. (didn''t went / didn''t go / don''t went)
+3 ___ you enjoy the class? (Did / Were / Do)
+4 She ___ nervous before the lesson. (were / was / did)
+5 Correct: “Did he took the bus?”
+6 Complete: I met Sara ___ September. (at / on / in)
+7 Complete: We played football two days ___.
+8 Past simple of feel: ___.
+9 Which -ed ending adds a syllable? (walked / played / wanted)
+10 Join with because: “I stayed at home. I felt tired.”
+
+Final speaking: Record a 60–90 second first/last experience story. Use at least five past simple verbs, including a negative. Explain a feeling and give a clear ending.
+
+Final writing: Revise the 80–100 word story from 2.5 after feedback. Submit the original and revised versions together.
+
+Self-check: I can describe completed events; ask past questions; explain feelings; connect a short story.', 'Quiz, one point each:
+1 Yesterday I ___ a new club. (join / joined / joining)
+2 We ___ home early. (didn''t went / didn''t go / don''t went)
+3 ___ you enjoy the class? (Did / Were / Do)
+4 She ___ nervous before the lesson. (were / was / did)
+5 Correct: “Did he took the bus?”
+6 Complete: I met Sara ___ September. (at / on / in)
+7 Complete: We played football two days ___.
+8 Past simple of feel: ___.
+9 Which -ed ending adds a syllable? (walked / played / wanted)
+10 Join with because: “I stayed at home. I felt tired.”
+
+Final speaking: Record a 60–90 second first/last experience story. Use at least five past simple verbs, including a negative. Explain a feeling and give a clear ending.
+
+Final writing: Revise the 80–100 word story from 2.5 after feedback. Submit the original and revised versions together.
+
+Self-check: I can describe completed events; ask past questions; explain feelings; connect a short story.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200110', '00000000-0000-4000-8000-000000001012', 1, 'quiz', 'Unit 2 checkpoint', 'Unit 2 checkpoint', 'Unit 2 checkpoint', 'Choose the best answer. Review each explanation after submitting.', 'Choose the best answer. Review each explanation after submitting.', 'Choose the best answer. Review each explanation after submitting.', '{"questions":[{"question":"Yesterday I ___ a new club.","options":["join","joined","joining"],"correct":1,"explanation":"Yesterday signals a completed past event.","explanation_en":"Yesterday signals a completed past event."},{"question":"We ___ home early.","options":["didn’t went","didn’t go","don’t went"],"correct":1,"explanation":"Use the base form after did not.","explanation_en":"Use the base form after did not."},{"question":"___ you enjoy the class?","options":["Did","Were","Does"],"correct":0,"explanation":"Use did for past questions with enjoy.","explanation_en":"Use did for past questions with enjoy."},{"question":"She ___ nervous before the lesson.","options":["were","was","did"],"correct":1,"explanation":"Use was with she.","explanation_en":"Use was with she."},{"question":"Choose the correct question.","options":["Did he took the bus?","Did he take the bus?","Does he took the bus?"],"correct":1,"explanation":"Use take after did.","explanation_en":"Use take after did."},{"question":"I met Sara ___ September.","options":["at","on","in"],"correct":2,"explanation":"Use in with months.","explanation_en":"Use in with months."},{"question":"We played football two days ___.","options":["last","ago","yesterday"],"correct":1,"explanation":"Ago follows the time period.","explanation_en":"Ago follows the time period."},{"question":"The past simple of feel is …","options":["feeled","felt","fallen"],"correct":1,"explanation":"Feel is irregular: felt.","explanation_en":"Feel is irregular: felt."},{"question":"Which ending adds a syllable?","options":["walked","played","wanted"],"correct":2,"explanation":"After /t/, -ed is pronounced /ɪd/.","explanation_en":"After /t/, -ed is pronounced /ɪd/."},{"question":"Choose the sentence giving a reason.","options":["I stayed home because I felt tired.","I stayed home but I felt tired.","I stayed home then I felt tired."],"correct":0,"explanation":"Because introduces the reason.","explanation_en":"Because introduces the reason."}]}'::jsonb) on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200111', '00000000-0000-4000-8000-000000001012', 2, 'writing', 'Your writing', 'Your writing', 'Your writing', 'Revise the 80–100 word story from 2.5 after feedback. Submit the original and revised versions together.', 'Revise the 80–100 word story from 2.5 after feedback. Submit the original and revised versions together.', 'Revise the 80–100 word story from 2.5 after feedback. Submit the original and revised versions together.', '{"min_words":80,"max_words":100,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001013', '00000000-0000-4000-8000-000000000100', 13, '3.1 How do you spend your day?', '3.1 How do you spend your day?', '3.1 How do you spend your day?', 'describe work, study and rest with useful phrases.', 'describe work, study and rest with useful phrases.', 'describe work, study and rest with useful phrases.', 30, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001013', '', 'Goal: describe work, study and rest with useful phrases.
+
+- **wake up** — просыпаться. I wake up at seven.
+- **get ready** — собираться. I get ready in twenty minutes.
+- **commute to work** — ездить на работу. She commutes to work by bus.
+- **start a shift** — начинать смену. He starts a shift at eight.
+- **finish work** — заканчивать работу. We finish work at six.
+- **take a break** — делать перерыв. I take a break at eleven.
+- **work from home** — работать из дома. She works from home on Mondays.
+- **deal with customers** — работать с клиентами. I deal with customers every day.
+- **work outdoors** — работать на открытом воздухе. They work outdoors.
+- **work in a team** — работать в команде. We work in a small team.
+- **have a day off** — иметь выходной. I have a day off on Tuesday.
+- **get enough sleep** — высыпаться. I try to get enough sleep.
+
+Jobs: receptionist, shop assistant, delivery driver, gardener, office assistant, fitness instructor. Gender does not determine suitability for any job.
+
+Match: 1 welcomes hotel guests; 2 helps shoppers; 3 delivers parcels; 4 looks after plants; 5 leads exercise classes; 6 organizes office documents.
+
+Task: Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest.', 'Goal: describe work, study and rest with useful phrases.
+
+- **wake up** — просыпаться. I wake up at seven.
+- **get ready** — собираться. I get ready in twenty minutes.
+- **commute to work** — ездить на работу. She commutes to work by bus.
+- **start a shift** — начинать смену. He starts a shift at eight.
+- **finish work** — заканчивать работу. We finish work at six.
+- **take a break** — делать перерыв. I take a break at eleven.
+- **work from home** — работать из дома. She works from home on Mondays.
+- **deal with customers** — работать с клиентами. I deal with customers every day.
+- **work outdoors** — работать на открытом воздухе. They work outdoors.
+- **work in a team** — работать в команде. We work in a small team.
+- **have a day off** — иметь выходной. I have a day off on Tuesday.
+- **get enough sleep** — высыпаться. I try to get enough sleep.
+
+Jobs: receptionist, shop assistant, delivery driver, gardener, office assistant, fitness instructor. Gender does not determine suitability for any job.
+
+Match: 1 welcomes hotel guests; 2 helps shoppers; 3 delivers parcels; 4 looks after plants; 5 leads exercise classes; 6 organizes office documents.
+
+Task: Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest.', 'Goal: describe work, study and rest with useful phrases.
+
+- **wake up** — просыпаться. I wake up at seven.
+- **get ready** — собираться. I get ready in twenty minutes.
+- **commute to work** — ездить на работу. She commutes to work by bus.
+- **start a shift** — начинать смену. He starts a shift at eight.
+- **finish work** — заканчивать работу. We finish work at six.
+- **take a break** — делать перерыв. I take a break at eleven.
+- **work from home** — работать из дома. She works from home on Mondays.
+- **deal with customers** — работать с клиентами. I deal with customers every day.
+- **work outdoors** — работать на открытом воздухе. They work outdoors.
+- **work in a team** — работать в команде. We work in a small team.
+- **have a day off** — иметь выходной. I have a day off on Tuesday.
+- **get enough sleep** — высыпаться. I try to get enough sleep.
+
+Jobs: receptionist, shop assistant, delivery driver, gardener, office assistant, fitness instructor. Gender does not determine suitability for any job.
+
+Match: 1 welcomes hotel guests; 2 helps shoppers; 3 delivers parcels; 4 looks after plants; 5 leads exercise classes; 6 organizes office documents.
+
+Task: Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200120', '00000000-0000-4000-8000-000000001013', 1, 'vocabulary', 'Useful phrases', 'Useful phrases', 'Useful phrases', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', 'Recall the phrase, check its meaning and say your own example.', '{"words":[{"term":"wake up","ru":"просыпаться","kk":"","example":"I wake up at seven."},{"term":"get ready","ru":"собираться","kk":"","example":"I get ready in twenty minutes."},{"term":"commute to work","ru":"ездить на работу","kk":"","example":"She commutes to work by bus."},{"term":"start a shift","ru":"начинать смену","kk":"","example":"He starts a shift at eight."},{"term":"finish work","ru":"заканчивать работу","kk":"","example":"We finish work at six."},{"term":"take a break","ru":"делать перерыв","kk":"","example":"I take a break at eleven."},{"term":"work from home","ru":"работать из дома","kk":"","example":"She works from home on Mondays."},{"term":"deal with customers","ru":"работать с клиентами","kk":"","example":"I deal with customers every day."},{"term":"work outdoors","ru":"работать на открытом воздухе","kk":"","example":"They work outdoors."},{"term":"work in a team","ru":"работать в команде","kk":"","example":"We work in a small team."},{"term":"have a day off","ru":"иметь выходной","kk":"","example":"I have a day off on Tuesday."},{"term":"get enough sleep","ru":"высыпаться","kk":"","example":"I try to get enough sleep."}]}'::jsonb) on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200121', '00000000-0000-4000-8000-000000001013', 2, 'pronunciation', 'Say it clearly', 'Say it clearly', 'Say it clearly', 'Listen to each example, repeat it, then record yourself.', 'Listen to each example, repeat it, then record yourself.', 'Listen to each example, repeat it, then record yourself.', '{"phrases":[{"text":"I wake up at seven."},{"text":"I get ready in twenty minutes."},{"text":"She commutes to work by bus."},{"text":"He starts a shift at eight."},{"text":"We finish work at six."},{"text":"I take a break at eleven."}]}'::jsonb) on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200122', '00000000-0000-4000-8000-000000001013', 3, 'writing', 'Your response', 'Your response', 'Your response', 'Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Describe a typical day in six sentences. You can describe a fictional worker if you are not employed. Include a break and time to rest.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001014', '00000000-0000-4000-8000-000000000100', 14, '3.2 A routine that needs a change', '3.2 A routine that needs a change', '3.2 A routine that needs a change', 'understand a routine and give everyday suggestions with should/shouldn''t.', 'understand a routine and give everyday suggestions with should/shouldn''t.', 'understand a routine and give everyday suggestions with should/shouldn''t.', 35, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001014', '', 'Goal: understand a routine and give everyday suggestions with should/shouldn''t.
+
+Read:
+> Arman studies in the morning and works in a café three evenings a week. He usually finishes at nine. When he gets home, he checks messages, watches videos and sometimes studies until late. He often forgets to prepare his bag, so mornings feel rushed. His friend suggests one small change: prepare the bag before dinner. Arman tries it for a week. He still has busy days, but he spends less time looking for his books. On his day off, he meets a friend for a short walk. He says the best change is having a simple plan he can follow.
+
+Check: 1 How often does he work? 2 What makes mornings rushed? 3 What change does he try? 4 Does the text say all his problems disappear?
+
+Language: **should + base verb** for advice: “You should prepare your bag.” **shouldn''t + base verb**: “You shouldn''t leave everything until the last minute.” Question: “What should I do?” Advice is different from a rule.
+
+Practice: 1 I''m always late for the bus. → Give a practical suggestion. 2 My desk is difficult to use. → Give a suggestion. 3 Correct: “You should to make a plan.” 4 Correct: “He shouldn''t checks messages during class.”
+
+Speaking: Give Arman two suggestions. Explain each with because. Avoid medical diagnoses; this lesson is about ordinary routines and time management.', 'Goal: understand a routine and give everyday suggestions with should/shouldn''t.
+
+Read:
+> Arman studies in the morning and works in a café three evenings a week. He usually finishes at nine. When he gets home, he checks messages, watches videos and sometimes studies until late. He often forgets to prepare his bag, so mornings feel rushed. His friend suggests one small change: prepare the bag before dinner. Arman tries it for a week. He still has busy days, but he spends less time looking for his books. On his day off, he meets a friend for a short walk. He says the best change is having a simple plan he can follow.
+
+Check: 1 How often does he work? 2 What makes mornings rushed? 3 What change does he try? 4 Does the text say all his problems disappear?
+
+Language: **should + base verb** for advice: “You should prepare your bag.” **shouldn''t + base verb**: “You shouldn''t leave everything until the last minute.” Question: “What should I do?” Advice is different from a rule.
+
+Practice: 1 I''m always late for the bus. → Give a practical suggestion. 2 My desk is difficult to use. → Give a suggestion. 3 Correct: “You should to make a plan.” 4 Correct: “He shouldn''t checks messages during class.”
+
+Speaking: Give Arman two suggestions. Explain each with because. Avoid medical diagnoses; this lesson is about ordinary routines and time management.', 'Goal: understand a routine and give everyday suggestions with should/shouldn''t.
+
+Read:
+> Arman studies in the morning and works in a café three evenings a week. He usually finishes at nine. When he gets home, he checks messages, watches videos and sometimes studies until late. He often forgets to prepare his bag, so mornings feel rushed. His friend suggests one small change: prepare the bag before dinner. Arman tries it for a week. He still has busy days, but he spends less time looking for his books. On his day off, he meets a friend for a short walk. He says the best change is having a simple plan he can follow.
+
+Check: 1 How often does he work? 2 What makes mornings rushed? 3 What change does he try? 4 Does the text say all his problems disappear?
+
+Language: **should + base verb** for advice: “You should prepare your bag.” **shouldn''t + base verb**: “You shouldn''t leave everything until the last minute.” Question: “What should I do?” Advice is different from a rule.
+
+Practice: 1 I''m always late for the bus. → Give a practical suggestion. 2 My desk is difficult to use. → Give a suggestion. 3 Correct: “You should to make a plan.” 4 Correct: “He shouldn''t checks messages during class.”
+
+Speaking: Give Arman two suggestions. Explain each with because. Avoid medical diagnoses; this lesson is about ordinary routines and time management.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200130', '00000000-0000-4000-8000-000000001014', 1, 'writing', 'Your response', 'Your response', 'Your response', 'Give Arman two suggestions. Explain each with because. Avoid medical diagnoses; this lesson is about ordinary routines and time management.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Give Arman two suggestions. Explain each with because. Avoid medical diagnoses; this lesson is about ordinary routines and time management.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Give Arman two suggestions. Explain each with because. Avoid medical diagnoses; this lesson is about ordinary routines and time management.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001015', '00000000-0000-4000-8000-000000000100', 15, '3.3 Ability, permission and responsibility', '3.3 Ability, permission and responsibility', '3.3 Ability, permission and responsibility', 'distinguish can/can''t from have to/don''t have to.', 'distinguish can/can''t from have to/don''t have to.', 'distinguish can/can''t from have to/don''t have to.', 35, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001015', '', 'Goal: distinguish can/can''t from have to/don''t have to.
+
+Examples:
+- Ability: “I **can** use spreadsheets.” / “I **can''t** drive.”
+- Permission: “You **can** use this room for your break.”
+- A rule refusing permission: “You **can''t** park here.”
+- Requirement: “We **have to** arrive before nine.” / “She **has to** wear a uniform.”
+- No requirement: “You **don''t have to** work on Sundays.” It is optional, not forbidden.
+- Question: “**Does** she **have to** work on Sundays?”
+
+Russian support: **don''t have to** = «не обязательно», а не «нельзя». Сравните: “You don''t have to wear a uniform” и “You can''t wear outdoor shoes here.”
+
+Choose:
+1 The employer provides lunch. You ___ bring food, but you can. (don''t have to / can''t)
+2 A driving licence is required. Drivers ___ have one. (have to / don''t have to)
+3 Photography is forbidden in this room. You ___ take photos. (can''t / don''t have to)
+4 Sara knows how to repair bikes. She ___ repair them. (can / has to)
+5 He ___ wear a uniform. (have to / has to)
+6 ___ you have to start early? (Do / Can)
+
+Task: Make a fictional workplace guide with two requirements, two permissions, one prohibition and one optional action. Label the intended meaning of each sentence.', 'Goal: distinguish can/can''t from have to/don''t have to.
+
+Examples:
+- Ability: “I **can** use spreadsheets.” / “I **can''t** drive.”
+- Permission: “You **can** use this room for your break.”
+- A rule refusing permission: “You **can''t** park here.”
+- Requirement: “We **have to** arrive before nine.” / “She **has to** wear a uniform.”
+- No requirement: “You **don''t have to** work on Sundays.” It is optional, not forbidden.
+- Question: “**Does** she **have to** work on Sundays?”
+
+Russian support: **don''t have to** = «не обязательно», а не «нельзя». Сравните: “You don''t have to wear a uniform” и “You can''t wear outdoor shoes here.”
+
+Choose:
+1 The employer provides lunch. You ___ bring food, but you can. (don''t have to / can''t)
+2 A driving licence is required. Drivers ___ have one. (have to / don''t have to)
+3 Photography is forbidden in this room. You ___ take photos. (can''t / don''t have to)
+4 Sara knows how to repair bikes. She ___ repair them. (can / has to)
+5 He ___ wear a uniform. (have to / has to)
+6 ___ you have to start early? (Do / Can)
+
+Task: Make a fictional workplace guide with two requirements, two permissions, one prohibition and one optional action. Label the intended meaning of each sentence.', 'Goal: distinguish can/can''t from have to/don''t have to.
+
+Examples:
+- Ability: “I **can** use spreadsheets.” / “I **can''t** drive.”
+- Permission: “You **can** use this room for your break.”
+- A rule refusing permission: “You **can''t** park here.”
+- Requirement: “We **have to** arrive before nine.” / “She **has to** wear a uniform.”
+- No requirement: “You **don''t have to** work on Sundays.” It is optional, not forbidden.
+- Question: “**Does** she **have to** work on Sundays?”
+
+Russian support: **don''t have to** = «не обязательно», а не «нельзя». Сравните: “You don''t have to wear a uniform” и “You can''t wear outdoor shoes here.”
+
+Choose:
+1 The employer provides lunch. You ___ bring food, but you can. (don''t have to / can''t)
+2 A driving licence is required. Drivers ___ have one. (have to / don''t have to)
+3 Photography is forbidden in this room. You ___ take photos. (can''t / don''t have to)
+4 Sara knows how to repair bikes. She ___ repair them. (can / has to)
+5 He ___ wear a uniform. (have to / has to)
+6 ___ you have to start early? (Do / Can)
+
+Task: Make a fictional workplace guide with two requirements, two permissions, one prohibition and one optional action. Label the intended meaning of each sentence.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200140', '00000000-0000-4000-8000-000000001015', 1, 'writing', 'Your response', 'Your response', 'Your response', 'Make a fictional workplace guide with two requirements, two permissions, one prohibition and one optional action. Label the intended meaning of each sentence.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Make a fictional workplace guide with two requirements, two permissions, one prohibition and one optional action. Label the intended meaning of each sentence.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Make a fictional workplace guide with two requirements, two permissions, one prohibition and one optional action. Label the intended meaning of each sentence.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001016', '00000000-0000-4000-8000-000000000100', 16, '3.4 Which job fits?', '3.4 Which job fits?', '3.4 Which job fits?', 'compare advertisements with a candidate''s abilities and availability.', 'compare advertisements with a candidate''s abilities and availability.', 'compare advertisements with a candidate''s abilities and availability.', 35, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001016', '', 'Goal: compare advertisements with a candidate''s abilities and availability.
+
+Read these fictional advertisements:
+> **A · Library event assistant.** Saturday, 10 a.m.–4 p.m. Welcome visitors and help with children''s activities. You have to speak English and work in a team. You don''t have to drive. We provide training. Indoor work.
+>
+> **B · Cycle delivery assistant.** Monday to Friday, 5–9 p.m. You have to ride a bicycle confidently and use a map app. You work outdoors. You don''t have to have previous delivery experience. We provide a bicycle and safety equipment.
+>
+> **C · Sports-centre receptionist.** Monday to Friday, 8 a.m.–noon. You have to use a computer, speak English and answer customers'' questions. You don''t have to teach sports classes. Indoor work.
+
+Candidates:
+- **Nina:** studies every weekday morning; speaks English; uses computers confidently; cannot ride a bicycle; is free on Saturdays.
+- **Bek:** is free on weekday evenings; cycles confidently; can use map apps; likes outdoor work.
+- **Sam:** is free on weekday mornings; speaks English; uses computers; prefers indoor work.
+
+Match each person with the best job. Give two reasons. Then answer: 1 Which job offers training explicitly? 2 Which provides transport? 3 Does the receptionist have to teach classes? 4 Can Nina take Job B on the stated information?
+
+Task: Choose a job for yourself or an invented candidate. Explain suitability and one possible difficulty. Base your answer on stated information rather than assumptions about pay or personality.', 'Goal: compare advertisements with a candidate''s abilities and availability.
+
+Read these fictional advertisements:
+> **A · Library event assistant.** Saturday, 10 a.m.–4 p.m. Welcome visitors and help with children''s activities. You have to speak English and work in a team. You don''t have to drive. We provide training. Indoor work.
+>
+> **B · Cycle delivery assistant.** Monday to Friday, 5–9 p.m. You have to ride a bicycle confidently and use a map app. You work outdoors. You don''t have to have previous delivery experience. We provide a bicycle and safety equipment.
+>
+> **C · Sports-centre receptionist.** Monday to Friday, 8 a.m.–noon. You have to use a computer, speak English and answer customers'' questions. You don''t have to teach sports classes. Indoor work.
+
+Candidates:
+- **Nina:** studies every weekday morning; speaks English; uses computers confidently; cannot ride a bicycle; is free on Saturdays.
+- **Bek:** is free on weekday evenings; cycles confidently; can use map apps; likes outdoor work.
+- **Sam:** is free on weekday mornings; speaks English; uses computers; prefers indoor work.
+
+Match each person with the best job. Give two reasons. Then answer: 1 Which job offers training explicitly? 2 Which provides transport? 3 Does the receptionist have to teach classes? 4 Can Nina take Job B on the stated information?
+
+Task: Choose a job for yourself or an invented candidate. Explain suitability and one possible difficulty. Base your answer on stated information rather than assumptions about pay or personality.', 'Goal: compare advertisements with a candidate''s abilities and availability.
+
+Read these fictional advertisements:
+> **A · Library event assistant.** Saturday, 10 a.m.–4 p.m. Welcome visitors and help with children''s activities. You have to speak English and work in a team. You don''t have to drive. We provide training. Indoor work.
+>
+> **B · Cycle delivery assistant.** Monday to Friday, 5–9 p.m. You have to ride a bicycle confidently and use a map app. You work outdoors. You don''t have to have previous delivery experience. We provide a bicycle and safety equipment.
+>
+> **C · Sports-centre receptionist.** Monday to Friday, 8 a.m.–noon. You have to use a computer, speak English and answer customers'' questions. You don''t have to teach sports classes. Indoor work.
+
+Candidates:
+- **Nina:** studies every weekday morning; speaks English; uses computers confidently; cannot ride a bicycle; is free on Saturdays.
+- **Bek:** is free on weekday evenings; cycles confidently; can use map apps; likes outdoor work.
+- **Sam:** is free on weekday mornings; speaks English; uses computers; prefers indoor work.
+
+Match each person with the best job. Give two reasons. Then answer: 1 Which job offers training explicitly? 2 Which provides transport? 3 Does the receptionist have to teach classes? 4 Can Nina take Job B on the stated information?
+
+Task: Choose a job for yourself or an invented candidate. Explain suitability and one possible difficulty. Base your answer on stated information rather than assumptions about pay or personality.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200150', '00000000-0000-4000-8000-000000001016', 1, 'writing', 'Your response', 'Your response', 'Your response', 'Choose a job for yourself or an invented candidate. Explain suitability and one possible difficulty. Base your answer on stated information rather than assumptions about pay or personality.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Choose a job for yourself or an invented candidate. Explain suitability and one possible difficulty. Base your answer on stated information rather than assumptions about pay or personality.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Choose a job for yourself or an invented candidate. Explain suitability and one possible difficulty. Base your answer on stated information rather than assumptions about pay or personality.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001017', '00000000-0000-4000-8000-000000000100', 17, '3.5 A short job interview', '3.5 A short job interview', '3.5 A short job interview', 'understand requirements and ask for clarification.', 'understand requirements and ask for clarification.', 'understand requirements and ask for clarification.', 30, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001017', '', '**Transcript practice:** Audio is not yet available. Read the dialogue, then answer the questions. A teacher may read it aloud with this transcript hidden.
+
+Goal: understand requirements and ask for clarification.
+
+First reading: Which position is discussed?
+Second reading: 1 When does the work begin? 2 What time must staff arrive? 3 Is previous experience required? 4 What clothing is required? 5 Can staff use their phones at the welcome desk?
+
+Recording script:
+> **Manager:** Thanks for coming, Nina. Why are you interested in the library event assistant job?
+> **Nina:** I like helping people, and I''m free on Saturdays.
+> **Manager:** Great. Can you speak English with visitors?
+> **Nina:** Yes, I can. Do I have to have experience with events?
+> **Manager:** No, you don''t. We provide training. The event begins at ten, but staff have to arrive at half past nine.
+> **Nina:** Sorry, did you say half past nine?
+> **Manager:** That''s right. You have to wear comfortable shoes. You can wear your own clothes; we give you a name badge.
+> **Nina:** Can I use my phone during the event?
+> **Manager:** You can use it during breaks, but you can''t use it at the welcome desk.
+> **Nina:** I understand. Thank you.
+
+Useful clarification: “Could you repeat that, please?”; “Did you say …?”; “What does … mean?” Teach as functional phrases.
+
+Pronunciation: Contrast “I CAN help” when confirming ability with unstressed can in “I can HELP.” Practise clear negatives in can/can''t; pronunciation varies across accents, so use context and clarification too.
+
+Role-play: Conduct a one-minute interview for a fictional job. Include ability, a requirement, something optional and one clarification question.', '**Transcript practice:** Audio is not yet available. Read the dialogue, then answer the questions. A teacher may read it aloud with this transcript hidden.
+
+Goal: understand requirements and ask for clarification.
+
+First reading: Which position is discussed?
+Second reading: 1 When does the work begin? 2 What time must staff arrive? 3 Is previous experience required? 4 What clothing is required? 5 Can staff use their phones at the welcome desk?
+
+Recording script:
+> **Manager:** Thanks for coming, Nina. Why are you interested in the library event assistant job?
+> **Nina:** I like helping people, and I''m free on Saturdays.
+> **Manager:** Great. Can you speak English with visitors?
+> **Nina:** Yes, I can. Do I have to have experience with events?
+> **Manager:** No, you don''t. We provide training. The event begins at ten, but staff have to arrive at half past nine.
+> **Nina:** Sorry, did you say half past nine?
+> **Manager:** That''s right. You have to wear comfortable shoes. You can wear your own clothes; we give you a name badge.
+> **Nina:** Can I use my phone during the event?
+> **Manager:** You can use it during breaks, but you can''t use it at the welcome desk.
+> **Nina:** I understand. Thank you.
+
+Useful clarification: “Could you repeat that, please?”; “Did you say …?”; “What does … mean?” Teach as functional phrases.
+
+Pronunciation: Contrast “I CAN help” when confirming ability with unstressed can in “I can HELP.” Practise clear negatives in can/can''t; pronunciation varies across accents, so use context and clarification too.
+
+Role-play: Conduct a one-minute interview for a fictional job. Include ability, a requirement, something optional and one clarification question.', '**Transcript practice:** Audio is not yet available. Read the dialogue, then answer the questions. A teacher may read it aloud with this transcript hidden.
+
+Goal: understand requirements and ask for clarification.
+
+First reading: Which position is discussed?
+Second reading: 1 When does the work begin? 2 What time must staff arrive? 3 Is previous experience required? 4 What clothing is required? 5 Can staff use their phones at the welcome desk?
+
+Recording script:
+> **Manager:** Thanks for coming, Nina. Why are you interested in the library event assistant job?
+> **Nina:** I like helping people, and I''m free on Saturdays.
+> **Manager:** Great. Can you speak English with visitors?
+> **Nina:** Yes, I can. Do I have to have experience with events?
+> **Manager:** No, you don''t. We provide training. The event begins at ten, but staff have to arrive at half past nine.
+> **Nina:** Sorry, did you say half past nine?
+> **Manager:** That''s right. You have to wear comfortable shoes. You can wear your own clothes; we give you a name badge.
+> **Nina:** Can I use my phone during the event?
+> **Manager:** You can use it during breaks, but you can''t use it at the welcome desk.
+> **Nina:** I understand. Thank you.
+
+Useful clarification: “Could you repeat that, please?”; “Did you say …?”; “What does … mean?” Teach as functional phrases.
+
+Pronunciation: Contrast “I CAN help” when confirming ability with unstressed can in “I can HELP.” Practise clear negatives in can/can''t; pronunciation varies across accents, so use context and clarification too.
+
+Role-play: Conduct a one-minute interview for a fictional job. Include ability, a requirement, something optional and one clarification question.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200160', '00000000-0000-4000-8000-000000001017', 1, 'writing', 'Your response', 'Your response', 'Your response', 'Conduct a one-minute interview for a fictional job. Include ability, a requirement, something optional and one clarification question.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Conduct a one-minute interview for a fictional job. Include ability, a requirement, something optional and one clarification question.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', 'Conduct a one-minute interview for a fictional job. Include ability, a requirement, something optional and one clarification question.
+Write your response or the script for your conversation. Complete the speaking activity aloud as well.', '{"min_words":30,"max_words":120,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, title, title_kk, title_en, summary, summary_kk, summary_en, minutes, is_free, is_published) values ('00000000-0000-4000-8000-000000001018', '00000000-0000-4000-8000-000000000100', 18, '3.6 A better balance', '3.6 A better balance', '3.6 A better balance', 'Unit 3 checkpoint and project.', 'Unit 3 checkpoint and project.', 'Unit 3 checkpoint and project.', 40, false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000001018', '', 'Quiz, one point each:
+1 You ___ prepare your bag earlier. (should / should to)
+2 She ___ wear a badge at work. (have to / has to)
+3 The course is optional. You ___. (don''t have to attend / can''t attend)
+4 Mobile phones are forbidden here. You ___. (can''t use one / don''t have to use one)
+5 ___ he have to work on Saturdays? (Does / Has)
+6 Correct: “I can to use a computer.”
+7 Correct: “You shouldn''t works during your break.”
+8 Name the job: a person who welcomes hotel guests.
+9 Complete: I usually ___ a break at eleven.
+10 Write one piece of advice for a student who forgets homework deadlines.
+
+Final speaking: Recommend one of the jobs from 3.4 for a candidate. Speak for 60–90 seconds. Include two abilities, two requirements, one optional action and a reason for your choice.
+
+Final writing: Write an 80–100 word message to a friend about a fictional new job: schedule, duties, two rules, something optional and how you plan your rest time. Use a separate final sentence to give your friend one practical suggestion with should.
+
+Self-check: I can explain a routine; give advice; distinguish optional actions from prohibitions; discuss job requirements.', 'Quiz, one point each:
+1 You ___ prepare your bag earlier. (should / should to)
+2 She ___ wear a badge at work. (have to / has to)
+3 The course is optional. You ___. (don''t have to attend / can''t attend)
+4 Mobile phones are forbidden here. You ___. (can''t use one / don''t have to use one)
+5 ___ he have to work on Saturdays? (Does / Has)
+6 Correct: “I can to use a computer.”
+7 Correct: “You shouldn''t works during your break.”
+8 Name the job: a person who welcomes hotel guests.
+9 Complete: I usually ___ a break at eleven.
+10 Write one piece of advice for a student who forgets homework deadlines.
+
+Final speaking: Recommend one of the jobs from 3.4 for a candidate. Speak for 60–90 seconds. Include two abilities, two requirements, one optional action and a reason for your choice.
+
+Final writing: Write an 80–100 word message to a friend about a fictional new job: schedule, duties, two rules, something optional and how you plan your rest time. Use a separate final sentence to give your friend one practical suggestion with should.
+
+Self-check: I can explain a routine; give advice; distinguish optional actions from prohibitions; discuss job requirements.', 'Quiz, one point each:
+1 You ___ prepare your bag earlier. (should / should to)
+2 She ___ wear a badge at work. (have to / has to)
+3 The course is optional. You ___. (don''t have to attend / can''t attend)
+4 Mobile phones are forbidden here. You ___. (can''t use one / don''t have to use one)
+5 ___ he have to work on Saturdays? (Does / Has)
+6 Correct: “I can to use a computer.”
+7 Correct: “You shouldn''t works during your break.”
+8 Name the job: a person who welcomes hotel guests.
+9 Complete: I usually ___ a break at eleven.
+10 Write one piece of advice for a student who forgets homework deadlines.
+
+Final speaking: Recommend one of the jobs from 3.4 for a candidate. Speak for 60–90 seconds. Include two abilities, two requirements, one optional action and a reason for your choice.
+
+Final writing: Write an 80–100 word message to a friend about a fictional new job: schedule, duties, two rules, something optional and how you plan your rest time. Use a separate final sentence to give your friend one practical suggestion with should.
+
+Self-check: I can explain a routine; give advice; distinguish optional actions from prohibitions; discuss job requirements.') on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200170', '00000000-0000-4000-8000-000000001018', 1, 'quiz', 'Unit 3 checkpoint', 'Unit 3 checkpoint', 'Unit 3 checkpoint', 'Choose the best answer. Review each explanation after submitting.', 'Choose the best answer. Review each explanation after submitting.', 'Choose the best answer. Review each explanation after submitting.', '{"questions":[{"question":"You ___ prepare your bag earlier.","options":["should","should to","shoulds"],"correct":0,"explanation":"Should is followed by the base verb.","explanation_en":"Should is followed by the base verb."},{"question":"She ___ wear a badge at work.","options":["have to","has to","have"],"correct":1,"explanation":"Use has to with she.","explanation_en":"Use has to with she."},{"question":"The course is optional. You …","options":["don’t have to attend","can’t attend","have to attend"],"correct":0,"explanation":"Do not have to means it is not required.","explanation_en":"Do not have to means it is not required."},{"question":"Phones are forbidden here. You …","options":["can’t use one","don’t have to use one","can use one"],"correct":0,"explanation":"Cannot expresses the prohibition.","explanation_en":"Cannot expresses the prohibition."},{"question":"___ he have to work on Saturdays?","options":["Does","Has","Is"],"correct":0,"explanation":"Use does + subject + have to.","explanation_en":"Use does + subject + have to."},{"question":"Choose the correct sentence.","options":["I can to use a computer.","I can use a computer.","I can uses a computer."],"correct":1,"explanation":"Can is followed by the base verb.","explanation_en":"Can is followed by the base verb."},{"question":"Choose the correct advice.","options":["You shouldn’t works during your break.","You shouldn’t work during your break.","You shouldn’t to work during your break."],"correct":1,"explanation":"Use the base verb after should not.","explanation_en":"Use the base verb after should not."},{"question":"Who welcomes hotel guests?","options":["a receptionist","a gardener","a delivery driver"],"correct":0,"explanation":"Welcoming guests is a receptionist’s duty.","explanation_en":"Welcoming guests is a receptionist’s duty."},{"question":"I usually ___ a break at eleven.","options":["take","do","make"],"correct":0,"explanation":"The phrase is take a break.","explanation_en":"The phrase is take a break."},{"question":"Advice about forgotten deadlines:","options":["You should use a calendar.","You should to use a calendar.","You has to calendar."],"correct":0,"explanation":"Should + base verb gives a suggestion.","explanation_en":"Should + base verb gives a suggestion."}]}'::jsonb) on conflict do nothing;
+insert into public.tasks (id, lesson_id, sort, kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data) values ('00000000-0000-4000-8000-000000200171', '00000000-0000-4000-8000-000000001018', 2, 'writing', 'Your writing', 'Your writing', 'Your writing', 'Write an 80–100 word message to a friend about a fictional new job: schedule, duties, two rules, something optional and how you plan your rest time. Use a separate final sentence to give your friend one practical suggestion with should.', 'Write an 80–100 word message to a friend about a fictional new job: schedule, duties, two rules, something optional and how you plan your rest time. Use a separate final sentence to give your friend one practical suggestion with should.', 'Write an 80–100 word message to a friend about a fictional new job: schedule, duties, two rules, something optional and how you plan your rest time. Use a separate final sentence to give your friend one practical suggestion with should.', '{"min_words":80,"max_words":100,"checklist":["I completed the task.","I checked the target grammar.","I used phrases from this unit."]}'::jsonb) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, summary, summary_kk, summary_en, minutes, is_free, is_published, title, title_kk, title_en) values ('00000000-0000-4000-8000-000000000101', '00000000-0000-4000-8000-000000000100', 101, 'Когда вы в последний раз пробовали что-то новое?', 'Соңғы рет қашан жаңа нәрсені байқап көрдіңіз?', 'When did you last try something new?', 5, true, false, 'Start here', 'Бастайық', 'Start here') on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000000101', 'https://www.youtube.com/watch?v=UNP03fDSj1U', '## When did you last try something new?
+В этом юните вы будете говорить о переменах в жизни, понимать чужие истории и расскажете свою.
+
+Посмотрите короткое выступление: автор 30 дней подряд пробовал что-то новое. Попробуйте уловить главную мысль — детали разберём позже.', '## When did you last try something new?
+Бұл бөлімде өмірдегі өзгерістер туралы сөйлейсіз, басқалардың әңгімелерін түсінесіз және өз әңгімеңізді айтасыз.
+
+Қысқа баяндаманы көріңіз: автор 30 күн қатарынан жаңа нәрсе байқап көрген. Негізгі ойын ұстауға тырысыңыз — егжей-тегжейін кейін талдаймыз.', '## When did you last try something new?
+In this unit you''ll talk about changes in life, understand other people''s stories and tell your own.
+
+Watch a short talk: the speaker tried something new for 30 days in a row. Try to catch the main idea — we''ll look at the details later.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Разминка', 'Дайындық', 'Warm-up', 'Think of one thing you started recently. What made you begin? Напишите 2–3 предложения.', 'Think of one thing you started recently. What made you begin? 2–3 сөйлем жазыңыз.', 'Think of one thing you started recently. What made you begin? Write 2–3 sentences.', '{"min_words":15,"max_words":80,"checklist":[]}'::jsonb, '00000000-0000-4000-8000-000000010101', '00000000-0000-4000-8000-000000000101', 1) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, summary, summary_kk, summary_en, minutes, is_free, is_published, title, title_kk, title_en) values ('00000000-0000-4000-8000-000000000102', '00000000-0000-4000-8000-000000000100', 102, 'Фразы, чтобы рассказать о переменах.', 'Өзгерістер туралы айтуға арналған тіркестер.', 'Phrases for talking about change.', 12, false, false, 'People & routines', 'Адамдар мен күн тәртібі', 'People & routines') on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000000102', '', '## Build your word power
+Эти фразы помогут рассказать о новом опыте. Выучите их как готовые блоки — не по одному слову.', '## Build your word power
+Бұл тіркестер жаңа тәжірибе туралы айтуға көмектеседі. Оларды жеке сөз емес, дайын блок ретінде жаттаңыз.', '## Build your word power
+These phrases will help you talk about new experiences. Learn them as ready-made chunks — not word by word.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Фразы юнита', 'Бөлім тіркестері', 'Unit phrases', 'Переверните карточку и повторите фразу вслух.', 'Карточканы аударып, тіркесті дауыстап қайталаңыз.', 'Flip the card and repeat the phrase out loud.', '{"words":[{"term":"settle in","ru":"освоиться на новом месте","kk":"жаңа ортаға үйрену","example":"It took me a month to settle in."},{"term":"get to know","ru":"познакомиться поближе","kk":"танысып-білу","example":"I got to know my colleagues at lunch."},{"term":"sign up","ru":"записаться","kk":"тіркелу","example":"She signed up for a photography walk."},{"term":"give something a try","ru":"попробовать что-то","kk":"бір нәрсені байқап көру","example":"Why not give yoga a try?"},{"term":"turning point","ru":"поворотный момент","kk":"бетбұрыс","example":"That evening was a turning point."},{"term":"step outside your comfort zone","ru":"выйти из зоны комфорта","kk":"үйреншікті ортадан шығу","example":"Speaking English helps me step outside my comfort zone."}]}'::jsonb, '00000000-0000-4000-8000-000000010201', '00000000-0000-4000-8000-000000000102', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Фразы в речи', 'Сөйлеудегі тіркестер', 'Phrases in speech', 'Произнесите фразы целиком, с естественным ритмом.', 'Тіркестерді табиғи ырғақпен тұтас айтыңыз.', 'Say each phrase as a whole, with a natural rhythm.', '{"phrases":[{"text":"It took me a month to settle in.","hint":"settle in звучит слитно: settlin.","hint_kk":"settle in бірге айтылады: settlin.","hint_en":"settle in is linked together: settlin."},{"text":"Why not give it a try?","hint":"give it a — почти одно слово.","hint_kk":"give it a — бір сөз сияқты.","hint_en":"give it a — almost one word."},{"text":"That evening was a turning point.","hint":"Ударение на TURNing.","hint_kk":"Екпін TURNing-ке түседі.","hint_en":"The stress is on TURNing."}]}'::jsonb, '00000000-0000-4000-8000-000000010202', '00000000-0000-4000-8000-000000000102', 2) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, summary, summary_kk, summary_en, minutes, is_free, is_published, title, title_kk, title_en) values ('00000000-0000-4000-8000-000000000103', '00000000-0000-4000-8000-000000000100', 103, 'Past simple и past continuous в одной истории.', 'Бір әңгімедегі past simple және past continuous.', 'Past simple and past continuous in one story.', 15, false, false, 'Stories in progress', 'Өткен шақтағы оқиғалар', 'Stories in progress') on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000000103', '', '## Past simple + past continuous
+- **Past continuous** — фоновое действие, которое длилось: **I was waiting for a bus.**
+- **Past simple** — событие, которое его прервало: **I saw a poster.**
+
+Вместе: **While I was waiting for a bus, I saw a poster.**
+
+## Окончание -ed
+У правильных глаголов -ed звучит тремя способами: **/t/** (noticed), **/d/** (learned), **/ɪd/** (started — после t и d).', '## Past simple + past continuous
+- **Past continuous** — ұзаққа созылған фондық әрекет: **I was waiting for a bus.**
+- **Past simple** — оны бөлген оқиға: **I saw a poster.**
+
+Бірге: **While I was waiting for a bus, I saw a poster.**
+
+## -ed жалғауы
+Дұрыс етістіктерде -ed үш түрлі айтылады: **/t/** (noticed), **/d/** (learned), **/ɪd/** (started — t және d дыбыстарынан кейін).', '## Past simple + past continuous
+- **Past continuous** — a background action that was in progress: **I was waiting for a bus.**
+- **Past simple** — the event that interrupted it: **I saw a poster.**
+
+Together: **While I was waiting for a bus, I saw a poster.**
+
+## The -ed ending
+In regular verbs, -ed is pronounced in three ways: **/t/** (noticed), **/d/** (learned), **/ɪd/** (started — after t and d).') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Окончание -ed', '-ed жалғауы', 'The -ed ending', 'Следите за последним звуком глагола.', 'Етістіктің соңғы дыбысына назар аударыңыз.', 'Pay attention to the last sound of the verb.', '{"phrases":[{"text":"I noticed that my self-confidence grew.","hint":"noticed — короткий глухой /t/, без лишнего слога.","hint_kk":"noticed — қысқа қатаң /t/, артық буынсыз.","hint_en":"noticed — a short voiceless /t/, no extra syllable."},{"text":"I learned that small changes stick.","hint":"learned — звонкий /d/.","hint_kk":"learned — ұяң /d/.","hint_en":"learned — a voiced /d/."},{"text":"As I started to do harder challenges, I grew more confident.","hint":"started — дополнительный слог: start-id.","hint_kk":"started — қосымша буын: start-id.","hint_en":"started — an extra syllable: start-id."}]}'::jsonb, '00000000-0000-4000-8000-000000010301', '00000000-0000-4000-8000-000000000103', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Grammar practice', 'Grammar practice', 'Grammar practice', 'Выберите правильную форму.', 'Дұрыс форманы таңдаңыз.', 'Choose the correct form.', '{"questions":[{"question":"I ___ home when I ___ an old friend.","options":["walked / was seeing","was walking / saw","was walking / was seeing"],"correct":1,"explanation":"Фоновое действие — past continuous, событие — past simple.","explanation_kk":"Ұзақ әрекетке past continuous, оны бөлген оқиғаға past simple қолданылады.","explanation_en":"Background action — past continuous; the event — past simple."},{"question":"While Amina ___ dinner, the lights ___.","options":["made / were going out","was making / went out","made / went out"],"correct":1,"explanation":"Ужин уже готовился, когда погас свет.","explanation_kk":"Тамақ дайындау жүріп жатқанда жарық өшті.","explanation_en":"Dinner was already being made when the lights went out."},{"question":"Which sentence gives two actions in sequence?","options":["I opened the email and called my sister.","I was opening the email while I called.","I opened the email when I was call."],"correct":0,"explanation":"Для завершённых действий одно за другим — past simple.","explanation_kk":"Бірінен кейін бірі аяқталған әрекеттерге past simple қолданылады.","explanation_en":"For finished actions that happen one after another, use past simple."},{"question":"At 8 p.m. yesterday, we ___ for the train.","options":["waited","were waiting","was waiting"],"correct":1,"explanation":"Действие в процессе в конкретный момент прошлого — past continuous.","explanation_kk":"Белгілі бір өткен уақытта жүріп жатқан әрекет past continuous болады.","explanation_en":"An action in progress at a specific moment in the past — past continuous."}]}'::jsonb, '00000000-0000-4000-8000-000000010302', '00000000-0000-4000-8000-000000000103', 2) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, summary, summary_kk, summary_en, minutes, is_free, is_published, title, title_kk, title_en) values ('00000000-0000-4000-8000-000000000104', '00000000-0000-4000-8000-000000000100', 104, 'Читаем историю Даны: что изменило её планы?', 'Дананың әңгімесін оқимыз: оның жоспарын не өзгертті?', 'Read Dana''s story: what changed her plans?', 15, false, false, 'A new beginning', 'Жаңа бастама', 'A new beginning') on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000000104', '', '## One decision, a new direction
+Прочитайте короткую историю и ответьте на вопросы.
+
+Last spring, Dana was working in a busy office in Astana. She liked her colleagues, but she felt that every day was the same. One evening, while she was waiting for a bus, she saw a poster for a weekend photography walk.
+
+Dana nearly walked past it. Then she remembered the camera her grandfather had given her and signed up. During the walk, she met people who saw the city in a completely different way. Six months later, she still works at the same office — but now she also photographs local events. That rainy evening became a small turning point.', '', '## One decision, a new direction
+Read the short story and answer the questions.
+
+Last spring, Dana was working in a busy office in Astana. She liked her colleagues, but she felt that every day was the same. One evening, while she was waiting for a bus, she saw a poster for a weekend photography walk.
+
+Dana nearly walked past it. Then she remembered the camera her grandfather had given her and signed up. During the walk, she met people who saw the city in a completely different way. Six months later, she still works at the same office — but now she also photographs local events. That rainy evening became a small turning point.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Reading check', 'Reading check', 'Reading check', 'Ответьте по тексту.', 'Мәтін бойынша жауап беріңіз.', 'Answer based on the text.', '{"questions":[{"question":"Why did Dana notice the photography poster?","options":["She was looking for a new job.","She saw it while waiting for a bus.","Her colleague showed it to her."],"correct":1,"explanation":"В тексте: she saw the poster while she was waiting for a bus.","explanation_kk":"Ол автобусты күтіп тұрғанда плакатты көрді.","explanation_en":"In the text: she saw the poster while she was waiting for a bus."},{"question":"What nearly stopped Dana from joining?","options":["She almost walked past the poster.","She did not own a camera.","The walk was in another city."],"correct":0,"explanation":"«Nearly walked past it» — она чуть не прошла мимо.","explanation_kk":"«Nearly walked past it» — ол мүмкіндікті елемей кете жаздады.","explanation_en":"“Nearly walked past it” — she almost walked by without noticing."},{"question":"What does “turning point” mean in this story?","options":["A difficult journey home","A small event that changed her direction","The place where the bus turned"],"correct":1,"explanation":"Этот вечер изменил то, как Дана проводит свободное время.","explanation_kk":"Бұл кеш Дананың бос уақытын және қаланы көру тәсілін өзгертті.","explanation_en":"That evening changed how Dana spends her free time."}]}'::jsonb, '00000000-0000-4000-8000-000000010401', '00000000-0000-4000-8000-000000000104', 1) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, summary, summary_kk, summary_en, minutes, is_free, is_published, title, title_kk, title_en) values ('00000000-0000-4000-8000-000000000105', '00000000-0000-4000-8000-000000000100', 105, 'Аудирование по TED-выступлению и шэдоуинг.', 'TED баяндамасы бойынша тыңдалым және шэдоуинг.', 'Listening to a TED talk and shadowing.', 12, false, false, 'A 30-day experiment', '30 күндік эксперимент', 'A 30-day experiment') on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000000105', 'https://www.youtube.com/watch?v=UNP03fDSj1U', '## Watch twice
+Первый раз — для главной мысли. Второй — с субтитрами на английском, чтобы ответить на вопросы. Затем повторите ключевые фразы вслух за спикером.', '## Екі рет көріңіз
+Бірінші рет — негізгі ой үшін. Екінші рет — сұрақтарға жауап беру үшін ағылшынша субтитрмен. Содан кейін негізгі сөйлемдерді спикерге ілесіп дауыстап қайталаңыз.', '## Watch twice
+The first time — for the main idea. The second time — with English subtitles, to answer the questions. Then repeat the key phrases out loud after the speaker.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Listening check', 'Listening check', 'Listening check', 'Ответьте после просмотра.', 'Көріп болғаннан кейін жауап беріңіз.', 'Answer after watching.', '{"questions":[{"question":"What is Matt’s main message?","options":["Change your whole life in one day.","Try one meaningful change consistently for 30 days.","Avoid difficult challenges."],"correct":1,"explanation":"30 дней — достаточно, чтобы попробовать новую привычку и заметить перемены.","explanation_kk":"Оның ойынша, жаңа әдетті байқап көруге және өзгерісті сезуге 30 күн жеткілікті.","explanation_en":"30 days is enough to try a new habit and notice a change."},{"question":"Which daily challenge made the month more memorable?","options":["Taking one photograph","Cycling up a mountain","Giving up all technology"],"correct":0,"explanation":"Он фотографировал каждый день и помнил, где был и что делал.","explanation_kk":"Ол күн сайын суретке түсіріп, сол күндері қайда және не істеп жүргенін есте сақтады.","explanation_en":"He took a photo every day and remembered where he was and what he was doing."},{"question":"What happened as his challenges became harder?","options":["He became less interested.","His self-confidence grew.","He stopped after one month."],"correct":1,"explanation":"Более сложные челленджи сделали его увереннее.","explanation_kk":"Күрделірек сынақтар оның сенімін арттырып, батылырақ болуына көмектесті.","explanation_en":"Harder challenges made him more confident."},{"question":"Which changes were more likely to ‘stick’?","options":["Small sustainable changes","Big crazy challenges","Changes suggested by other people"],"correct":0,"explanation":"Небольшие реалистичные изменения чаще становятся привычкой.","explanation_kk":"Жалғастыруға болатын шағын, тұрақты өзгерістер әдетке айналуы ықтимал болды.","explanation_en":"Small, realistic changes are more likely to become habits."}]}'::jsonb, '00000000-0000-4000-8000-000000010501', '00000000-0000-4000-8000-000000000105', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Shadowing', 'Shadowing', 'Shadowing', 'Повторите ключевые фразы спикера с той же интонацией.', 'Спикердің негізгі сөйлемдерін сондай интонациямен қайталаңыз.', 'Repeat the speaker''s key phrases with the same intonation.', '{"phrases":[{"text":"I decided to try something new for 30 days.","hint":"Скажите на одном дыхании.","hint_kk":"Бір демде айтыңыз.","hint_en":"Say it in one breath."},{"text":"The months were much more memorable.","hint":"Ударение на MUCH и MEMorable.","hint_kk":"Екпін MUCH және MEMorable сөздеріне түседі.","hint_en":"The stress is on MUCH and MEMorable."}]}'::jsonb, '00000000-0000-4000-8000-000000010502', '00000000-0000-4000-8000-000000000105', 2) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, summary, summary_kk, summary_en, minutes, is_free, is_published, title, title_kk, title_en) values ('00000000-0000-4000-8000-000000000106', '00000000-0000-4000-8000-000000000100', 106, 'Рассказ на 60 секунд о первом опыте.', 'Алғашқы тәжірибе туралы 60 секундтық әңгіме.', 'A 60-second story about a first experience.', 10, false, false, 'Tell your story', 'Өз оқиғаңды айт', 'Tell your story') on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000000106', '', '## Your 60-second story
+Расскажите о том, как вы что-то сделали впервые.
+- **Set the scene** — где вы были, что делали?
+- **Describe the moment** — что произошло, что вы почувствовали?
+- **Reflect** — чему это вас научило?
+
+Сначала потренируйте модельную историю ниже — преподаватель послушает и даст советы.', '## Your 60-second story
+Бір нәрсені алғаш рет қалай жасағаныңыз туралы айтыңыз.
+- **Set the scene** — қайда болдыңыз, не істеп жүрдіңіз?
+- **Describe the moment** — не болды, не сезіндіңіз?
+- **Reflect** — бұл сізге не үйретті?
+
+Алдымен төмендегі үлгі әңгімені жаттықтырыңыз — оқытушы тыңдап, кеңес береді.', '## Your 60-second story
+Tell us about a time you did something for the first time.
+- **Set the scene** — where were you, what were you doing?
+- **Describe the moment** — what happened, how did you feel?
+- **Reflect** — what did it teach you?
+
+First practise the model story below — a teacher will listen and give you tips.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Модельная история', 'Үлгі әңгіме', 'Model story', 'Прочитайте историю по фразам.', 'Әңгімені сөйлем бойынша оқыңыз.', 'Read the story phrase by phrase.', '{"phrases":[{"text":"Last summer I was living in Almaty and working long hours."},{"text":"One day a friend invited me to a climbing class."},{"text":"I was terrified, but I reached the top of the wall."},{"text":"Now I know that fear is just the first step."}]}'::jsonb, '00000000-0000-4000-8000-000000010601', '00000000-0000-4000-8000-000000000106', 1) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, summary, summary_kk, summary_en, minutes, is_free, is_published, title, title_kk, title_en) values ('00000000-0000-4000-8000-000000000107', '00000000-0000-4000-8000-000000000100', 107, 'Письменная история на 100–120 слов.', '100–120 сөзден тұратын жазбаша әңгіме.', 'A written story of 100–120 words.', 20, false, false, 'An unforgettable day', 'Ұмытылмас күн', 'An unforgettable day') on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000000107', '', '## Write: An unforgettable day
+Напишите 100–120 слов. Используйте выражения времени и оба прошедших времени.
+
+Полезные связки: **At first… / While I was… / Suddenly… / In the end…**', '## Write: An unforgettable day
+100–120 сөз жазыңыз. Уақыт тіркестерін және өткен шақтың екі түрін де қолданыңыз.
+
+Пайдалы байланыстырғыштар: **At first… / While I was… / Suddenly… / In the end…**', '## Write: An unforgettable day
+Write 100–120 words. Use time expressions and both past tenses.
+
+Useful linkers: **At first… / While I was… / Suddenly… / In the end…**') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Your story', 'Your story', 'Your story', 'Write about an unforgettable day in your life.', 'Write about an unforgettable day in your life.', 'Write about an unforgettable day in your life.', '{"min_words":100,"max_words":120,"checklist":["I set the scene clearly.","I used past simple and past continuous.","I checked spelling and punctuation."]}'::jsonb, '00000000-0000-4000-8000-000000010701', '00000000-0000-4000-8000-000000000107', 1) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, summary, summary_kk, summary_en, minutes, is_free, is_published, title, title_kk, title_en) values ('00000000-0000-4000-8000-000000000108', '00000000-0000-4000-8000-000000000100', 108, 'Итоговый тест по юниту.', 'Бөлім бойынша қорытынды тест.', 'Final test for the unit.', 10, false, false, 'Checkpoint', 'Білімді тексеру', 'Checkpoint') on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000000108', '', '## Unit checkpoint
+Короткий тест по грамматике, чтению и аудированию. Можно проходить сколько угодно раз — сохраняется лучший результат.', '## Unit checkpoint
+Грамматика, оқу және тыңдалым бойынша қысқа тест. Қанша рет болса да өтуге болады — ең жақсы нәтиже сақталады.', '## Unit checkpoint
+A short test on grammar, reading and listening. You can take it as many times as you like — your best result is saved.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Unit check', 'Unit check', 'Unit check', '', '', '', '{"questions":[{"question":"I ___ home when I ___ an old friend.","options":["walked / was seeing","was walking / saw","was walking / was seeing"],"correct":1,"explanation":"Фоновое действие — past continuous, событие — past simple.","explanation_kk":"Ұзақ әрекетке past continuous, оны бөлген оқиғаға past simple қолданылады.","explanation_en":"Background action — past continuous; the event — past simple."},{"question":"What does “turning point” mean?","options":["A difficult journey home","A small event that changed someone''s direction","The place where the bus turned"],"correct":1},{"question":"Which changes are more likely to ‘stick’?","options":["Small sustainable changes","Big crazy challenges","Changes suggested by other people"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000010801', '00000000-0000-4000-8000-000000000108', 1) on conflict do nothing;
+insert into public.courses (id, slug, title, title_kk, title_en, subtitle, subtitle_kk, subtitle_en, description, description_kk, description_en, level, category, glyph, cover_url, is_published, sort) values ('00000000-0000-4000-8000-000000000400', 'business-english-b2', 'Business English', 'Business English', 'Business English', 'Письма, созвоны и small talk с коллегами', 'Хаттар, қоңыраулар және әріптестермен small talk', 'Emails, calls and small talk with colleagues', 'Для тех, кто работает с иностранными коллегами: вежливые письма, участие во встречах, уточнения и просьбы. Письменные задания проверяет преподаватель.', 'Шетелдік әріптестермен жұмыс істейтіндерге: сыпайы хаттар, кездесулерге қатысу, нақтылау және өтініштер. Жазбаша тапсырмаларды оқытушы тексереді.', 'For people who work with international colleagues: polite emails, taking part in meetings, clarifying and making requests. A teacher checks the writing tasks.', 'B2', 'business', 'Re:', '', false, 4) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, summary, summary_kk, summary_en, minutes, is_free, is_published, title, title_kk, title_en) values ('00000000-0000-4000-8000-000000000401', '00000000-0000-4000-8000-000000000400', 1, 'Как просить, напоминать и отказывать вежливо.', 'Сыпайы түрде өтіну, еске салу және бас тарту.', 'How to ask, remind and say no politely.', 15, true, true, 'Polite emails', 'Сыпайы хаттар', 'Polite emails') on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000000401', '', '## Смягчаем просьбу
+Вместо **Send me the report** — **Could you send me the report by Friday?**
+
+Вместо **You forgot** — **Just a quick reminder about…**
+
+Вместо **No** — **Unfortunately, I won''t be able to… Would Thursday work instead?**', '## Өтінішті жұмсартамыз
+**Send me the report** орнына — **Could you send me the report by Friday?**
+
+**You forgot** орнына — **Just a quick reminder about…**
+
+**No** орнына — **Unfortunately, I won''t be able to… Would Thursday work instead?**', '## Softening a request
+Instead of **Send me the report** — **Could you send me the report by Friday?**
+
+Instead of **You forgot** — **Just a quick reminder about…**
+
+Instead of **No** — **Unfortunately, I won''t be able to… Would Thursday work instead?**') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Фразы для писем', 'Хаттарға арналған тіркестер', 'Email phrases', '', '', '', '{"words":[{"term":"Could you…?","ru":"Не могли бы вы…?","kk":"…бере аласыз ба?","example":"Could you share the slides?"},{"term":"Just a quick reminder","ru":"Небольшое напоминание","kk":"Қысқаша еске салу","example":"Just a quick reminder about tomorrow''s call."},{"term":"Unfortunately","ru":"К сожалению","kk":"Өкінішке қарай","example":"Unfortunately, I can''t join the meeting."},{"term":"Would … work for you?","ru":"Вам подойдёт…?","kk":"…сізге ыңғайлы ма?","example":"Would 3 p.m. work for you?"}]}'::jsonb, '00000000-0000-4000-8000-000000040101', '00000000-0000-4000-8000-000000000401', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Напишите письмо', 'Хат жазыңыз', 'Write an email', 'Your manager asked for a report by Monday, but you need two more days. Write a polite email (60–90 words).', 'Your manager asked for a report by Monday, but you need two more days. Write a polite email (60–90 words).', 'Your manager asked for a report by Monday, but you need two more days. Write a polite email (60–90 words).', '{"min_words":60,"max_words":90,"checklist":["I explained the reason briefly.","I suggested a new deadline.","I used polite phrases from the lesson."]}'::jsonb, '00000000-0000-4000-8000-000000040102', '00000000-0000-4000-8000-000000000401', 2) on conflict do nothing;
+insert into public.courses (id, slug, title, title_kk, title_en, subtitle, subtitle_kk, subtitle_en, description, description_kk, description_en, level, category, glyph, cover_url, is_published, sort) values ('00000000-0000-4000-8000-000000000500', 'elementary-a2', 'Elementary English', 'Elementary English', 'Elementary English', 'Английский для повседневных ситуаций · Разделы 1–12', 'Күнделікті өмірге арналған ағылшын тілі · 1–12-бөлім', 'English for everyday situations · Units 1–12', 'Научитесь знакомиться, рассказывать о привычках, общаться на работе и учёбе, описывать дом и город, рассказывать о поездках, досуге и событиях жизни и заказывать еду. В каждом разделе есть разговорная практика и итоговое задание.', 'Танысуды, күн тәртібі туралы айтуды, жұмыс пен оқу жайлы сөйлесуді, үй мен қаланы сипаттауды, сапарды, бос уақыт пен өмір оқиғаларын әңгімелеуді және тағамға тапсырыс беруді үйренесіз. Әр бөлімде айтылым жаттығуы мен қорытынды тапсырма бар.', 'Introduce yourself, describe your routines, talk about work and study, describe your home and town, tell travel stories, talk about entertainment and life stories, order food, shop for clothes, plan a day outdoors, talk about health and sport, and make plans and predictions. Each unit includes speaking practice and a checkpoint, with progress, skills, mid-course and end-of-course tests.', 'A2', 'general', 'general', '/images/english-city/elementary-a2.webp', true, 25) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003001', '00000000-0000-4000-8000-000000000500', 1, 25, '1.1 Первое знакомство', '1.1 Алғашқы танысу', '1.1 The first hello', 'Представьтесь и спросите, откуда ваш собеседник.', 'Өзіңізді таныстырып, басқа адамның қайдан екенін сұраңыз.', 'Introduce yourself and ask where another person is from.', true, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003001', '', '## Прочитайте пример
+
+- Dana: Hi, I’m Dana. Are you here for the photography class?
+- Leo: Yes, I am. I’m Leo. I’m from Toronto. Are you from Almaty?
+- Dana: No, I’m not. I’m from Kokshetau, but I live here now.
+
+## Языковая подсказка
+
+С I используйте am, с you — are, с she и he — is. В вопросе поставьте форму be перед подлежащим. Страну называют после from, а национальность выражают прилагательным: I’m from Kazakhstan. I’m Kazakhstani.
+
+## Попробуйте сами
+
+Представьте, что вы пришли на занятие выходного дня. Назовите имя и город, скажите что-нибудь о занятии и спросите собеседника, откуда он.', '## Үлгіні оқыңыз
+
+- Dana: Hi, I’m Dana. Are you here for the photography class?
+- Leo: Yes, I am. I’m Leo. I’m from Toronto. Are you from Almaty?
+- Dana: No, I’m not. I’m from Kokshetau, but I live here now.
+
+## Қолданатын тілдік үлгі
+
+I есімдігімен am, you есімдігімен are, she және he есімдіктерімен is қолданылады. Сұрақта am, are немесе is бастауыштың алдына шығады. Қайдан екеніңізді from + жер атауы арқылы айтыңыз: I’m from Kazakhstan. I’m Kazakhstani.
+
+## Өзіңіз қолданып көріңіз
+
+Демалыс күнгі сабаққа келдіңіз деп елестетіңіз. Атыңызды, қалаңызды және сабақ туралы бір ойыңызды айтыңыз. Серігіңізден қайдан екенін сұраңыз.', '## Read the example
+
+- Dana: Hi, I’m Dana. Are you here for the photography class?
+- Leo: Yes, I am. I’m Leo. I’m from Toronto. Are you from Almaty?
+- Dana: No, I’m not. I’m from Kokshetau, but I live here now.
+
+## Language to use
+
+Use I am, you are and she/he is. Put am, are or is before the subject in a question. To say where someone is from, use from + place; to name nationality, use an adjective: I’m from Kazakhstan. I’m Kazakhstani.
+
+## Try it yourself
+
+Imagine you arrive at a weekend class. Say your name, your city and one thing about the class. Ask your partner where they’re from.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"classmate","kk":"топтас","ru":"одногруппник","example":"Leo is my new classmate."},{"term":"city","kk":"қала","ru":"город","example":"Toronto is a city."},{"term":"country","kk":"ел","ru":"страна","example":"Canada is a country."},{"term":"Canadian","kk":"канадалық","ru":"канадский; канадец","example":"Leo is Canadian."}]}'::jsonb, '00000000-0000-4000-8000-000000300011', '00000000-0000-4000-8000-000000003001', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"Hi, I’m Dana. Nice to meet you."},{"text":"I’m from Kokshetau, but I live in Almaty."},{"text":"Where are you from?"}]}'::jsonb, '00000000-0000-4000-8000-000000300012', '00000000-0000-4000-8000-000000003001', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"I ___ from Kokshetau.","options":["are","am","is"],"correct":1},{"question":"___ Leo from Canada?","options":["Is","Am","Are"],"correct":0},{"question":"Dana is from ___ in the dialogue.","options":["Toronto","Almaty","Kokshetau"],"correct":2}]}'::jsonb, '00000000-0000-4000-8000-000000300013', '00000000-0000-4000-8000-000000003001', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003002', '00000000-0000-4000-8000-000000000500', 2, 25, '1.2 Моя семья', '1.2 Менің отбасым', '1.2 The people in my family', 'Расскажите о родственных связях с помощью my, your, her и ’s.', 'My, your, her және ’s арқылы туыстық байланысты түсіндіріңіз.', 'Explain family relationships using my, your, her and ’s.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003002', '', '## Прочитайте пример
+
+- Ali is my cousin. His mother is my aunt.
+- This is Ali’s sister, Sara. Her son is five.
+- Our grandparents live near the river.
+
+## Языковая подсказка
+
+Местоимения my, your, his, her, our и their ставятся перед существительным. Добавьте ’s к имени одного человека: Ali’s aunt. Her указывает на обладательницу, а не на род следующего слова.
+
+## Попробуйте сами
+
+Запишите три имени и объясните, кем каждый человек приходится вам или другому человеку на схеме.', '## Үлгіні оқыңыз
+
+- Ali is my cousin. His mother is my aunt.
+- This is Ali’s sister, Sara. Her son is five.
+- Our grandparents live near the river.
+
+## Қолданатын тілдік үлгі
+
+My, your, his, her, our немесе their сөзін зат есімнің алдына қойыңыз. Бір адамның атына ’s қосып, туыстық байланысты білдіріңіз: Ali’s aunt. Her өзінен кейінгі заттың емес, иесінің кім екенін көрсетеді.
+
+## Өзіңіз қолданып көріңіз
+
+Үш адамның атын жазыңыз. Әрқайсысының сізге немесе сызбадағы басқа адамға кім болатынын айтыңыз.', '## Read the example
+
+- Ali is my cousin. His mother is my aunt.
+- This is Ali’s sister, Sara. Her son is five.
+- Our grandparents live near the river.
+
+## Language to use
+
+Put my, your, his, her, our or their before a noun. Add ’s to one person’s name to show a relationship: Ali’s aunt. Her describes something belonging to a woman or girl, not the gender of the noun that follows.
+
+## Try it yourself
+
+Draw three names. Explain how each person is related to you or to someone else in the diagram.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"aunt","kk":"тәте","ru":"тётя","example":"My aunt lives nearby."},{"term":"cousin","kk":"немере туыс","ru":"двоюродный брат или сестра","example":"Ali is my cousin."},{"term":"grandparents","kk":"ата мен әже","ru":"бабушка и дедушка","example":"Our grandparents live near the river."},{"term":"son","kk":"ұл","ru":"сын","example":"Sara’s son is five."}]}'::jsonb, '00000000-0000-4000-8000-000000300021', '00000000-0000-4000-8000-000000003002', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"This is my cousin Ali."},{"text":"Ali’s mother is my aunt."},{"text":"Our grandparents live near the river."}]}'::jsonb, '00000000-0000-4000-8000-000000300022', '00000000-0000-4000-8000-000000003002', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Sara is Ali’s sister. ___ son is five.","options":["His","Their","Her"],"correct":2},{"question":"Who is Sara in the example?","options":["Ali’s aunt","Ali’s sister","Ali’s mother"],"correct":1},{"question":"Which phrase means the mother of Ali?","options":["Ali’s mother","Alis mother","Ali is mother"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300023', '00000000-0000-4000-8000-000000003002', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003003', '00000000-0000-4000-8000-000000000500', 3, 25, '1.3 Внешность человека', '1.3 Адамның сырт келбеті', '1.3 A face in the crowd', 'Опишите внешность человека и сформулируйте вежливую просьбу.', 'Адамның сырт келбетін сипаттап, сыпайы өтініш айтыңыз.', 'Describe someone’s appearance and make a polite request.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003003', '', '## Прочитайте пример
+
+- Mira is tall and has curly hair. She wears round glasses.
+- Mira: Can I have a glass of water, please?
+- Host: Of course. Here you are.
+
+## Языковая подсказка
+
+С he и she используйте has, с I, you и they — have. Рост и возраст описывают с be, волосы и другие черты — с have: She is tall. She has curly hair. Для вежливой просьбы используйте Can I have …?
+
+## Попробуйте сами
+
+Опишите вымышленного человека, которого должен встретить ваш друг. Добавьте вежливую просьбу, которую можно произнести во время ожидания.', '## Үлгіні оқыңыз
+
+- Mira is tall and has curly hair. She wears round glasses.
+- Mira: Can I have a glass of water, please?
+- Host: Of course. Here you are.
+
+## Қолданатын тілдік үлгі
+
+He және she есімдіктерімен has, I, you және they есімдіктерімен have қолданылады. Бой мен жасты be арқылы, сыртқы белгілерді have арқылы айтыңыз: She is tall. She has curly hair. Бір нәрсе сұрау үшін Can I have …? деуге болады.
+
+## Өзіңіз қолданып көріңіз
+
+Досыңыз кездестіруге тиіс ойдан шығарылған адамды сипаттаңыз. Күтіп тұрған кезде айтуға болатын бір сыпайы өтініш қосыңыз.', '## Read the example
+
+- Mira is tall and has curly hair. She wears round glasses.
+- Mira: Can I have a glass of water, please?
+- Host: Of course. Here you are.
+
+## Language to use
+
+Use has with he or she. Use have with I, you and they. Use be for height or age: She is tall. Use have for features: She has curly hair. Can I have …? is a polite way to ask for something.
+
+## Try it yourself
+
+Describe a fictional person for a friend who must meet them. Add one polite request you could make while waiting.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"curly","kk":"бұйра","ru":"кудрявый","example":"Mira has curly hair."},{"term":"straight","kk":"тік","ru":"прямой","example":"I have straight hair."},{"term":"glasses","kk":"көзілдірік","ru":"очки","example":"She wears glasses."},{"term":"tall","kk":"бойы ұзын","ru":"высокий","example":"Mira is tall."}]}'::jsonb, '00000000-0000-4000-8000-000000300031', '00000000-0000-4000-8000-000000003003', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"She has curly hair and round glasses."},{"text":"Can I have a glass of water, please?"}]}'::jsonb, '00000000-0000-4000-8000-000000300032', '00000000-0000-4000-8000-000000003003', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"Mira ___ curly hair.","options":["is","have","has"],"correct":2},{"question":"Which request is polite?","options":["Can I have some water, please?","I water please.","Have me water."],"correct":0},{"question":"Mira ___ tall.","options":["has","is","have"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300033', '00000000-0000-4000-8000-000000003003', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003004', '00000000-0000-4000-8000-000000000500', 4, 30, '1.4 Повторение и практика', '1.4 Қайталау және қолдану', '1.4 Review and use it', 'Представьтесь, опишите знакомого человека и напишите дружеское письмо.', 'Өзіңізді таныстырып, таныс адамды сипаттаңыз және досыңызға хат жазыңыз.', 'Introduce yourself, describe someone you know, and write a friendly email.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003004', '', '## Языковая подсказка
+
+- С I используйте am, с you — are, с she и he — is. В вопросе поставьте форму be перед подлежащим. Страну называют после from, а национальность выражают прилагательным: I’m from Kazakhstan. I’m Kazakhstani.
+- Местоимения my, your, his, her, our и their ставятся перед существительным. Добавьте ’s к имени одного человека: Ali’s aunt. Her указывает на обладательницу, а не на род следующего слова.
+- С he и she используйте has, с I, you и they — have. Рост и возраст описывают с be, волосы и другие черты — с have: She is tall. She has curly hair. Для вежливой просьбы используйте Can I have …?
+
+## Прочитайте пример
+
+Hi Mina, I’m from Semey, but I live in Almaty now. My sister Aida has short hair, and she always wears glasses. Do you have any brothers or sisters? See you on Monday, Daniyar.
+
+## Попробуйте сами
+
+Напишите письмо новому одногруппнику. Скажите, откуда вы, опишите родственника и задайте один вопрос. Свяжите две мысли с помощью and или but.', '## Қолданатын тілдік үлгі
+
+- I есімдігімен am, you есімдігімен are, she және he есімдіктерімен is қолданылады. Сұрақта am, are немесе is бастауыштың алдына шығады. Қайдан екеніңізді from + жер атауы арқылы айтыңыз: I’m from Kazakhstan. I’m Kazakhstani.
+- My, your, his, her, our немесе their сөзін зат есімнің алдына қойыңыз. Бір адамның атына ’s қосып, туыстық байланысты білдіріңіз: Ali’s aunt. Her өзінен кейінгі заттың емес, иесінің кім екенін көрсетеді.
+- He және she есімдіктерімен has, I, you және they есімдіктерімен have қолданылады. Бой мен жасты be арқылы, сыртқы белгілерді have арқылы айтыңыз: She is tall. She has curly hair. Бір нәрсе сұрау үшін Can I have …? деуге болады.
+
+## Үлгіні оқыңыз
+
+Hi Mina, I’m from Semey, but I live in Almaty now. My sister Aida has short hair, and she always wears glasses. Do you have any brothers or sisters? See you on Monday, Daniyar.
+
+## Өзіңіз қолданып көріңіз
+
+Жаңа топтасыңызға хат жазыңыз. Қайдан екеніңізді айтыңыз, отбасыңыздағы бір адамды сипаттаңыз және бір сұрақ қойыңыз. Екі ойды and немесе but арқылы байланыстырыңыз.', '## Language to use
+
+- Use I am, you are and she/he is. Put am, are or is before the subject in a question. To say where someone is from, use from + place; to name nationality, use an adjective: I’m from Kazakhstan. I’m Kazakhstani.
+- Put my, your, his, her, our or their before a noun. Add ’s to one person’s name to show a relationship: Ali’s aunt. Her describes something belonging to a woman or girl, not the gender of the noun that follows.
+- Use has with he or she. Use have with I, you and they. Use be for height or age: She is tall. Use have for features: She has curly hair. Can I have …? is a polite way to ask for something.
+
+## Read the example
+
+Hi Mina, I’m from Semey, but I live in Almaty now. My sister Aida has short hair, and she always wears glasses. Do you have any brothers or sisters? See you on Monday, Daniyar.
+
+## Try it yourself
+
+Write an email to a new classmate. Say where you’re from, describe someone in your family, and ask one question. Connect two ideas with and or but.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Тест по разделу', 'Бөлім бойынша тест', 'Unit check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"My name ___ Anel.","options":["is","am","are"],"correct":0},{"question":"___ you from Aktobe?","options":["Am","Are","Is"],"correct":1},{"question":"I live in Astana now, ___ my family lives in Taraz.","options":["or","am","but"],"correct":2},{"question":"This is Aida. ___ father is a teacher.","options":["His","Her","Their"],"correct":1},{"question":"They ___ short hair.","options":["have","is","has"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300041', '00000000-0000-4000-8000-000000003004', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('writing', 'Письменное задание', 'Жазып көріңіз', 'Put it into writing', 'Напишите письмо новому одногруппнику. Скажите, откуда вы, опишите родственника и задайте один вопрос. Свяжите две мысли с помощью and или but.', 'Жаңа топтасыңызға хат жазыңыз. Қайдан екеніңізді айтыңыз, отбасыңыздағы бір адамды сипаттаңыз және бір сұрақ қойыңыз. Екі ойды and немесе but арқылы байланыстырыңыз.', 'Write an email to a new classmate. Say where you’re from, describe someone in your family, and ask one question. Connect two ideas with and or but.', '{"min_words":20,"max_words":60,"checklist":["Say where you’re from.","Describe a person using have or has.","Ask one question."]}'::jsonb, '00000000-0000-4000-8000-000000300042', '00000000-0000-4000-8000-000000003004', 2) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003301', '00000000-0000-4000-8000-000000000500', 5, 20, 'Progress test 1', 'Progress test 1', 'Progress test 1', 'Check the grammar and vocabulary of Unit 1: Meeting people.', 'Check the grammar and vocabulary of Unit 1: Meeting people.', 'Check the grammar and vocabulary of Unit 1: Meeting people.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003301', '', '## О тесте
+
+This test checks the grammar and vocabulary of Unit 1 (Meeting people). There are two parts with 10 questions each.
+
+- Do the test without looking at the lessons.
+- Answer every question, then press Check.
+- Send your score to your teacher after each part.', '## Тест туралы
+
+This test checks the grammar and vocabulary of Unit 1 (Meeting people). There are two parts with 10 questions each.
+
+- Do the test without looking at the lessons.
+- Answer every question, then press Check.
+- Send your score to your teacher after each part.', '## About this test
+
+This test checks the grammar and vocabulary of Unit 1 (Meeting people). There are two parts with 10 questions each.
+
+- Do the test without looking at the lessons.
+- Answer every question, then press Check.
+- Send your score to your teacher after each part.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Grammar', 'Grammar', 'Grammar', 'Choose the correct answer.', 'Choose the correct answer.', 'Choose the correct answer.', '{"questions":[{"question":"My parents ___ from Shymkent.","options":["are","is","am"],"correct":0},{"question":"___ your teacher from Canada?","options":["Is","Are","Am"],"correct":0},{"question":"I’m not from Almaty. I ___ from Oral.","options":["’m","is","are"],"correct":0},{"question":"This is my brother. ___ name is Arman.","options":["His","Her","Their"],"correct":0},{"question":"Aigerim and Nurlan are married. ___ children are at school.","options":["His","Our","Their"],"correct":2},{"question":"Daniyar is ___ cousin.","options":["Saules","Saule is","Saule’s"],"correct":2},{"question":"My sister ___ long dark hair.","options":["have","is","has"],"correct":2},{"question":"My grandparents ___ blue eyes.","options":["has","have","are"],"correct":1},{"question":"My uncle ___ very tall.","options":["is","has","have"],"correct":0},{"question":"___ have a cup of tea, please?","options":["Can I","I can","Can have I"],"correct":0}],"report":true}'::jsonb, '00000000-0000-4000-8000-000000303011', '00000000-0000-4000-8000-000000003301', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Vocabulary and useful phrases', 'Vocabulary and useful phrases', 'Vocabulary and useful phrases', 'Choose the correct answer.', 'Choose the correct answer.', 'Choose the correct answer.', '{"questions":[{"question":"Your mother’s sister is your ___.","options":["cousin","aunt","niece"],"correct":1},{"question":"Your aunt’s son is your ___.","options":["uncle","cousin","grandson"],"correct":1},{"question":"Your father’s parents are your ___.","options":["grandparents","parents","cousins"],"correct":0},{"question":"He’s from Canada. He’s ___.","options":["Canada","Canadish","Canadian"],"correct":2},{"question":"Astana is a ___ in Kazakhstan.","options":["country","city","nationality"],"correct":1},{"question":"Her hair isn’t straight. It’s ___.","options":["tall","curly","glasses"],"correct":1},{"question":"He can’t see very well, so he wears ___.","options":["a scarf","curly","glasses"],"correct":2},{"question":"We’re in the same English class. She’s my ___.","options":["coworker","aunt","classmate"],"correct":2},{"question":"You meet someone for the first time. What do you say?","options":["Nice to meet you.","See you tomorrow.","Good night."],"correct":0},{"question":"Someone asks: “Where are you from?” Choose the best answer.","options":["I’m a teacher.","I’m from Taraz.","I’m fine, thanks."],"correct":1}],"report":true}'::jsonb, '00000000-0000-4000-8000-000000303012', '00000000-0000-4000-8000-000000003301', 2) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003005', '00000000-0000-4000-8000-000000000500', 6, 25, '2.1 Пока город спит', '2.1 Таңғы күн тәртібі', '2.1 Before the city wakes up', 'Опишите повседневные привычки в простом настоящем времени.', 'Күнделікті әдеттерді осы шақта сипаттаңыз.', 'Describe everyday routines in the simple present.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003005', '', '## Прочитайте пример
+
+- I wake up at seven and make coffee.
+- My brother starts work at six. He doesn’t have breakfast at home.
+- He takes the first bus. I walk to class.
+
+## Языковая подсказка
+
+В утверждениях с he, she или it добавляйте -s или -es к глаголу. После doesn’t используйте начальную форму. С I, you, we и they употребляется don’t.
+
+## Попробуйте сами
+
+Опишите своё утро и утро друга в трёх предложениях. Назовите по одному действию, которое каждый из вас не делает.', '## Үлгіні оқыңыз
+
+- I wake up at seven and make coffee.
+- My brother starts work at six. He doesn’t have breakfast at home.
+- He takes the first bus. I walk to class.
+
+## Қолданатын тілдік үлгі
+
+Болымды сөйлемде he, she немесе it есімдігінен кейін етістікке -s не -es қосылады. Болымсыз түрде doesn’t-тен кейін етістік бастапқы қалпында тұрады. I, you, we, they есімдіктерімен don’t қолданылады.
+
+## Өзіңіз қолданып көріңіз
+
+Өз таңыңыз бен досыңыздың таңын үш сөйлеммен сипаттаңыз. Әрқайсыңыз істемейтін бір әрекетті қосыңыз.', '## Read the example
+
+- I wake up at seven and make coffee.
+- My brother starts work at six. He doesn’t have breakfast at home.
+- He takes the first bus. I walk to class.
+
+## Language to use
+
+In positive sentences, add -s or -es with he, she or it. Use doesn’t + the base verb for a negative: He doesn’t take the bus. Use don’t with I, you, we and they.
+
+## Try it yourself
+
+Describe your morning and a friend’s morning in three sentences. Include one thing each of you doesn’t do.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"wake up","kk":"ояну","ru":"просыпаться","example":"I wake up at seven."},{"term":"start work","kk":"жұмысты бастау","ru":"начинать работу","example":"He starts work at six."},{"term":"have breakfast","kk":"таңғы ас ішу","ru":"завтракать","example":"We have breakfast at home."},{"term":"take the bus","kk":"автобуспен бару","ru":"ехать на автобусе","example":"She takes the bus."}]}'::jsonb, '00000000-0000-4000-8000-000000300051', '00000000-0000-4000-8000-000000003005', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"I wake up at seven."},{"text":"My brother starts work at six."},{"text":"He doesn’t have breakfast at home."}]}'::jsonb, '00000000-0000-4000-8000-000000300052', '00000000-0000-4000-8000-000000003005', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"My cousin ___ work at nine.","options":["start","starts","starting"],"correct":1},{"question":"He doesn’t ___ the train.","options":["takes","taking","take"],"correct":2},{"question":"Who walks to class in the example?","options":["The speaker","The brother","Both people"],"correct":0}]}'::jsonb, '00000000-0000-4000-8000-000000300053', '00000000-0000-4000-8000-000000003005', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003006', '00000000-0000-4000-8000-000000000500', 7, 25, '2.2 Как часто вы ходите?', '2.2 Қаншалықты жиі?', '2.2 How often do you go?', 'Скажите, когда и как часто вы что-то делаете.', 'Істің қашан және қаншалықты жиі болатынын айтыңыз.', 'Say when and how often you do things.', false, true) on conflict do nothing;
+insert into public.lesson_materials (lesson_id, video_url, body, body_kk, body_en) values ('00000000-0000-4000-8000-000000003006', '', '## Прочитайте пример
+
+- I usually swim on Tuesdays at seven.
+- I’m often tired in the evening, so I sometimes read instead.
+
+## Языковая подсказка
+
+Слова частотности обычно стоят перед смысловым глаголом, но после be. С точным временем используйте at, с днями — on, с частями дня — in.
+
+## Попробуйте сами
+
+Назовите время двух занятий, затем скажите, как часто вы ими занимаетесь.', '## Үлгіні оқыңыз
+
+- I usually swim on Tuesdays at seven.
+- I’m often tired in the evening, so I sometimes read instead.
+
+## Қолданатын тілдік үлгі
+
+Жиілікті білдіретін сөздер әдетте негізгі етістіктің алдында, ал be етістігінен кейін тұрады. Сағатпен at, апта күнімен on, күннің мезгілімен in қолданылады.
+
+## Өзіңіз қолданып көріңіз
+
+Екі істің уақытын айтып, әрқайсысын қаншалықты жиі істейтініңізді түсіндіріңіз.', '## Read the example
+
+- I usually swim on Tuesdays at seven.
+- I’m often tired in the evening, so I sometimes read instead.
+
+## Language to use
+
+Frequency words normally go before an action verb: I usually walk. With be they normally come after it: I’m often busy. Use at for a clock time, on for days and in for parts of the day.
+
+## Try it yourself
+
+Say the time of two activities, then explain how often you do each one.') on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('vocabulary', 'Ключевые слова', 'Негізгі сөздер', 'Key words', 'Послушайте слова и проверьте их значения.', 'Сөздерді тыңдап, мағынасын тексеріңіз.', 'Listen to the words and check their meanings.', '{"words":[{"term":"usually","kk":"әдетте","ru":"обычно","example":"I usually swim on Tuesdays."},{"term":"sometimes","kk":"кейде","ru":"иногда","example":"She sometimes reads on the bus."},{"term":"never","kk":"ешқашан","ru":"никогда","example":"We never work on Sundays."},{"term":"in the evening","kk":"кешке","ru":"вечером","example":"I read in the evening."}]}'::jsonb, '00000000-0000-4000-8000-000000300061', '00000000-0000-4000-8000-000000003006', 1) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('pronunciation', 'Послушайте и произнесите', 'Тыңдаңыз және айтыңыз', 'Listen and speak', 'Послушайте, повторите каждую фразу и запишите свой голос.', 'Тыңдаңыз, әр сөйлемді қайталаңыз да, даусыңызды жазыңыз.', 'Listen, repeat each phrase, and record yourself.', '{"phrases":[{"text":"I usually swim on Tuesdays."},{"text":"I’m often tired in the evening."}]}'::jsonb, '00000000-0000-4000-8000-000000300062', '00000000-0000-4000-8000-000000003006', 2) on conflict do nothing;
+insert into public.tasks (kind, title, title_kk, title_en, prompt, prompt_kk, prompt_en, data, id, lesson_id, sort) values ('quiz', 'Быстрая проверка', 'Қысқа тексеру', 'Quick check', 'Выберите ответ, подходящий к ситуации.', 'Жағдайға сай жауапты таңдаңыз.', 'Choose the answer that fits the situation.', '{"questions":[{"question":"The lesson starts ___ six.","options":["on","in","at"],"correct":2},{"question":"Choose the usual word order.","options":["I am often busy.","I often am busy every.","I busy often am."],"correct":0},{"question":"We usually play ___ Fridays.","options":["at","on","in"],"correct":1}]}'::jsonb, '00000000-0000-4000-8000-000000300063', '00000000-0000-4000-8000-000000003006', 3) on conflict do nothing;
+insert into public.lessons (id, course_id, sort, minutes, title, title_kk, title_en, summary, summary_kk, summary_en, is_free, is_published) values ('00000000-0000-4000-8000-000000003007', '00000000-0000-4000-8000-000000000500', 8, 25, '2.3 Планы на субботу', '2.3 Сенбіге жоспар құру', '2.3 Make a Saturday plan', 'Расскажите о своих предпочтениях и ответьте на предложение.', 'Ұнайтын істер туралы айтып, ұсынысқа жауап беріңіз.', 'Talk about likes and respond to suggestions.', false, true) on conflict do nothing;
+commit;
